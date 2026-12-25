@@ -1271,14 +1271,15 @@ function frame(t){let dt=Math.min(.04,(t-last)/1000||0);last=t;if(mode==='card')
    TEOGAMES: harfler dağınık belirir, uçup birleşir, sonra O'nun içinden ana menü açılır. Dokununca geçilir */
 function teoLogo(c,w,h,t,still){ // t saniye; still: bitmiş logo
   const HARF=[...'TEOGAMES'],COL=['#ff4d4f','#ffc21a','#22c7c0',...Array(5).fill('#ffffff')],E3=x=>1-(1-x)**3;
-  c.font='800 100px "Baloo 2","Trebuchet MS",sans-serif';const O=62,ws=HARF.map((k,i)=>i===2?O:c.measureText(k).width),gap=3,tot=ws.reduce((a,b)=>a+b,0)+gap*7,z=Math.min(w*.86,640)/tot,cx=w/2,cy=h*.48;let x=-tot/2,ox=0;
-  const hit=clamp((t-1.36)/.34,0,1),pulse=still?1:1+.07*Math.sin(hit*Math.PI);
+  c.font='800 100px "Baloo 2","Trebuchet MS",sans-serif';const O=62,ws=HARF.map((k,i)=>i===2?O:c.measureText(k).width),gap=4,en=(a,b)=>ws.slice(a,b).reduce((p,q)=>p+q,0)+gap*(b-a-1),alt=en(3,8),B=alt/en(0,3),z=Math.min(w*.66,h*.5,460)/alt,cx=w/2,cy=h*.47; // TEO üstte, GAMES altta, ikisi aynı genişlikte
+  const YT=-24*B-2,YG=62;let x=0,ox=0;
+  const hit=clamp((t-2)/.42,0,1),pulse=still?1:1+.07*Math.sin(hit*Math.PI);
   c.textAlign='center';c.textBaseline='alphabetic';c.lineCap='round';
   HARF.forEach((k,i)=>{
-    const hx=x+ws[i]/2;x+=ws[i]+gap;if(i===2)ox=hx;
-    const a=i*2.4+.6,sx=Math.cos(a)*w*.36/z,sy=Math.sin(a)*h*(.2+.13*(i%3)/2)/z,g=clamp((t-.5-i*.045)/.62,0,1),q=still?1:g<1?1-(1-g)**3*(1+1.6*g):1,on=still?1:clamp((t-.05-i*.03)/.22,0,1);if(!on)return;
-    const bob=still?0:Math.sin(t*4+i*2)*5*(1-g),px=(sx+(hx-sx)*q),py=(sy+bob)*(1-q),rot=still?0:(i%2?1:-1)*(.5+.12*i)*(1-q),s=(still?1:(.55+.45*q)*(.4+.6*E3(on)))*pulse;
-    c.save();c.globalAlpha=on;c.translate(cx+px*z*pulse,cy+py*z);c.rotate(rot);c.scale(z*s,z*s);
+    const b=i<3?B:1,hy=i<3?YT:YG;if(i===0)x=-en(0,3)*B/2;if(i===3)x=-alt/2;const hx=x+ws[i]*b/2;x+=(ws[i]+gap)*b;if(i===2)ox=hx;
+    const a=i*2.4+.6,sx=Math.cos(a)*w*.36/z,sy=Math.sin(a)*h*(.2+.13*(i%3)/2)/z,g=clamp((t-.7-i*.06)/.86,0,1),q=still?1:g<1?1-(1-g)**3*(1+1.6*g):1,on=still?1:clamp((t-.08-i*.045)/.32,0,1);if(!on)return;
+    const bob=still?0:Math.sin(t*4+i*2)*5*(1-g),px=(sx+(hx-sx)*q),py=sy+bob+(hy-sy-bob)*q,rot=still?0:(i%2?1:-1)*(.5+.12*i)*(1-q),s=(still?b:(.75+(b-.75)*q)*(.4+.6*E3(on)))*pulse;
+    c.save();c.globalAlpha=on;c.translate(cx+px*z*pulse,cy+py*z*pulse);c.rotate(rot);c.scale(z*s,z*s);
     const golge=mix(COL[i],'#0b1030',i<3?.5:.62);for(let dy=7;dy>=0;dy--){const col=dy?golge:COL[i];
       if(i===2){c.fillStyle=c.strokeStyle=col;c.lineWidth=17;c.beginPath();c.arc(0,dy-3,22.500,0,TAU);c.stroke();if(dy<4){c.beginPath();c.moveTo(-2,dy+26);c.lineTo(-6.500,dy+36);c.quadraticCurveTo(0,dy+33.500,6.500,dy+36);c.lineTo(2,dy+26);c.closePath();c.fill()}}
       else{c.fillStyle=col;c.fillText(k,0,dy+30)}
@@ -1286,22 +1287,22 @@ function teoLogo(c,w,h,t,still){ // t saniye; still: bitmiş logo
     if(i===2){c.strokeStyle='#ffffffd0';c.lineWidth=5.500;c.beginPath();c.arc(0,-3,22.500,Math.PI*1.1,Math.PI*1.42);c.stroke()}
     c.restore();
   });
-  return{x:cx+ox*z,y:cy-3*z,r:14*z,z,w:tot*z,cy};
+  return{x:cx+ox*z,y:cy+(YT-3*B)*z,r:14*z*B,z,w:alt*z,cy};
 }
 let GIRIS=null;
 function introBitir(){if(!GIRIS)return;GIRIS=null;$('giris').remove()}
 function intro(){
   const e=$('giris'),c=e.getContext('2d');let t0=0,skip=0,n=0;const ben=GIRIS={};
-  e.addEventListener('pointerdown',v=>{v.preventDefault();actx();if(!skip&&GIRIS?.t<2.25)skip=GIRIS.t});
+  e.addEventListener('pointerdown',v=>{v.preventDefault();actx();if(!skip&&GIRIS?.t<3.05)skip=GIRIS.t});
   const kare=ms=>{
-    if(GIRIS!==ben)return;t0=t0||ms;let t=(ms-t0)/1000;if(skip)t=2.25+(t-skip);GIRIS.t=t;
+    if(GIRIS!==ben)return;t0=t0||ms;let t=(ms-t0)/1000;if(skip)t=3.05+(t-skip);GIRIS.t=t;
     const D=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;if(e.width!==Math.round(w*D)||e.height!==Math.round(h*D)){e.width=Math.round(w*D);e.height=Math.round(h*D)}
-    c.setTransform(D,0,0,D,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.fillStyle='#182046';c.fillRect(0,0,w,h);if(t>2.2)e.style.background='none';
+    c.setTransform(D,0,0,D,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.fillStyle='#182046';c.fillRect(0,0,w,h);if(t>3)e.style.background='none';
     if(calm)c.globalAlpha=1;const L=teoLogo(c,w,h,calm?9:t,calm),ses=ac&&ac.state==='running'&&!S.mute;
-    while(n<8&&t>.98+n*.045){if(ses)tone(392*2**(PENTA[n]/12),392*2**(PENTA[n]/12),.16,.1,'triangle');n++}
-    if(n===8&&t>1.42){n=9;hap('full');if(ses)[0,4,7,12].forEach(k=>tone(392*2**(k/12),392*2**(k/12),.5,.09,'triangle'))}
-    if(!calm&&t>1.36&&t<2){const f=(t-1.36)/.64;c.globalAlpha=(1-f)*.8;for(let i=0;i<14;i++){const a=i/14*TAU+.2,q=L.w*(.5+.18*f),X=w/2+Math.cos(a)*q*(1+f*.12),Y=L.cy+Math.sin(a)*(L.z*62+f*60);c.fillStyle=CONF[i%6];c.beginPath();c.arc(X,Y,(5-3*f)*Math.min(1.4,L.z*1.6),0,TAU);c.fill()}c.globalAlpha=1}
-    if(t>2.25){const f=clamp((t-2.25)/.5,0,1),R=L.r+(Math.hypot(w,h)-L.r)*f**2.2;c.globalCompositeOperation='destination-out';c.beginPath();c.arc(L.x+(w/2-L.x)*f,L.y+(h/2-L.y)*f,R,0,TAU);c.fill();c.globalCompositeOperation='source-over';if(f>=1){introBitir();return}}
+    while(n<8&&t>1.4+n*.06){if(ses)tone(392*2**(PENTA[n]/12),392*2**(PENTA[n]/12),.16,.1,'triangle');n++}
+    if(n===8&&t>2.06){n=9;hap('full');if(ses)[0,4,7,12].forEach(k=>tone(392*2**(k/12),392*2**(k/12),.5,.09,'triangle'))}
+    if(!calm&&t>2&&t<2.8){const f=(t-2)/.8;c.globalAlpha=(1-f)*.8;for(let i=0;i<14;i++){const a=i/14*TAU+.2,q=L.w*(.58+.16*f),X=w/2+Math.cos(a)*q*(1+f*.12),Y=L.cy+Math.sin(a)*(L.z*165+f*50);c.fillStyle=CONF[i%6];c.beginPath();c.arc(X,Y,(5-3*f)*Math.min(1.4,L.z*1.6),0,TAU);c.fill()}c.globalAlpha=1}
+    if(t>3.05){const f=clamp((t-3.05)/.8,0,1),R=L.r+(Math.hypot(w,h)-L.r)*f**2.2;c.globalCompositeOperation='destination-out';c.beginPath();c.arc(L.x+(w/2-L.x)*f,L.y+(h/2-L.y)*f,R,0,TAU);c.fill();c.globalCompositeOperation='source-over';if(f>=1){introBitir();return}}
     requestAnimationFrame(kare)};
   let ok=0;const go=()=>{if(!ok){ok=1;requestAnimationFrame(kare)}};
   if(window.KABUK)actx();Promise.resolve(document.fonts?.load('800 40px "Baloo 2"','TEOGAMES')).then(go,go);setTimeout(go,900);
