@@ -363,7 +363,6 @@ Müzik|Music|Musik|Música|Musique|Musica|Música|संगीत|الموسيق
 Titreşim|Vibration|Vibration|Vibración|Vibration|Vibrazione|Vibração|कंपन|الاهتزاز
 Sesi kapat|Turn all sound off|Ton aus|Quitar el sonido|Couper le son|Disattiva audio|Desligar o som|आवाज़ बंद करो|إيقاف الصوت
 Sesi aç|Turn sound on|Ton an|Activar el sonido|Activer le son|Attiva audio|Ligar o som|आवाज़ चालू करो|تشغيل الصوت
-Başlamak için dokun|Tap to start|Zum Starten tippen|Toca para empezar|Touche pour commencer|Tocca per iniziare|Toque para começar|शुरू करने के लिए छुओ|المس الشاشة للبدء
 Müziği kapat|Turn music off|Musik aus|Quitar música|Couper la musique|Disattiva musica|Desligar música|संगीत बंद करो|إيقاف الموسيقى
 Müziği aç|Turn music on|Musik an|Activar música|Activer la musique|Attiva musica|Ligar música|संगीत चालू करो|تشغيل الموسيقى
 Titreşimi kapat|Turn vibration off|Vibration aus|Quitar vibración|Couper la vibration|Disattiva vibrazione|Desligar vibração|कंपन बंद करो|إيقاف الاهتزاز
@@ -442,7 +441,8 @@ function loud(){
 }
 let away=0,mine=0,line=null;
 try{line=new BroadcastChannel('pufpat-ses');line.onmessage=e=>{const d=e.data;if(d&&typeof d==='object'){S.mute=!!d.mute;S.mus=!!d.mus;sesUygula(0);return}away=1;mine=0;ac?.suspend();hush?.pause()}}catch(e){} // oyun iki yerde açık kalırsa yalnız son dokunulan çalsın
-const claim=()=>{away=0;if(!mine){mine=1;line?.postMessage(1)}};
+let sessizdi=0;
+const claim=()=>{sessizdi=!ac||ac.state!=='running';away=0;if(!mine){mine=1;line?.postMessage(1)}};
 for(const n of['pointerdown','keydown'])document.addEventListener(n,claim,true);
 function actx(){
   if(away)return null;
@@ -659,13 +659,13 @@ function musBtn(){
   for(const[i,k,on,n]of[['bSnd','snd',!S.mute,'Sesi'],['bSnd2','snd',!S.mute,'Sesi'],['cSnd','snd',!S.mute],['bMus','mus',caliyor(),'Müziği'],['bMus2','mus',caliyor(),'Müziği'],['cMus','mus',caliyor()],['bVib','vib',S.vib,'Titreşimi'],['bVib2','vib',S.vib,'Titreşimi'],['cVib','vib',S.vib]]){
     const b=$(i);if(!b)continue;if(n){fill(b,ICON[k]());b.setAttribute('aria-label',Tx(n+(on?' kapat':' aç')))}else{fill(b,ICON[k]()+`<span>${Tx({snd:'Ses',mus:'Müzik',vib:'Titreşim'}[k])}</span>`);b.setAttribute('aria-pressed',on)}}
 }
-function sndToggle(){S.mute=!S.mute;sesUygula();if(!S.mute)snd.gift()}
+function sndToggle(){if(!(sessizdi&&!S.mute))S.mute=!S.mute;sesUygula();if(!S.mute)snd.gift()}
 function sesUygula(yay=1){ // tek yer: ayar değişince hem ses hem simgeler
   save();if(ac){const n=ac.currentTime,g=out.sesi.gain;g.cancelScheduledValues(n);g.setTargetAtTime(S.mute?0:1.5,n,.02);if(!caliyor())hushSong(.12)}
   mT=0;mI=Math.floor(mI/8)*8;musBtn();if(yay&&!S.mute){loud();actx()}if(yay)line?.postMessage({mute:S.mute,mus:S.mus});
 }
 function vibToggle(){S.vib=!S.vib;save();musBtn();if(S.vib){hap('gift');if(!HAPTIC)ban(Tx('Titreşim açık'),Tx('Bu cihaz titreşim vermiyor'))}else if(window.KABUK)KABUK.sus();else try{navigator.vibrate?.(0)}catch(e){}}
-function musToggle(){if(caliyor())S.mus=false;else{S.mus=true;S.mute=false}sesUygula()}
+function musToggle(){if(caliyor()&&!sessizdi)S.mus=false;else{S.mus=true;S.mute=false}sesUygula()}
 
 /* ---------- bölgeler ---------- */
 const CH=[
@@ -1559,20 +1559,19 @@ let GIRIS=null;
 function introBitir(){if(!GIRIS)return;GIRIS=null;$('giris').remove()}
 function intro(){
   const e=$('giris'),c=e.getContext('2d');let t0=0,skip=0,n=0;const ben=GIRIS={};
-  e.addEventListener('pointerdown',v=>{v.preventDefault();actx();if(!skip&&GIRIS&&(GIRIS.t<3.05||GIRIS.bekle))skip=GIRIS.t});
+  e.addEventListener('pointerdown',v=>{v.preventDefault();actx();if(!skip&&GIRIS?.t<3.05)skip=GIRIS.t});
   const kare=ms=>{
-    if(GIRIS!==ben)return;t0=t0||ms;let t=(ms-t0)/1000;GIRIS.t=t;if(skip)t=3.05+(t-skip);else if(t>=3.05&&(GIRIS.bekle||caliyor()&&ac?.state!=='running')){if(ac?.state==='running'&&GIRIS.bekle)skip=t;else GIRIS.bekle=1;t=3.049}
+    if(GIRIS!==ben)return;t0=t0||ms;let t=(ms-t0)/1000;GIRIS.t=t;if(skip)t=3.05+(t-skip);
     const D=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;if(e.width!==Math.round(w*D)||e.height!==Math.round(h*D)){e.width=Math.round(w*D);e.height=Math.round(h*D)}
     c.setTransform(D,0,0,D,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.fillStyle='#182046';c.fillRect(0,0,w,h);if(t>3)e.style.background='none';
     if(calm)c.globalAlpha=1;const L=teoLogo(c,w,h,calm?9:t,calm),ses=ac&&ac.state==='running'&&!S.mute;
     while(n<8&&t>1.4+n*.06){if(ses)tone(392*2**(PENTA[n]/12),392*2**(PENTA[n]/12),.16,.1,'triangle');n++}
     if(n===8&&t>2.06){n=9;hap('full');if(ses)[0,4,7,12].forEach(k=>tone(392*2**(k/12),392*2**(k/12),.5,.09,'triangle'))}
     if(!calm&&t>2&&t<2.8){const f=(t-2)/.8;c.globalAlpha=(1-f)*.8;for(let i=0;i<14;i++){const a=i/14*TAU+.2,q=L.w*(.58+.16*f),X=w/2+Math.cos(a)*q*(1+f*.12),Y=L.cy+Math.sin(a)*(L.z*165+f*50);c.fillStyle=CONF[i%6];c.beginPath();c.arc(X,Y,(5-3*f)*Math.min(1.4,L.z*1.6),0,TAU);c.fill()}c.globalAlpha=1}
-    if(GIRIS.bekle&&!skip){const y=Tx('Başlamak için dokun'),k=calm?1:.62+.38*Math.sin(GIRIS.t*3.4),z=Math.min(26,w*.062);c.globalAlpha=k*clamp((GIRIS.t-3.05)/.3,0,1);c.font=`800 ${z}px "Baloo 2","Baloo Bhaijaan 2",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.direction=DIL==='ar'?'rtl':'ltr';c.fillStyle='#fff';c.fillText(y,w/2,Math.min(h*.86,L.cy+L.z*165+90));c.globalAlpha=1}
     if(t>3.05){GIRIS.acik=1;const f=clamp((t-3.05)/.8,0,1),R=L.r+(Math.hypot(w,h)-L.r)*f**2.2;c.globalCompositeOperation='destination-out';c.beginPath();c.arc(L.x+(w/2-L.x)*f,L.y+(h/2-L.y)*f,R,0,TAU);c.fill();c.globalCompositeOperation='source-over';if(f>=1){introBitir();return}}
     requestAnimationFrame(kare)};
   let ok=0;const go=()=>{if(!ok){ok=1;requestAnimationFrame(kare)}};
-  if(!S.mute)actx()?.resume().then(claim,()=>{});document.fonts?.load('800 24px "Baloo 2","Baloo Bhaijaan 2"',Tx('Başlamak için dokun')).catch(()=>{});Promise.resolve(document.fonts?.load('800 40px "Baloo 2"','TEOGAMES')).then(go,go);setTimeout(go,900);
+  if(!S.mute)actx()?.resume().then(claim,()=>{});Promise.resolve(document.fonts?.load('800 40px "Baloo 2"','TEOGAMES')).then(go,go);setTimeout(go,900);
 }
 
 /* ---------- olaylar ---------- */
