@@ -7,7 +7,7 @@
   "ios": { "contentInset": "never", "scrollEnabled": false, "preferredContentMode": "mobile" },
   "android": { "allowMixedContent": false },
   "plugins": {
-    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#ffbf2e", "showSpinner": false, "androidScaleType": "CENTER_CROP" },
+    "SplashScreen": { "launchAutoHide": false, "backgroundColor": "#182046", "showSpinner": false, "androidScaleType": "CENTER_CROP" },
     "SystemBars": { "hidden": true, "style": "DARK", "animation": "NONE", "initialViewportFitValueHint": "cover" }
   }
 }

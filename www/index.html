@@ -26,6 +26,7 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 .ic{width:50px;padding:0;display:grid;place-items:center}.ic svg{width:26px;height:26px}
 [hidden]{display:none!important}
 .hid{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#giris{position:fixed;inset:0;width:100%;height:100%;z-index:50;background:#182046;touch-action:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
 #hx{position:fixed;inset:0;overflow:clip;pointer-events:none;opacity:.01;-webkit-user-select:none;user-select:none}
 #hx input{position:absolute;top:0;left:-14%;width:400%;height:100%;margin:0;direction:ltr;pointer-events:auto;touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
@@ -36,6 +37,7 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 </head>
 <body>
 <h1 class="hid">PufPat: Şişir, patlat!</h1>
+<canvas id="giris" aria-label="TEOGAMES"></canvas>
 <canvas id="cv" aria-label="Oyun alanı: yükselen balonlara dokun ya da basılı tutup şişir"></canvas>
 
 <svg class="hid" aria-hidden="true">
@@ -360,7 +362,7 @@ const tonic=()=>440*2**((fold((SONG[view]||SONG[0]).k,62)-69)/12),tn=n=>tonic()*
 let mT=0,mI=0,mV=-1,mH=false,mN=0,mD=0;
 const duck=t=>{if(ac)mD=ac.currentTime+t}; // kazanma ve kaybetme melodisi çalarken müzik geri çekilir
 function music(ahead=.2){
-  if(!ac||!S.mus||away||ac.state!=='running')return;
+  if(!ac||!S.mus||away||GIRIS||ac.state!=='running')return;
   const now=ac.currentTime,so=SONG[view]||SONG[0],on=mode==='play',low=now<mD;
   musG.gain.setTargetAtTime((mode==='pause'||mode==='card'||mode==='done'?.2:on?.42:.5)*(low?.12:1),now,low?.03:.15);
   if(mV!==view){if(RIG){hushSong(.4);mT=now+.55}mV=view;mI=0;mH=false;mN=0}
@@ -1265,6 +1267,46 @@ function demo(dt){
 let last=0;
 function frame(t){let dt=Math.min(.04,(t-last)/1000||0);last=t;if(mode==='card')demo(dt);if(mode==='play'&&G.slo>0){G.slo-=dt;dt*=.22}if(mode==='play')step(dt);if(mode!=='map'&&mode!=='shop')draw(dt);music();requestAnimationFrame(frame)}
 
+/* ---------- açılış ----------
+   TEOGAMES: harfler dağınık belirir, uçup birleşir, sonra O'nun içinden ana menü açılır. Dokununca geçilir */
+function teoLogo(c,w,h,t,still){ // t saniye; still: bitmiş logo
+  const HARF=[...'TEOGAMES'],COL=['#ff4d4f','#ffc21a','#22c7c0',...Array(5).fill('#ffffff')],E3=x=>1-(1-x)**3;
+  c.font='800 100px "Baloo 2","Trebuchet MS",sans-serif';const O=62,ws=HARF.map((k,i)=>i===2?O:c.measureText(k).width),gap=3,tot=ws.reduce((a,b)=>a+b,0)+gap*7,z=Math.min(w*.86,640)/tot,cx=w/2,cy=h*.48;let x=-tot/2,ox=0;
+  const hit=clamp((t-1.36)/.34,0,1),pulse=still?1:1+.07*Math.sin(hit*Math.PI);
+  c.textAlign='center';c.textBaseline='alphabetic';c.lineCap='round';
+  HARF.forEach((k,i)=>{
+    const hx=x+ws[i]/2;x+=ws[i]+gap;if(i===2)ox=hx;
+    const a=i*2.4+.6,sx=Math.cos(a)*w*.36/z,sy=Math.sin(a)*h*(.2+.13*(i%3)/2)/z,g=clamp((t-.5-i*.045)/.62,0,1),q=still?1:g<1?1-(1-g)**3*(1+1.6*g):1,on=still?1:clamp((t-.05-i*.03)/.22,0,1);if(!on)return;
+    const bob=still?0:Math.sin(t*4+i*2)*5*(1-g),px=(sx+(hx-sx)*q),py=(sy+bob)*(1-q),rot=still?0:(i%2?1:-1)*(.5+.12*i)*(1-q),s=(still?1:(.55+.45*q)*(.4+.6*E3(on)))*pulse;
+    c.save();c.globalAlpha=on;c.translate(cx+px*z*pulse,cy+py*z);c.rotate(rot);c.scale(z*s,z*s);
+    const golge=mix(COL[i],'#0b1030',i<3?.5:.62);for(let dy=7;dy>=0;dy--){const col=dy?golge:COL[i];
+      if(i===2){c.fillStyle=c.strokeStyle=col;c.lineWidth=17;c.beginPath();c.arc(0,dy-3,22.500,0,TAU);c.stroke();if(dy<4){c.beginPath();c.moveTo(-2,dy+26);c.lineTo(-6.500,dy+36);c.quadraticCurveTo(0,dy+33.500,6.500,dy+36);c.lineTo(2,dy+26);c.closePath();c.fill()}}
+      else{c.fillStyle=col;c.fillText(k,0,dy+30)}
+    }
+    if(i===2){c.strokeStyle='#ffffffd0';c.lineWidth=5.500;c.beginPath();c.arc(0,-3,22.500,Math.PI*1.1,Math.PI*1.42);c.stroke()}
+    c.restore();
+  });
+  return{x:cx+ox*z,y:cy-3*z,r:14*z,z,w:tot*z,cy};
+}
+let GIRIS=null;
+function introBitir(){if(!GIRIS)return;GIRIS=null;$('giris').remove()}
+function intro(){
+  const e=$('giris'),c=e.getContext('2d');let t0=0,skip=0,n=0;const ben=GIRIS={};
+  e.addEventListener('pointerdown',v=>{v.preventDefault();actx();if(!skip&&GIRIS?.t<2.25)skip=GIRIS.t});
+  const kare=ms=>{
+    if(GIRIS!==ben)return;t0=t0||ms;let t=(ms-t0)/1000;if(skip)t=2.25+(t-skip);GIRIS.t=t;
+    const D=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight;if(e.width!==Math.round(w*D)||e.height!==Math.round(h*D)){e.width=Math.round(w*D);e.height=Math.round(h*D)}
+    c.setTransform(D,0,0,D,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.fillStyle='#182046';c.fillRect(0,0,w,h);if(t>2.2)e.style.background='none';
+    if(calm)c.globalAlpha=1;const L=teoLogo(c,w,h,calm?9:t,calm),ses=ac&&ac.state==='running'&&!S.mute;
+    while(n<8&&t>.98+n*.045){if(ses)tone(392*2**(PENTA[n]/12),392*2**(PENTA[n]/12),.16,.1,'triangle');n++}
+    if(n===8&&t>1.42){n=9;hap('full');if(ses)[0,4,7,12].forEach(k=>tone(392*2**(k/12),392*2**(k/12),.5,.09,'triangle'))}
+    if(!calm&&t>1.36&&t<2){const f=(t-1.36)/.64;c.globalAlpha=(1-f)*.8;for(let i=0;i<14;i++){const a=i/14*TAU+.2,q=L.w*(.5+.18*f),X=w/2+Math.cos(a)*q*(1+f*.12),Y=L.cy+Math.sin(a)*(L.z*62+f*60);c.fillStyle=CONF[i%6];c.beginPath();c.arc(X,Y,(5-3*f)*Math.min(1.4,L.z*1.6),0,TAU);c.fill()}c.globalAlpha=1}
+    if(t>2.25){const f=clamp((t-2.25)/.5,0,1),R=L.r+(Math.hypot(w,h)-L.r)*f**2.2;c.globalCompositeOperation='destination-out';c.beginPath();c.arc(L.x+(w/2-L.x)*f,L.y+(h/2-L.y)*f,R,0,TAU);c.fill();c.globalCompositeOperation='source-over';if(f>=1){introBitir();return}}
+    requestAnimationFrame(kare)};
+  let ok=0;const go=()=>{if(!ok){ok=1;requestAnimationFrame(kare)}};
+  if(window.KABUK)actx();Promise.resolve(document.fonts?.load('800 40px "Baloo 2"','TEOGAMES')).then(go,go);setTimeout(go,900);
+}
+
 /* ---------- olaylar ---------- */
 function touchPad(el){
   el.addEventListener('pointerdown',e=>{if(el===cv)e.preventDefault();else hk.want=0;actx();if(el===cv)try{cv.setPointerCapture(e.pointerId)}catch(x){}press(e.pointerId,e.clientX,e.clientY)});
@@ -1288,7 +1330,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();hu
 /* iPhone sesi ancak parmak kalkınca açtırır, o yüzden her dokunuşun sonunda sesin açık olduğundan emin ol */
 for(const n of['touchend','pointerup','click','keydown'])document.addEventListener(n,()=>{if(S.mute&&!S.mus||document.hidden||away)return;if(!hush||hush.paused)loud();if(!ac||ac.state!=='running')actx()},true);
 addEventListener('resize',resize);
-resize();menu();hxInit();
+resize();menu();hxInit();intro();
 Promise.resolve(document.fonts?.load('800 40px "Baloo 2"','BALON')).then(()=>{for(const k in SP)if(k[0]==='_')delete SP[k]},()=>{});
 requestAnimationFrame(frame);
 /* ---------- uygulama kabuğu ---------- */
