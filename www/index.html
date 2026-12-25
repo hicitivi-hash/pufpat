@@ -565,6 +565,7 @@ const MAKE={ // [temel nota, saniye, ses]
  kik:[60,.3,t=>SN(TAU*(52*t+3.4*(1-E(-t/.028))))*E(-t/.085)],
  rim:[60,.14,t=>(SN(TAU*820*t)*.5+SN(TAU*1230*t)*.3+(Math.random()*2-1)*.35)*E(-t/.018)],
  puf:[60,.34,(t,w,q)=>{const n=Math.random()*2-1;q.p+=(n-q.p)*.35;q.z=(q.z||0)+(q.p-(q.z||0))*.04;return(q.p-q.z)*(t<.26?(t/.26)**2.2:E(-(t-.26)/.018))}],
+ pat:[60,.2,t=>SN(TAU*(430*t+13*(1-E(-t/.016))))*E(-t/.032)+(Math.random()*2-1)*.45*E(-t/.007)],
  shk:[60,.1,(t,w,q)=>{const n=Math.random()*2-1,h=n-q.p;q.p=n;return h*Math.min(1,t/.012)*E(-t/.022)}]
 };
 const RAW={};
@@ -573,7 +574,7 @@ function bake(k){
   for(let i=0;i<n;i++){a[i]=f(i/SR,w,q)*Math.min(1,(n-i)/800);pk=Math.max(pk,Math.abs(a[i]))}for(let i=0;i<n;i++)a[i]/=pk;return RAW[k]=a;
 }
 Object.keys(MAKE).forEach((k,i)=>setTimeout(()=>bake(k),250+i*60));
-const MIX={mar:[.36,.18,.2,-.08],kal:[.33,.24,.26,.12],glo:[.2,.32,.3,.1],flu:[.2,.3,.24,0],ep:[.085,.16,0,-.12],pad:[.035,.3,0,0],bas:[.16,.02,0,0],kik:[.19,.02,0,0],rim:[.11,.2,0,.15],shk:[.09,.05,0,.3],puf:[.1,.12,0,-.25],arp:[.11,.26,.3,.35]}; // ses, yankı, gecikme, yön
+const MIX={mar:[.36,.18,.2,-.08],kal:[.33,.24,.26,.12],glo:[.2,.32,.3,.1],flu:[.2,.3,.24,0],ep:[.085,.16,0,-.12],pad:[.035,.3,0,0],bas:[.16,.02,0,0],kik:[.19,.02,0,0],rim:[.11,.2,0,.15],shk:[.09,.05,0,.3],puf:[.1,.12,0,-.25],pat:[.15,.2,0,.1],arp:[.11,.26,.3,.35]}; // ses, yankı, gecikme, yön
 let RIG=null,IR=null;
 function room(){const n=ac.sampleRate*1.3|0,ir=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<n;i++){const t=i/n;y+=((Math.random()*2-1)-y)*(.5-.38*t);d[i]=y*(1-t)**2.6*Math.min(1,i/300)}}return ir}
 function rig(){ // her şarkının kendi ses kolu var: şarkı değişince eskisi yankısıyla birlikte susar
@@ -601,18 +602,21 @@ const SONG=[
  {b:76,k:53,sw:.08,ld:'glo',al:'kal',A:['05140234','4...7...'+'9...7...'+'8...5...'+'6.......'+'4...7.9.'+'b...9...'+'a...7...'+'8...4...'],B:['30143040','7...5...'+'7...4...'+'5...3...'+'4...1...'+'5...7...'+'9...7...'+'8...6...'+'7.......']},
  {b:110,k:50,sw:0,ld:'flu',al:'kal',f4:1,A:['53045304','9.....7.'+'7.....5.'+'4.....7.'+'8.......'+'9.....b.'+'a.....7.'+'9.....7.'+'6.......'],B:['34503450','5.7.a...'+'8.6.4...'+'9.7.5...'+'7.4.2...'+'5.7.a.7.'+'8...b...'+'9.7.5.7.'+'7.......']},
  {b:100,k:60,sw:.14,ld:'mar',al:'flu',A:['514031x5','7.5.7.9.'+'8.5.3...'+'6.4.6.8.'+'7.4.2...'+'5.3.5.7.'+'5...3...'+'6...2...'+'5.......'],B:['3405140x','7.a.7.5.'+'8.6.4.6.'+'7...9...'+'7.5.2...'+'5.8.5.3.'+'4...6...'+'7.......'+'6...2...']},
- {b:116,k:53,sw:.2,ld:'mar',al:'glo',A:['00340514','0.2.4.2.'+'4.5.4.2.'+'3.5.7.5.'+'6.4.1...'+'7.4.2.4.'+'5.7.9.7.'+'8.5.3.5.'+'4.6.4...'],B:['30403014','5.7.a.7.'+'9.7.4...'+'8.6.4.6.'+'7...4...'+'5.7.a.9.'+'7.4.2...'+'3.5.8.5.'+'6.4.1...']}
+ {b:116,k:53,sw:.2,ld:'mar',al:'glo',A:['00340514','0.2.4.2.'+'4.5.4.2.'+'3.5.7.5.'+'6.4.1...'+'7.4.2.4.'+'5.7.9.7.'+'8.5.3.5.'+'4.6.4...'],B:['30403014','5.7.a.7.'+'9.7.4...'+'8.6.4.6.'+'7...4...'+'5.7.a.9.'+'7.4.2...'+'3.5.8.5.'+'6.4.1...']},
+ /* ana menü: PufPat'ın kendi şarkısı. Ezginin sustuğu yerde balon şişer (puf) ve vuruşta patlar (pat) */
+ {b:112,k:55,sw:.14,ld:'mar',al:'flu',A:['04530434','4.479...8.6.4...5.579...7.5.3...4.479.b.a.8.6.8.7.5.a.9.8...6...'],B:['53045344','9...7.5.a...7.5.9.7.4.7.8.......9...7.9.a.9.7.5.6.8.a.8.6...4...']}
 ];
+const TEMA=7,sarki=()=>mode==='menu'||mode==='map'||mode==='shop'?TEMA:view;
 const deg=(k,d)=>k+12*Math.floor(d/7)+DIA[d%7],fold=(m,a)=>{while(m<a)m+=12;while(m>=a+12)m-=12;return m};
 const chord=(so,c)=>(c==='x'?[4,8,11,14].map(x=>so.k+x):(c==='0'||c==='3'?[0,2,4,5]:[0,2,4,6]).map(i=>deg(so.k,+c+i))); // x: majör üçüncü derece
-const tonic=()=>440*2**((fold((SONG[view]||SONG[0]).k,62)-69)/12),tn=n=>tonic()*2**(n/12);
+const tonic=()=>440*2**((fold((SONG[sarki()]||SONG[0]).k,62)-69)/12),tn=n=>tonic()*2**(n/12);
 let mT=0,mI=0,mV=-1,mH=false,mN=0,mD=0;
 const duck=t=>{if(ac)mD=ac.currentTime+t}; // kazanma ve kaybetme melodisi çalarken müzik geri çekilir
 function music(ahead=.2){
   if(!ac||!S.mus||away||GIRIS||ac.state!=='running')return;
-  const now=ac.currentTime,so=SONG[view]||SONG[0],on=mode==='play',low=now<mD;
-  musG.gain.setTargetAtTime((mode==='pause'||mode==='card'||mode==='done'?.2:on?.42:.5)*(low?.12:1),now,low?.03:.15);
-  if(mV!==view){if(RIG){hushSong(.4);mT=now+.55}mV=view;mI=0;mH=false;mN=0}
+  const now=ac.currentTime,no=sarki(),so=SONG[no]||SONG[0],on=mode==='play',tm=no===TEMA,low=now<mD;
+  musG.gain.setTargetAtTime((mode==='pause'||mode==='card'||mode==='done'?.2:on?.42:.52)*(low?.12:1),now,low?.03:.15);
+  if(mV!==no){if(RIG){hushSong(.4);mT=now+.55}mV=no;mI=0;mH=false;mN=0}
   if(mT<now){if(now-mT>1)mI=Math.ceil(mI/8)*8;mT=now+.06}
   while(mT<now+ahead){
     const st=mI%8,bar=Math.floor(mI/8),sec=Math.floor(bar/8)%4,[pr,me]=sec===2?so.B:so.A,i=mI%64,c=pr[bar%8],ch=chord(so,c),R=rig();
@@ -632,6 +636,10 @@ function music(ahead=.2){
     if(sec===1||hot||so.f4){const A=[0,2,1,3,2,1,3,2],K=L==='kal'?'mar':'kal',a=V[A[st]]+12,b=V[A[(st+3)%8]]+12;if(x==='.'&&ok(a))play(K,a,t,.8,'arp',q*1.4);if((hot||so.f4)&&ok(b))play(K,b,mT+q/2,.5,'arp',q)}
     // vurmalılar yalnızca oyunda
     if(on){if(so.f4||hot?st%2===0:!calmSec&&(st===0||st===4||st===7&&bar%4===3))play('kik',60,t,st===7?.6:1);if(!calmSec&&(st===2||st===6))play('rim',60,t);play('shk',60,t,st%2?.65:1);if(st===0||st===4)play('puf',60,mT+q*2-.27,st?.8:1);if(hot)play('shk',60,mT+q/2,.55)}
+    if(tm){ // menüde yumuşak bir vuruş, dükkân ve haritada da sürer
+      if(!calmSec&&(st===0||st===4))play('kik',60,t,.7);if(!calmSec&&(st===2||st===6&&bar%2===0))play('rim',60,t,.6);play('shk',60,t,st%2?.4:.7);
+      if(bar%2&&bar%8<4&&sec!==2){if(st===5)play('puf',60,mT+q-.26,1.25);if(st===6)play('pat',60,mT,1)}
+    }
     mI++;mT+=q;
   }
 }
