@@ -1,0 +1,99 @@
+# Codemagic bu dosyayı kendisi okur. Dört iş var:
+#   ios-testflight : iPhone uygulamasını derler, TestFlight'a yollar (Apple üyeliği gerekir)
+#   android-play   : Google Play için imzalı paket derler (Google Play hesabı ve anahtar gerekir)
+#   android-deneme : mağaza hesabı istemeden Android'e kurulabilen deneme dosyası verir
+#   ios-kontrol    : Apple üyeliği istemeden iPhone projesinin derlendiğini doğrular
+workflows:
+  ios-testflight:
+    name: iPhone, TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    integrations:
+      app_store_connect: PufPat Apple anahtari
+    environment:
+      node: 24
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.pufpat.app
+      vars:
+        XCODE_PROJECT: ios/App/App.xcodeproj
+        XCODE_SCHEME: App
+    scripts:
+      - name: Paketleri kur
+        script: npm ci
+      - name: Oyunu iPhone projesine aktar
+        script: npx cap sync ios
+      - name: Yapı numarası
+        script: cd ios/App && agvtool new-version -all "$PROJECT_BUILD_NUMBER"
+      - name: İmza profili
+        script: xcode-project use-profiles --project "$XCODE_PROJECT"
+      - name: Derle
+        script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false
+
+  android-play:
+    name: Android, Google Play paketi
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      node: 24
+      java: 21
+      android_signing:
+        - pufpat_anahtar
+    scripts:
+      - name: Android SDK yolu
+        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+      - name: Paketleri kur
+        script: npm ci
+      - name: Oyunu Android projesine aktar
+        script: npx cap sync android
+      - name: Derle
+        script: cd android && sh ./gradlew bundleRelease -PversionCode="$PROJECT_BUILD_NUMBER" -PversionName=1.0.0
+    artifacts:
+      - android/app/build/outputs/**/*.aab
+
+  android-deneme:
+    name: Android, deneme dosyası
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      node: 24
+      java: 21
+    scripts:
+      - name: Android SDK yolu
+        script: echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+      - name: Paketleri kur
+        script: npm ci
+      - name: Oyunu Android projesine aktar
+        script: npx cap sync android
+      - name: Derle
+        script: cd android && sh ./gradlew assembleDebug
+    artifacts:
+      - android/app/build/outputs/**/*.apk
+
+  ios-kontrol:
+    name: iPhone, imzasız kontrol
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    environment:
+      node: 24
+      xcode: latest
+    scripts:
+      - name: Paketleri kur
+        script: npm ci
+      - name: Oyunu iPhone projesine aktar
+        script: npx cap sync ios
+      - name: Derle
+        script: |
+          set -o pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO build | xcpretty
