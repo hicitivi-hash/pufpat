@@ -1,0 +1,62 @@
+# Her değişiklikte uygulamanın iki telefonda da derlendiğini doğrular.
+name: Derle
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: derle-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    name: Android deneme dosyası
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npx cap sync android
+      - run: cd android && sh ./gradlew assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PufPat-android-deneme
+          path: android/app/build/outputs/apk/debug/*.apk
+  ios:
+    name: iPhone derleme ve açılış
+    runs-on: xcode-27
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm ci
+      - run: npx cap sync ios
+      - name: Derle
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build | tee xcodebuild.log | grep -E "error:|warning: .*App/App|BUILD|SwiftCompile.*App\.swift" || (tail -60 xcodebuild.log; exit 1)
+      - name: Sanal iPhone'da aç ve fotoğrafla
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          APP=$(find dd/Build/Products -maxdepth 2 -name App.app | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" com.pufpat.app
+          mkdir -p ekran; sleep 4; xcrun simctl io "$UDID" screenshot ekran/1.png; sleep 20; xcrun simctl io "$UDID" screenshot ekran/2.png
+          xcrun simctl spawn "$UDID" launchctl list | grep com.pufpat.app
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-kontrol
+          path: |
+            ekran/*.png
+            xcodebuild.log
