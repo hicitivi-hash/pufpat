@@ -164,6 +164,12 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 canvas,#hud,#pw{direction:ltr}[dir=rtl] #bBack svg,[dir=rtl] #bBack2 svg{transform:scaleX(-1)}
 :is([lang=hi],[lang=ar]) :is(#ban,h2,h3,button.go){line-height:1.25}:is([lang=hi],[lang=ar]) .g b{line-height:1.3}
 #card .go{width:100%}#card .r{display:flex;gap:10px;width:100%}#card .r button{flex:1 1 auto;background:#e8edf8;padding-inline:6px;font-size:17px}
+/* yatay pencere: alçaksa menü ve kartlar küçülür, tam ekranda büyür */
+@media(min-aspect-ratio:1/1){
+@media(max-height:660px){#menu,#card{zoom:.88}}@media(max-height:560px){#menu,#card{zoom:.76}}@media(max-height:470px){#menu{zoom:.68}#card{zoom:.72}#ban{font-size:36px}#dlg{padding:8px}}
+@media(min-height:900px){#menu,#card{zoom:1.25}}@media(min-height:1040px){#menu,#card{zoom:1.4}}}
+/* titreşimi olmayan bilgisayarda titreşim düğmesi yok */
+.sabit #bVib,.sabit #bVib2,.sabit #cVib{display:none}.sabit #hud{grid-template-columns:repeat(3,var(--d)) 1fr auto}.sabit #r2{grid-column:4/6}
 </style>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dH" hidden><div id="card"></div></div>
 
@@ -241,7 +247,7 @@ Sihirbaz balon|Wizard Balloon|Zauberballon|Globo Mago|Ballon Magicien|Pallone Ma
 Balonlara dokun|Tap the balloons|Tippe auf die Ballons|Toca los globos|Touche les ballons|Tocca i palloncini|Toque nos balões|गुब्बारों को छुओ|المس البالونات
 Borular şişirip fırlatır, sen patlatırsın! Tepedeki Oburlar balon yutmaya bayılır: yuttukları her balon bir can götürür.|The pipes puff them up, you pop them! The Gulpers up top love eating balloons: every one they swallow costs you a life.|Die Rohre pusten sie auf, du lässt sie platzen! Die Vielfraße oben lieben Ballons: Jeder verschluckte kostet ein Leben.|¡Los tubos los inflan y tú los revientas! A los Tragones de arriba les encantan los globos: cada uno que se tragan te quita una vida.|Les tuyaux les gonflent, à toi de les éclater ! Les Gloutons d'en haut adorent les ballons : chaque ballon avalé coûte une vie.|I tubi li gonfiano, tu li fai scoppiare! Gli Ingordi lassù adorano i palloncini: ognuno che inghiottono ti costa una vita.|Os canos inflam e você estoura! Os Comilões lá no alto adoram balões: cada um que engolem custa uma vida.|पाइप फुलाकर उछालते हैं, तुम फोड़ो! ऊपर बैठे पेटू गुब्बारे निगलते हैं: हर निगले गुब्बारे पर एक जान जाती है।|الأنابيب تنفخها وأنت تفرقعها! الشرهون في الأعلى يحبون ابتلاع البالونات: كل بالون يبتلعونه يكلفك حياة.
 Basılı tut, şişir|Hold to inflate|Halten zum Aufpusten|Mantén pulsado para inflar|Maintiens pour gonfler|Tieni premuto per gonfiare|Segure para inflar|दबाकर फुलाओ|اضغط مطولًا لتنفخ
-Parmağını balonda tut, büyüsün. Kalabalığa sürükle ve bırak: çevresindekiler de patlar. Çok uzun tutarsan elinden kaçar!|Keep your finger on a balloon and it grows. Drag it into a crowd and let go: everything around it pops too. Hold too long and it gets away!|Halte den Finger auf einem Ballon, dann wächst er. Zieh ihn in eine Gruppe und lass los: Alles drumherum platzt mit. Zu lange, und er entwischt!|Deja el dedo sobre un globo y crecerá. Arrástralo hacia un grupo y suéltalo: los de alrededor también revientan. ¡Si tardas, se escapa!|Garde le doigt sur un ballon et il grossit. Glisse-le dans la foule et lâche : tout éclate autour. Trop longtemps, et il s'échappe !|Tieni il dito su un palloncino e crescerà. Trascinalo nel mucchio e lascialo: scoppiano anche quelli intorno. Se aspetti troppo, scappa!|Mantenha o dedo no balão e ele cresce. Arraste até um grupo e solte: os que estão em volta também estouram. Se demorar, ele foge!|गुब्बारे पर उँगली रखो, वह बढ़ेगा। भीड़ में ले जाकर छोड़ो: आसपास के भी फूटेंगे। ज़्यादा देर दबाया तो हाथ से निकल जाएगा!|أبقِ إصبعك على البالون ليكبر. اسحبه نحو المجموعة واتركه: سيفرقع ما حوله أيضًا. إن أطلت الضغط هرب منك!
+Parmağını balonda tut, büyüsün. Kalabalığa sürükle ve bırak: çevresindekiler de patlar. Çok uzun tutarsan elinden kaçar!|Press and hold a balloon and it grows. Drag it into a crowd and let go: everything around it pops too. Hold too long and it gets away!|Halte den Finger auf einem Ballon, dann wächst er. Zieh ihn in eine Gruppe und lass los: Alles drumherum platzt mit. Zu lange, und er entwischt!|Deja el dedo sobre un globo y crecerá. Arrástralo hacia un grupo y suéltalo: los de alrededor también revientan. ¡Si tardas, se escapa!|Garde le doigt sur un ballon et il grossit. Glisse-le dans la foule et lâche : tout éclate autour. Trop longtemps, et il s'échappe !|Tieni il dito su un palloncino e crescerà. Trascinalo nel mucchio e lascialo: scoppiano anche quelli intorno. Se aspetti troppo, scappa!|Mantenha o dedo no balão e ele cresce. Arraste até um grupo e solte: os que estão em volta também estouram. Se demorar, ele foge!|गुब्बारे पर उँगली रखो, वह बढ़ेगा। भीड़ में ले जाकर छोड़ो: आसपास के भी फूटेंगे। ज़्यादा देर दबाया तो हाथ से निकल जाएगा!|أبقِ إصبعك على البالون ليكبر. اسحبه نحو المجموعة واتركه: سيفرقع ما حوله أيضًا. إن أطلت الضغط هرب منك!
 Güçlerin hazır|Your powers are ready|Deine Kräfte sind bereit|Tus poderes están listos|Tes pouvoirs sont prêts|I tuoi poteri sono pronti|Seus poderes estão prontos|तुम्हारी शक्तियाँ तैयार हैं|قدراتك جاهزة
 Hortum balonları toplar, iğneler yağar, dondur her şeyi durdurur. Zor anda alttaki düğmelere bas.|The whirlwind gathers balloons, needles rain down, freeze stops everything. In a tight spot, use the buttons below.|Der Wirbelwind sammelt Ballons, Nadeln regnen herab, Frost hält alles an. Wenn es eng wird, nutze die Knöpfe unten.|El torbellino reúne globos, llueven agujas y congelar lo detiene todo. En un apuro, usa los botones de abajo.|La tornade rassemble les ballons, les aiguilles pleuvent, le gel arrête tout. En cas de coup dur, utilise les boutons du bas.|Il vortice raduna i palloncini, gli aghi piovono, il gelo ferma tutto. Nei momenti difficili usa i pulsanti in basso.|O tornado junta os balões, chovem agulhas e congelar para tudo. No aperto, use os botões de baixo.|बवंडर गुब्बारे जुटाता है, सुइयाँ बरसती हैं, जमाओ सब रोक देता है। मुश्किल में नीचे के बटन दबाओ।|الزوبعة تجمع البالونات، والإبر تمطر، والتجميد يوقف كل شيء. في اللحظات الصعبة استخدم الأزرار في الأسفل.
 Dikenli balon|Spiky balloon|Stachelballon|Globo con púas|Ballon à piques|Palloncino spinoso|Balão com espinhos|काँटेदार गुब्बारा|بالون شائك
@@ -966,7 +972,7 @@ function cloudSprite(i){
 function resize(){
   const w=innerWidth,h=innerHeight;if(!w||!h||(w===W&&h===H))return;
   const ow=F.w,ox=F.x,oh=H;W=w;H=h;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;BG={};
-  const fw=Math.min(W,Math.max(320,H*.72));dropHolds();F={x:(W-fw)/2,w:fw};for(const i of['hud','pw'])$(i).style.width=Math.min(W,fw)+'px';
+  const fw=Math.min(W,Math.max(320,H*.72));dropHolds();F={x:(W-fw)/2,w:fw};$('pw').style.width=Math.min(W,fw)+'px';$('hud').style.width=Math.min(W,Math.max(fw,430))+'px';
   if(ow&&G)for(const b of G.b){b.bx=F.x+(b.bx-ox)/ow*fw;b.x=b.bx;b.y=b.y/oh*H;b.r*=fw/ow;b.r0*=fw/ow;if(b.lt||b.pw>0){b.vy=b.vy/oh*H;b.lx=F.x+(b.lx-ox)/ow*fw;b.ly=b.ly/oh*H}}
   letters();sky();
 }
@@ -1125,7 +1131,7 @@ function drawOburs(dt){
 }
 const FULL=1,OVER=1.55,REACH=1.28,FEV=7;
 function letters(){
-  const r=Math.min(F.w*.158,H*.078),cx=W/2,tb=$('bSnd').getBoundingClientRect().bottom,cy=Math.max(H*.17,70+r*1.1,tb?tb+12+r*1.3:0); // harfler üstteki düğmelerin altında kalsın
+  const r=Math.min(F.w*.158,H*.078),cx=W/2,tb=W>F.w*1.5?0:$('bSnd').getBoundingClientRect().bottom,cy=Math.max(H*.17,70+r*1.1,tb?tb+12+r*1.3:0); // harfler üstteki düğmelerin altında kalsın
   LET=[...'PUFPAT'].map((k,i)=>({k:'_'+k,col:['#e5232e','#ffb700','#0fa3a0','#2459e0','#f0508f','#ff7a1f'][i],hx:cx+(i%3-1)*r*1.8+(i<3?-1:1)*r*.12,hy:cy+[.12,-.12,.16,2.36,2.1,2.4][i]*r,r,s:LET[i]?.s??1,ph:i*1.3}));
 }
 function dropHolds(){if(G)for(const b of G.b){b.snd?.();b.snd=null}for(const h of holds.values()){h.snd?.();h.b.held=0;h.b.r=h.b.r0}holds.clear()}
@@ -1597,7 +1603,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();hu
 /* iPhone sesi ancak parmak kalkınca açtırır, o yüzden her dokunuşun sonunda sesin açık olduğundan emin ol */
 for(const n of['touchend','pointerup','click','keydown'])document.addEventListener(n,()=>{if(S.mute||document.hidden||away)return;if(!hush||hush.paused)loud();if(!ac||ac.state!=='running')actx()},true);
 addEventListener('resize',resize);
-dilKur();resize();menu();hxInit();intro();
+document.documentElement.classList.toggle('sabit',!HAPTIC&&matchMedia('(pointer:fine)').matches);dilKur();resize();menu();hxInit();intro();
 Promise.resolve(document.fonts?.load('800 40px "Baloo 2"','BALON')).then(()=>{for(const k in SP)if(k[0]==='_')delete SP[k]},()=>{});
 requestAnimationFrame(frame);
 /* ---------- uygulama kabuğu ---------- */
