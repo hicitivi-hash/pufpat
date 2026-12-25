@@ -9,15 +9,19 @@
 @font-face{font-family:'Baloo 2';font-weight:600;font-display:block;src:url(fonts/baloo-2-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
 @font-face{font-family:'Baloo 2';font-weight:800;font-display:block;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2212}
 @font-face{font-family:'Baloo 2';font-weight:800;font-display:block;src:url(fonts/baloo-2-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+@font-face{font-family:'Baloo 2';font-weight:600;font-display:block;src:url(fonts/baloo-2-devanagari-600-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Baloo 2';font-weight:800;font-display:block;src:url(fonts/baloo-2-devanagari-800-normal.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20B9,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:600;font-display:block;src:url(fonts/baloo-bhaijaan-2-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:'Baloo Bhaijaan 2';font-weight:800;font-display:block;src:url(fonts/baloo-bhaijaan-2-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+200C-200E,U+FB50-FDFF,U+FE70-FEFC}
 *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 
 :root{color-scheme:light;--ink:#182046;--paper:#fff;--red:#d91f2d;--red2:#9c0f22;--gold:#ffc21a;--sky:#8fd0dc;
 --t:max(10px,env(safe-area-inset-top,0px));--b:max(16px,env(safe-area-inset-bottom,0px))}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{margin:0;background:var(--sky);color:var(--ink);font:600 17px/1.4 "Baloo 2","Trebuchet MS",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+body{margin:0;background:var(--sky);color:var(--ink);font:600 17px/1.4 "Baloo 2","Baloo Bhaijaan 2","Trebuchet MS",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
 h1,h2,p{margin:0}h2{font-size:34px;line-height:1.05;font-weight:800;text-wrap:balance}
-button{font:800 19px/1 "Baloo 2","Trebuchet MS",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:18px;min-height:52px;padding:4px 22px 0;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #18204638}
+button{font:800 19px/1 "Baloo 2","Baloo Bhaijaan 2","Trebuchet MS",sans-serif;color:var(--ink);background:var(--paper);border:0;border-radius:18px;min-height:52px;padding:4px 22px 0;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #18204638}
 button:active{transform:translateY(3px);box-shadow:0 2px 0 #18204638}
 button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 button.go{background:var(--red);color:#fff;font-size:26px;min-height:66px;border-radius:24px;box-shadow:0 6px 0 var(--red2)}
@@ -56,34 +60,34 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 #hud button{pointer-events:auto;grid-row:1/3;width:44px;height:44px;min-height:44px;border-radius:15px;box-shadow:0 3px 0 #18204645}#hud button svg{width:23px;height:23px}
 #bar{height:20px;margin-left:4px;border-radius:10px;background:#18204666;overflow:hidden;position:relative}
 #bar i{display:block;height:100%;width:0;border-radius:10px;background:var(--gold);transition:width .15s}
-#bar b{position:absolute;inset:0;text-align:center;white-space:nowrap;font:800 14px/22px "Baloo 2",sans-serif;color:#fff;text-shadow:0 1px 3px #182046,0 0 2px #182046}
-#sc{font:800 21px/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums;min-width:40px;text-align:right;padding-top:4px;color:#fff;text-shadow:0 2px 0 #182046aa,0 0 6px #18204688}
+#bar b{position:absolute;inset:0;text-align:center;white-space:nowrap;font:800 14px/22px "Baloo 2","Baloo Bhaijaan 2",sans-serif;color:#fff;text-shadow:0 1px 3px #182046,0 0 2px #182046}
+#sc{font:800 21px/1 "Baloo 2","Baloo Bhaijaan 2",sans-serif;font-variant-numeric:tabular-nums;min-width:40px;text-align:right;padding-top:4px;color:#fff;text-shadow:0 2px 0 #182046aa,0 0 6px #18204688}
 #bar i.boss{background:#e5232e}
 #r2{grid-column:4/6;margin-left:4px;display:flex;justify-content:space-between;align-items:center;gap:8px;height:20px;min-width:0}
-#lv{display:flex;gap:2px;height:20px;align-items:center;white-space:nowrap;font-size:14px;color:#fff;font-weight:800;text-shadow:0 1px 4px #182046,0 0 3px #182046}
+#lv{flex:none;display:flex;gap:2px;height:20px;align-items:center;white-space:nowrap;font-size:14px;color:#fff;font-weight:800;text-shadow:0 1px 4px #182046,0 0 3px #182046}
 #fw{flex:0 1 104px;min-width:44px;height:16px;border-radius:8px;background:#18204666;position:relative;overflow:hidden}
 #fv{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#ff5c9e,#ffc21a 45%,#22cfc4)}
-#fw b{position:absolute;inset:0;text-align:center;font:800 12px/18px "Baloo 2",sans-serif;color:#fff;text-shadow:0 1px 3px #182046,0 0 2px #182046}
+#fw b{position:absolute;inset:0;text-align:center;font:800 12px/18px "Baloo 2","Baloo Bhaijaan 2",sans-serif;color:#fff;text-shadow:0 1px 3px #182046,0 0 2px #182046}
 #bar,#fw{box-shadow:inset 0 0 0 1.5px #ffffff40}
 #pw{position:fixed;inset:auto 0 0;margin:auto;padding:0 12px calc(var(--b) - 2px);display:flex;justify-content:center;gap:18px;pointer-events:none}
 #pw button{pointer-events:auto;position:relative;width:60px;height:60px;border-radius:50%;padding:0;display:grid;place-items:center;background:#fff;touch-action:none;box-shadow:0 0 0 3.5px #182046,0 6px 0 1px #18204655}
 #pw svg{width:36px;height:36px}
-#pw b{position:absolute;right:-5px;top:-5px;min-width:25px;height:25px;border-radius:13px;background:#d91f2d;color:#fff;font:800 15px/27px "Baloo 2",sans-serif;padding:0 5px}
+#pw b{position:absolute;right:-5px;top:-5px;min-width:25px;height:25px;border-radius:13px;background:#d91f2d;color:#fff;font:800 15px/27px "Baloo 2","Baloo Bhaijaan 2",sans-serif;padding:0 5px}
 #pw button[aria-disabled=true]{opacity:.45}#pw button[aria-disabled=true] b{background:#5a6484}
 #lv svg{width:16px;height:21px;fill:#e5232e;transition:transform .3s,opacity .3s}
 #lv svg.x{opacity:.35;fill:#182046;transform:scale(.72)}
-#ban{z-index:5;position:fixed;inset:34% 0 auto;text-align:center;pointer-events:none;color:#fff;font:800 46px/1 "Baloo 2",sans-serif;text-shadow:0 3px 0 #182046aa,0 0 14px #182046aa;opacity:0;padding:0 16px}
-#ban small{display:block;font:800 21px/1.3 "Baloo 2",sans-serif}
+#ban{z-index:5;position:fixed;inset:34% 0 auto;text-align:center;pointer-events:none;color:#fff;font:800 46px/1 "Baloo 2","Baloo Bhaijaan 2",sans-serif;text-shadow:0 3px 0 #182046aa,0 0 14px #182046aa;opacity:0;padding:0 16px}
+#ban small{display:block;font:800 21px/1.3 "Baloo 2","Baloo Bhaijaan 2",sans-serif}
 #ban.on{animation:ban 1.5s ease-out}
 @keyframes ban{0%{opacity:0;transform:scale(.5)}15%{opacity:1;transform:scale(1.08)}25%,75%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-40px)}}
 </style>
 <div id="hud" hidden>
-  <button class="ic" id="bPause" aria-label="Duraklat"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></svg></button>
+  <button class="ic" id="bPause" aria-label="Duraklat" data-a="Duraklat"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></svg></button>
   <button class="ic" id="bMus2" aria-label="Müzik"></button>
   <button class="ic" id="bVib2" aria-label="Titreşim"></button>
   <div id="bar"><i></i><b></b></div>
-  <div id="sc" aria-label="Puan">0</div>
-  <div id="r2"><div id="lv"></div><div id="fw"><i id="fv"></i><b>Coşku</b></div></div>
+  <div id="sc" aria-label="Puan" data-a="Puan">0</div>
+  <div id="r2"><div id="lv"></div><div id="fw"><i id="fv"></i><b data-t="Coşku">Coşku</b></div></div>
 </div>
 <div id="pw" hidden><button id="b-kas"><svg aria-hidden="true"><use href="#p-kas"/></svg><b></b></button><button id="b-igne"><svg aria-hidden="true"><use href="#p-igne"/></svg><b></b></button><button id="b-don"><svg aria-hidden="true"><use href="#p-don"/></svg><b></b></button></div>
 <div id="ban" aria-live="polite"></div>
@@ -94,52 +98,52 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 #menu .go{width:min(320px,100%)}
 #menu .r{display:flex;gap:12px;width:min(320px,100%)}#menu .r button{flex:1;padding-inline:6px;font-size:18px;white-space:nowrap}
 #rec{color:#fff;font-size:17px;text-shadow:0 1px 4px #4a1a12,0 0 3px #4a1a12;text-align:center;pointer-events:none}
-#top{position:fixed;inset:0 0 auto;padding:var(--t) 12px 0;display:flex;gap:10px;align-items:center;pointer-events:none}#top>*{pointer-events:auto}#top span{margin-left:auto}
+#top{position:fixed;inset:0 0 auto;padding:var(--t) 12px 0;display:flex;gap:10px;align-items:center;pointer-events:none}#top>*{pointer-events:auto}#top span{margin-inline-start:auto}
 #menu .r{gap:12px}#menu svg.c{width:22px;height:22px;margin:0 3px -4px 8px}
 #bDay{position:relative}#bDay.new::after{content:"";position:absolute;right:-4px;top:-5px;width:17px;height:17px;border-radius:50%;background:var(--red);border:3px solid #fff}
 </style>
 <div id="menu">
   <p id="rec"></p>
   <button class="go" id="bPlay">Oyna</button>
-  <div class="r"><button id="bMap">Seviyeler</button><button id="bDay">Günün oyunu</button></div>
-  <div class="r"><button id="bShop">Dükkân</button><button id="bEnd">Sonsuz mod</button></div>
+  <div class="r"><button id="bMap" data-t="Seviyeler">Seviyeler</button><button id="bDay" data-t="Günün oyunu">Günün oyunu</button></div>
+  <div class="r"><button id="bShop">Dükkân</button><button id="bEnd" data-t="Sonsuz mod">Sonsuz mod</button></div>
 </div>
-<div id="top"><button class="ic" id="bSnd" aria-label="Efektler"></button><button class="ic" id="bMus" aria-label="Müzik"></button><button class="ic" id="bVib" aria-label="Titreşim"></button></div>
+<div id="top"><button class="ic" id="bSnd" aria-label="Efektler"></button><button class="ic" id="bMus" aria-label="Müzik"></button><button class="ic" id="bVib" aria-label="Titreşim"></button><button class="ic" id="bDil" aria-label="Dil" data-a="Dil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.4"/><path d="M3 12h18M12 2.600c-6 5.500-6 13.300 0 18.800M12 2.600c6 5.500 6 13.300 0 18.800"/></svg></button></div>
 
 <style>
 #map{position:fixed;inset:0;overflow-y:auto;background:#0d0f2b;overscroll-behavior:contain}
 #map header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:var(--t) 16px 10px;background:#0d0f2b;color:#fff}
 #map header h2{font-size:26px;padding-top:6px}
 #map section{padding:22px 12px 30px;color:#fff}
-#map section h3{margin:0 auto 10px;max-width:520px;font:800 23px/1.1 "Baloo 2",sans-serif;text-shadow:0 1px 4px #182046aa}
+#map section h3{margin:0 auto 10px;max-width:520px;font:800 23px/1.1 "Baloo 2","Baloo Bhaijaan 2",sans-serif;text-shadow:0 1px 4px #182046aa}
 #map .row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:520px;margin:auto;gap:4px}
 #map .row button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:grid;justify-items:center;text-align:center;touch-action:manipulation}
 #map .row button:nth-child(even){margin-top:26px}
 #map .row button:focus-visible{outline:4px solid var(--gold);border-radius:20px}
 #map .row svg.b{width:min(100%,82px);aspect-ratio:100/130}
-#map .row span{position:absolute;top:16%;font:800 clamp(22px,6.6vw,30px)/1.3 "Baloo 2",sans-serif;color:#fff;text-shadow:0 2px 0 #18204688}
+#map .row span{position:absolute;top:16%;font:800 clamp(22px,6.6vw,30px)/1.3 "Baloo 2","Baloo Bhaijaan 2",sans-serif;color:#fff;text-shadow:0 2px 0 #18204688}
 #map .row button[aria-disabled=true]{opacity:.42;cursor:default}
 #map .row em{display:flex;height:18px}#map .row em svg{width:18px;height:18px;fill:var(--gold)}#map .row em svg.o{fill:#ffffff66}
 </style>
-<div id="map" hidden><header><button class="ic" id="bBack" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Seviyeler</h2></header><div id="secs"></div></div>
+<div id="map" hidden><header><button class="ic" id="bBack" aria-label="Geri" data-a="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h2 data-t="Seviyeler">Seviyeler</h2></header><div id="secs"></div></div>
 
 <style>
 #shop{position:fixed;inset:0;overflow-y:auto;background:#ffcf4a;overscroll-behavior:contain;color:var(--ink)}
 #shop header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:var(--t) 16px 12px;background:#d91f2d;color:#fff}
 #shop header::after{content:"";position:absolute;inset:100% 0 auto;height:26px;background:radial-gradient(circle at 50% 0,#d91f2d 25px,#0000 25.500px) 0 0/104px 26px,radial-gradient(circle at 50% 0,#fff 25px,#0000 25.500px) 52px 0/104px 26px}
 #shop header h2{font-size:26px;padding-top:6px}
-#purse{margin-left:auto;display:flex;align-items:center;gap:7px;font:800 22px/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}#purse svg,#shop em svg,.au svg{width:25px;height:25px;flex:none;margin-top:-4px}
+#purse{margin-inline-start:auto;display:flex;align-items:center;gap:7px;font:800 22px/1 "Baloo 2","Baloo Bhaijaan 2",sans-serif;font-variant-numeric:tabular-nums}#purse svg,#shop em svg,.au svg{width:25px;height:25px;flex:none;margin-top:-4px}
 #shop main{max-width:620px;margin:auto;padding:44px 14px 40px;display:grid;gap:12px}
-#shop h3{margin:16px 0 0;font:800 23px/1.1 "Baloo 2",sans-serif}#shop main>p{max-width:46ch}
+#shop h3{margin:16px 0 0;font:800 23px/1.1 "Baloo 2","Baloo Bhaijaan 2",sans-serif}#shop main>p{max-width:46ch}
 .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .g button{padding:8px 4px 12px;display:grid;justify-items:center;gap:5px;border-radius:22px;font-size:16px}
 .g canvas{width:90px;height:100px}
-#shop em{font:800 16px/1 "Baloo 2",sans-serif;display:flex;align-items:center;gap:5px;min-height:24px;padding-top:4px}
+#shop em{font:800 16px/1 "Baloo 2","Baloo Bhaijaan 2",sans-serif;display:flex;align-items:center;gap:5px;min-height:24px;padding-top:4px}
 .g button.on{background:#182046;color:#fff}
-#gPw{display:grid;gap:12px}#gPw button{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 16px;font-size:18px}#gPw button>svg{width:44px;height:44px;flex:none}#gPw span{flex:1;display:grid;gap:3px}#gPw small{font:600 15px/1.3 "Baloo 2",sans-serif}
+#gPw{display:grid;gap:12px}#gPw button{display:flex;align-items:center;gap:12px;text-align:start;padding:10px 16px;font-size:18px}#gPw button>svg{width:44px;height:44px;flex:none}#gPw span{flex:1;display:grid;gap:3px}#gPw small{font:600 15px/1.3 "Baloo 2","Baloo Bhaijaan 2",sans-serif}
 </style>
-<div id="shop" hidden><header><button class="ic" id="bBack2" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h2>Dükkân</h2><div id="purse"></div></header>
-<main><p>Altın balon, büyük zincir, yıldız ve günün oyunu altın kazandırır.</p><h3>Güçler</h3><div id="gPw"></div><h3>Balon görünümleri</h3><div class="g" id="gSkin"></div><h3>Patlama efektleri</h3><div class="g" id="gFx"></div></main></div>
+<div id="shop" hidden><header><button class="ic" id="bBack2" aria-label="Geri" data-a="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h2 data-t="Dükkân">Dükkân</h2><div id="purse"></div></header>
+<main><p data-t="Altın balon, büyük zincir, yıldız ve günün oyunu altın kazandırır.">Altın balon, büyük zincir, yıldız ve günün oyunu altın kazandırır.</p><h3 data-t="Güçler">Güçler</h3><div id="gPw"></div><h3 data-t="Balon görünümleri">Balon görünümleri</h3><div class="g" id="gSkin"></div><h3 data-t="Patlama efektleri">Patlama efektleri</h3><div class="g" id="gFx"></div></main></div>
 
 <style>
 #dlg{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#18204666}
@@ -150,10 +154,13 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 #card .st svg.y{fill:var(--gold);animation:in .5s cubic-bezier(.2,1.8,.5,1) backwards}
 #card .st svg.y:nth-child(2){animation-delay:.25s}#card .st svg.y:nth-child(3){animation-delay:.5s}
 #pic{width:150px;height:170px;margin:-6px 0 -10px}#pic.w{width:280px;margin:-12px 0 0}
-#card .n{font:800 54px/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
-#card .big{width:110px;height:110px}.pw3{display:flex;gap:10px;justify-content:center}.pw3 i{font:800 15px/1.15 "Baloo 2",sans-serif;width:88px;display:grid;justify-items:center;gap:7px}.pw3 svg{width:66px;height:66px;padding:11px;border-radius:50%;background:#e8edf8}
-.au{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:19px}.aus{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px}#cTx{width:100%;font:600 16px/1.35 "Baloo 2",sans-serif;border:2px solid #ccd3e4;border-radius:12px;padding:8px;user-select:text;-webkit-user-select:text}
+#card .n{font:800 54px/1 "Baloo 2","Baloo Bhaijaan 2",sans-serif;font-variant-numeric:tabular-nums}
+#card .big{width:110px;height:110px}.pw3{display:flex;gap:10px;justify-content:center}.pw3 i{font:800 15px/1.15 "Baloo 2","Baloo Bhaijaan 2",sans-serif;width:88px;display:grid;justify-items:center;gap:7px}.pw3 svg{width:66px;height:66px;padding:11px;border-radius:50%;background:#e8edf8}
+.au{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:19px}.aus{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px}#cTx{width:100%;font:600 16px/1.35 "Baloo 2","Baloo Bhaijaan 2",sans-serif;border:2px solid #ccd3e4;border-radius:12px;padding:8px;user-select:text;-webkit-user-select:text}
 #card .tg button{flex:1 1 0;display:grid;justify-items:center;gap:5px;padding:11px 4px 7px;font-size:15px}#card .tg svg{width:26px;height:26px}#card .tg button[aria-pressed=false]{color:#5a6484}
+#card .dil{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}#card .dil button{background:#e8edf8;padding-inline:4px}#card .dil button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 5px 0 var(--red2)}#card .dil button:last-child:nth-child(odd){grid-column:1/3}
+canvas,#hud,#pw{direction:ltr}[dir=rtl] #bBack svg,[dir=rtl] #bBack2 svg{transform:scaleX(-1)}
+:is([lang=hi],[lang=ar]) :is(#ban,h2,h3,button.go){line-height:1.25}:is([lang=hi],[lang=ar]) .g b{line-height:1.3}
 #card .go{width:100%}#card .r{display:flex;gap:10px;width:100%}#card .r button{flex:1 1 auto;background:#e8edf8;padding-inline:6px;font-size:17px}
 </style>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dH" hidden><div id="card"></div></div>
@@ -171,6 +178,246 @@ const KEY='balon-v1';
 let S={max:1,st:{},sc:{},end:0,mute:false,mus:true,vib:true,gold:0,skin:'duz',fx:'lastik',own:{duz:1,lastik:1},pw:{kas:2,igne:2,don:2},seen:{},day:{d:'',best:0,streak:0}};
 try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');S={...S,...o,own:{...S.own,...o.own},pw:{...S.pw,...o.pw},day:{...S.day,...o.day}}}catch(e){}
 const save=()=>{const v=JSON.stringify(S);try{localStorage.setItem(KEY,v)}catch(e){}window.KABUK?.sakla(v)};
+/* ---------- diller ----------
+   Her satır: Türkçesi|İngilizce|Almanca|İspanyolca|Fransızca|İtalyanca|Portekizce|Hintçe|Arapça. Türkçesi anahtardır, {0} yerine sayı ya da ad gelir */
+const DILLER={tr:['Türkçe','tr'],en:['English','en'],de:['Deutsch','de'],es:['Español','es'],fr:['Français','fr'],it:['Italiano','it'],pt:['Português','pt-BR'],hi:['हिन्दी','hi-IN-u-nu-latn'],ar:['العربية','ar-u-nu-latn']};
+const SOZ={};for(const l of `Seviyeler|Levels|Level|Niveles|Niveaux|Livelli|Níveis|लेवल|المستويات
+Günün oyunu|Daily game|Tagesspiel|Reto diario|Défi du jour|Sfida del giorno|Desafio diário|आज का खेल|تحدي اليوم
+Dükkân|Shop|Laden|Tienda|Boutique|Negozio|Loja|दुकान|المتجر
+Sonsuz mod|Endless|Endlos|Infinito|Sans fin|Infinita|Infinito|अंतहीन|بلا نهاية
+Coşku|Fever|Fieber|Fiebre|Fièvre|Febbre|Febre|जोश|الحماس
+Oyna|Play|Spielen|Jugar|Jouer|Gioca|Jogar|खेलो|العب
+Oyna: seviye {0}|Play: level {0}|Spielen: Level {0}|Jugar: nivel {0}|Jouer : niveau {0}|Gioca: livello {0}|Jogar: nível {0}|खेलो: लेवल {0}|العب: المستوى {0}
+Şişir, patlat!|Puff it, pop it!|Puste, platze!|¡Infla y revienta!|Gonfle, éclate !|Gonfia e scoppia!|Infle e estoure!|फुलाओ, फोड़ो!|انفخ وفرقع!
+{0} / {1} yıldız, toplam {2} puan|{0} / {1} stars, {2} points in total|{0} / {1} Sterne, insgesamt {2} Punkte|{0} / {1} estrellas, {2} puntos en total|{0} / {1} étoiles, {2} points au total|{0} / {1} stelle, {2} punti in totale|{0} / {1} estrelas, {2} pontos no total|{0} / {1} सितारे, कुल {2} अंक|النجوم: {0} من {1}، المجموع: {2} نقطة
+Kilitli|Locked|Gesperrt|Bloqueado|Verrouillé|Bloccato|Bloqueado|बंद है|مغلق
+{0}. seviyeyi geçince açılır|Finish level {0} to unlock|Schaffe Level {0} zum Freischalten|Supera el nivel {0} para abrirlo|Termine le niveau {0} pour l'ouvrir|Supera il livello {0} per sbloccarla|Passe do nível {0} para abrir|लेवल {0} पार करने पर खुलेगा|يُفتح بعد اجتياز المستوى {0}
+Altın balon, büyük zincir, yıldız ve günün oyunu altın kazandırır.|Golden balloons, big chains, stars and the daily game earn you gold.|Goldballons, große Ketten, Sterne und das Tagesspiel bringen Gold.|Los globos dorados, las cadenas grandes, las estrellas y el reto diario dan oro.|Ballons dorés, grandes chaînes, étoiles et défi du jour rapportent de l'or.|Palloncini d'oro, grandi catene, stelle e sfida del giorno ti danno oro.|Balões dourados, grandes correntes, estrelas e o desafio diário rendem ouro.|सुनहरे गुब्बारे, बड़ी चेन, सितारे और आज का खेल सोना दिलाते हैं।|البالونات الذهبية والسلاسل الكبيرة والنجوم وتحدي اليوم تمنحك ذهبًا.
+Güçler|Powers|Kräfte|Poderes|Pouvoirs|Poteri|Poderes|शक्तियाँ|القدرات
+Balon görünümleri|Balloon looks|Ballon-Looks|Aspectos de globo|Styles de ballon|Aspetto palloncini|Visuais de balão|गुब्बारों के रूप|أشكال البالونات
+Patlama efektleri|Pop effects|Platz-Effekte|Efectos de explosión|Effets d'éclatement|Effetti di scoppio|Efeitos de estouro|फूटने के असर|تأثيرات الفرقعة
+Kullan|Use|Nutzen|Usar|Utiliser|Usa|Usar|चुनो|استخدم
+Kullanılıyor|In use|Aktiv|En uso|Utilisé|In uso|Em uso|चालू|مستخدم
+Altın yetmiyor|Not enough gold|Zu wenig Gold|Falta oro|Pas assez d'or|Oro insufficiente|Ouro insuficiente|सोना कम है|الذهب لا يكفي
+{0} altın daha lazım|You need {0} more gold|Dir fehlen {0} Gold|Te faltan {0} de oro|Il te manque {0} d'or|Ti mancano {0} di oro|Faltam {0} de ouro|{0} सोना और चाहिए|ينقصك {0} من الذهب
+Peri bacaları|Fairy chimneys|Feenkamine|Chimeneas de hadas|Cheminées de fées|Camini delle fate|Chaminés de fadas|परियों की चिमनियाँ|مداخن الجنيات
+Bulutların üstü|Above the clouds|Über den Wolken|Sobre las nubes|Au-dessus des nuages|Sopra le nuvole|Acima das nuvens|बादलों के ऊपर|فوق الغيوم
+Gün batımı|Sunset|Sonnenuntergang|Atardecer|Coucher de soleil|Tramonto|Pôr do sol|सूर्यास्त|الغروب
+Yıldızlı gece|Starry night|Sternennacht|Noche estrellada|Nuit étoilée|Notte stellata|Noite estrelada|तारों भरी रात|ليلة النجوم
+Uzay|Space|Weltraum|Espacio|Espace|Spazio|Espaço|अंतरिक्ष|الفضاء
+Boğaz|Bosphorus|Bosporus|Bósforo|Bosphore|Bosforo|Bósforo|बोस्फोरस|البوسفور
+Lunapark|Funfair|Rummelplatz|Feria|Fête foraine|Luna park|Parque|मेला|مدينة الملاهي
+Düz|Plain|Schlicht|Liso|Uni|Semplice|Liso|सादा|سادة
+Puantiye|Dots|Punkte|Lunares|Pois|Pois|Bolinhas|बिंदी|منقّط
+Çizgili|Stripes|Streifen|Rayas|Rayures|Righe|Listras|धारीदार|مخطط
+Papatya|Daisy|Blümchen|Margarita|Pâquerette|Margherita|Margarida|डेज़ी|أقحوان
+Yıldızlı|Stars|Sterne|Estrellas|Étoiles|Stelle|Estrelas|सितारे|نجوم
+Nazarlıklı|Lucky bead|Glücksperle|Amuleto|Porte-bonheur|Amuleto|Amuleto|नज़र बट्टू|خرزة زرقاء
+Partici|Party|Party|Fiesta|Fêtard|Festa|Festa|पार्टी|حفلة
+Kedi|Cat|Katze|Gato|Chat|Gatto|Gato|बिल्ली|قطة
+Disko topu|Disco ball|Discokugel|Bola disco|Boule disco|Palla disco|Globo disco|डिस्को बॉल|كرة ديسكو
+Lastik|Rubber|Gummi|Goma|Caoutchouc|Gomma|Borracha|रबर|مطاط
+Konfeti|Confetti|Konfetti|Confeti|Confettis|Coriandoli|Confete|कंफ़ेटी|قصاصات
+Kalp|Hearts|Herzen|Corazones|Cœurs|Cuori|Corações|दिल|قلوب
+Yıldız tozu|Stardust|Glitzer|Polvo estelar|Étoiles filantes|Polvere stellare|Poeira estelar|तारों की धूल|غبار النجوم
+Boya|Paint|Farbe|Pintura|Peinture|Vernice|Tinta|रंग|ألوان
+Çiçek|Flowers|Blumen|Flores|Fleurs|Fiori|Flores|फूल|زهور
+Hortum|Whirlwind|Wirbelwind|Torbellino|Tornade|Vortice|Tornado|बवंडर|الزوبعة
+İğne yağmuru|Needle rain|Nadelregen|Lluvia de agujas|Pluie d'aiguilles|Pioggia di aghi|Chuva de agulhas|सुई की बारिश|مطر الإبر
+Dondur|Freeze|Frost|Congelar|Gel|Gelo|Congelar|जमाओ|تجميد
+Balonları ortada toplar|Pulls balloons to the middle|Zieht Ballons in die Mitte|Reúne los globos en el centro|Rassemble les ballons au centre|Raduna i palloncini al centro|Junta os balões no centro|गुब्बारों को बीच में खींचता है|تجمع البالونات في الوسط
+Gökten iğne yağdırır|Rains needles from the sky|Lässt Nadeln regnen|Hace llover agujas|Fait pleuvoir des aiguilles|Fa piovere aghi dal cielo|Faz chover agulhas|आसमान से सुइयाँ बरसाता है|يُمطر إبرًا من السماء
+Her şeyi durdurur|Stops everything|Hält alles an|Lo detiene todo|Arrête tout|Ferma tutto|Para tudo|सब कुछ रोक देता है|يوقف كل شيء
+{0}. Sende {1} tane var.|{0}. You have {1}.|{0}. Du hast {1}.|{0}. Tienes {1}.|{0}. Tu en as {1}.|{0}. Ne hai {1}.|{0}. Você tem {1}.|{0}। तुम्हारे पास: {1}|{0}. لديك: {1}
+Kral balon|King Balloon|König Ballon|Rey Globo|Roi Ballon|Re Pallone|Rei Balão|राजा गुब्बारा|البالون الملك
+Pilot balon|Pilot Balloon|Pilot Ballon|Globo Piloto|Ballon Pilote|Pallone Pilota|Balão Piloto|पायलट गुब्बारा|البالون الطيار
+Kirpi balon|Hedgehog Balloon|Igel-Ballon|Globo Erizo|Ballon Hérisson|Pallone Riccio|Balão Ouriço|साही गुब्बारा|البالون القنفذ
+İkiz balon|Twin Balloon|Zwillingsballon|Globo Gemelo|Ballon Jumeau|Pallone Gemello|Balão Gêmeo|जुड़वाँ गुब्बारा|البالون التوأم
+Uzaylı balon|Alien Balloon|Alien-Ballon|Globo Alien|Ballon Alien|Pallone Alieno|Balão Alien|एलियन गुब्बारा|البالون الفضائي
+Kaptan balon|Captain Balloon|Kapitän Ballon|Globo Capitán|Ballon Capitaine|Pallone Capitano|Balão Capitão|कप्तान गुब्बारा|البالون القبطان
+Sihirbaz balon|Wizard Balloon|Zauberballon|Globo Mago|Ballon Magicien|Pallone Mago|Balão Mago|जादूगर गुब्बारा|البالون الساحر
+Balonlara dokun|Tap the balloons|Tippe auf die Ballons|Toca los globos|Touche les ballons|Tocca i palloncini|Toque nos balões|गुब्बारों को छुओ|المس البالونات
+Borular şişirip fırlatır, sen patlatırsın! Tepedeki Oburlar balon yutmaya bayılır: yuttukları her balon bir can götürür.|The pipes puff them up, you pop them! The Gulpers up top love eating balloons: every one they swallow costs you a life.|Die Rohre pusten sie auf, du lässt sie platzen! Die Vielfraße oben lieben Ballons: Jeder verschluckte kostet ein Leben.|¡Los tubos los inflan y tú los revientas! A los Tragones de arriba les encantan los globos: cada uno que se tragan te quita una vida.|Les tuyaux les gonflent, à toi de les éclater ! Les Gloutons d'en haut adorent les ballons : chaque ballon avalé coûte une vie.|I tubi li gonfiano, tu li fai scoppiare! Gli Ingordi lassù adorano i palloncini: ognuno che inghiottono ti costa una vita.|Os canos inflam e você estoura! Os Comilões lá no alto adoram balões: cada um que engolem custa uma vida.|पाइप फुलाकर उछालते हैं, तुम फोड़ो! ऊपर बैठे पेटू गुब्बारे निगलते हैं: हर निगले गुब्बारे पर एक जान जाती है।|الأنابيب تنفخها وأنت تفرقعها! الشرهون في الأعلى يحبون ابتلاع البالونات: كل بالون يبتلعونه يكلفك حياة.
+Basılı tut, şişir|Hold to inflate|Halten zum Aufpusten|Mantén pulsado para inflar|Maintiens pour gonfler|Tieni premuto per gonfiare|Segure para inflar|दबाकर फुलाओ|اضغط مطولًا لتنفخ
+Parmağını balonda tut, büyüsün. Kalabalığa sürükle ve bırak: çevresindekiler de patlar. Çok uzun tutarsan elinden kaçar!|Keep your finger on a balloon and it grows. Drag it into a crowd and let go: everything around it pops too. Hold too long and it gets away!|Halte den Finger auf einem Ballon, dann wächst er. Zieh ihn in eine Gruppe und lass los: Alles drumherum platzt mit. Zu lange, und er entwischt!|Deja el dedo sobre un globo y crecerá. Arrástralo hacia un grupo y suéltalo: los de alrededor también revientan. ¡Si tardas, se escapa!|Garde le doigt sur un ballon et il grossit. Glisse-le dans la foule et lâche : tout éclate autour. Trop longtemps, et il s'échappe !|Tieni il dito su un palloncino e crescerà. Trascinalo nel mucchio e lascialo: scoppiano anche quelli intorno. Se aspetti troppo, scappa!|Mantenha o dedo no balão e ele cresce. Arraste até um grupo e solte: os que estão em volta também estouram. Se demorar, ele foge!|गुब्बारे पर उँगली रखो, वह बढ़ेगा। भीड़ में ले जाकर छोड़ो: आसपास के भी फूटेंगे। ज़्यादा देर दबाया तो हाथ से निकल जाएगा!|أبقِ إصبعك على البالون ليكبر. اسحبه نحو المجموعة واتركه: سيفرقع ما حوله أيضًا. إن أطلت الضغط هرب منك!
+Güçlerin hazır|Your powers are ready|Deine Kräfte sind bereit|Tus poderes están listos|Tes pouvoirs sont prêts|I tuoi poteri sono pronti|Seus poderes estão prontos|तुम्हारी शक्तियाँ तैयार हैं|قدراتك جاهزة
+Hortum balonları toplar, iğneler yağar, dondur her şeyi durdurur. Zor anda alttaki düğmelere bas.|The whirlwind gathers balloons, needles rain down, freeze stops everything. In a tight spot, use the buttons below.|Der Wirbelwind sammelt Ballons, Nadeln regnen herab, Frost hält alles an. Wenn es eng wird, nutze die Knöpfe unten.|El torbellino reúne globos, llueven agujas y congelar lo detiene todo. En un apuro, usa los botones de abajo.|La tornade rassemble les ballons, les aiguilles pleuvent, le gel arrête tout. En cas de coup dur, utilise les boutons du bas.|Il vortice raduna i palloncini, gli aghi piovono, il gelo ferma tutto. Nei momenti difficili usa i pulsanti in basso.|O tornado junta os balões, chovem agulhas e congelar para tudo. No aperto, use os botões de baixo.|बवंडर गुब्बारे जुटाता है, सुइयाँ बरसती हैं, जमाओ सब रोक देता है। मुश्किल में नीचे के बटन दबाओ।|الزوبعة تجمع البالونات، والإبر تمطر، والتجميد يوقف كل شيء. في اللحظات الصعبة استخدم الأزرار في الأسفل.
+Dikenli balon|Spiky balloon|Stachelballon|Globo con púas|Ballon à piques|Palloncino spinoso|Balão com espinhos|काँटेदार गुब्बारा|بالون شائك
+Sakın dokunma! Şişirdiğin balonu da ona değdirme, yoksa can kaybedersin.|Don't touch it! Keep the balloon you're inflating away from it too, or you'll lose a life.|Nicht berühren! Halte auch deinen aufgepusteten Ballon fern, sonst verlierst du ein Leben.|¡No lo toques! Tampoco le acerques el globo que inflas o perderás una vida.|N'y touche pas ! Éloigne aussi le ballon que tu gonfles, sinon tu perds une vie.|Non toccarlo! Tieni lontano anche il palloncino che gonfi, o perderai una vita.|Não toque! Mantenha longe também o balão que está inflando, ou você perde uma vida.|इसे मत छुओ! फुलाया हुआ गुब्बारा भी इससे दूर रखो, वरना जान जाएगी।|لا تلمسه! وأبعد عنه البالون الذي تنفخه أيضًا، وإلا خسرت حياة.
+Üst üste dokun. Yanında şişirilmiş balon patlatırsan çok daha fazla hasar alır.|Tap it again and again. Popping an inflated balloon next to it does far more damage.|Tippe immer wieder. Ein aufgepusteter Ballon, der daneben platzt, macht viel mehr Schaden.|Tócalo una y otra vez. Un globo inflado que reviente a su lado hace mucho más daño.|Touche-le encore et encore. Un ballon gonflé qui éclate à côté fait bien plus de dégâts.|Toccalo più volte. Un palloncino gonfiato che scoppia lì vicino fa molti più danni.|Toque várias vezes. Um balão inflado que estoura ao lado causa muito mais dano.|बार-बार छुओ। इसके पास फुलाया हुआ गुब्बारा फोड़ो तो कहीं ज़्यादा चोट लगती है।|المسه مرة بعد مرة. إذا فرقعت بالونًا منفوخًا بقربه أصابه ضرر أكبر بكثير.
+Ninja balon|Ninja balloon|Ninja-Ballon|Globo ninja|Ballon ninja|Palloncino ninja|Balão ninja|निंजा गुब्बारा|بالون النينجا
+Küçük ve çok hızlı. Yakalarsan iki kat puan.|Small and very fast. Catch it for double points.|Klein und sehr schnell. Erwischt du ihn, gibt es doppelte Punkte.|Pequeño y muy rápido. Si lo atrapas, puntos dobles.|Petit et très rapide. Attrape-le pour doubler tes points.|Piccolo e velocissimo. Prendilo per il doppio dei punti.|Pequeno e muito rápido. Pegue-o e ganhe pontos em dobro.|छोटा और बहुत तेज़। पकड़ लिया तो दोगुने अंक।|صغير وسريع جدًا. إن أمسكته نلت ضعف النقاط.
+Zincir görevi|Chain mission|Kettenaufgabe|Misión de cadena|Mission chaîne|Missione catena|Missão corrente|चेन मिशन|مهمة السلاسل
+Bu kez sayı değil, zincir önemli: bir seferde en az 3 balon patlat. Bunu 3 kez yap.|This time it's chains that count: pop at least 3 balloons at once. Do it 3 times.|Diesmal zählen Ketten: Lass mindestens 3 Ballons auf einmal platzen. Und das 3 Mal.|Esta vez cuentan las cadenas: revienta al menos 3 globos a la vez. Hazlo 3 veces.|Cette fois, ce sont les chaînes qui comptent : éclate au moins 3 ballons d'un coup, 3 fois.|Stavolta contano le catene: fai scoppiare almeno 3 palloncini insieme. Fallo 3 volte.|Desta vez valem as correntes: estoure pelo menos 3 balões de uma vez. Faça isso 3 vezes.|इस बार चेन गिनी जाएगी: एक बार में कम से कम 3 गुब्बारे फोड़ो। ऐसा 3 बार करो।|هذه المرة السلاسل هي المهمة: فرقع 3 بالونات على الأقل دفعة واحدة، وكرر ذلك 3 مرات.
+Rüzgâr çıktı|The wind is up|Wind kommt auf|Se levanta viento|Le vent se lève|Si alza il vento|O vento chegou|हवा चल पड़ी|هبّت الريح
+Balonlar artık sağa sola savruluyor.|Balloons now drift from side to side.|Die Ballons treiben jetzt hin und her.|Ahora los globos se mueven de lado a lado.|Les ballons dérivent maintenant de gauche à droite.|Ora i palloncini ondeggiano da un lato all'altro.|Agora os balões balançam de um lado para o outro.|अब गुब्बारे इधर-उधर डोलते हैं।|البالونات تتمايل الآن يمينًا ويسارًا.
+Şövalye balon|Knight balloon|Ritterballon|Globo caballero|Ballon chevalier|Palloncino cavaliere|Balão cavaleiro|शूरवीर गुब्बारा|البالون الفارس
+Zırhı var: dokunarak iki vuruşta, şişirilmiş balonla tek seferde patlar.|It wears armour: two taps, or a single inflated blast, will pop it.|Er trägt Rüstung: zweimal tippen, oder ein aufgepusteter Ballon genügt.|Lleva armadura: dos toques, o un solo globo inflado, y revienta.|Il porte une armure : deux touches, ou un seul ballon gonflé, suffisent.|Ha l'armatura: due tocchi, o un solo palloncino gonfiato, e scoppia.|Tem armadura: dois toques, ou um único balão inflado, e ele estoura.|इसके पास कवच है: दो बार छूने से, या एक फुलाए हुए गुब्बारे से फूटता है।|لديه درع: يفرقع بلمستين، أو ببالون منفوخ واحد.
+Buluta saklanınca dokunmak işlemez. Şişirilmiş balon patlatırsan bulut dağılır.|Taps don't work while it hides in a cloud. Pop an inflated balloon to blow the cloud away.|Versteckt er sich in der Wolke, hilft Tippen nicht. Ein aufgepusteter Ballon vertreibt sie.|Si se esconde en la nube, tocarlo no sirve. Revienta un globo inflado para disiparla.|Caché dans son nuage, il ne craint rien. Éclate un ballon gonflé pour chasser le nuage.|Quando si nasconde nella nuvola, toccarlo non serve. Fai scoppiare un palloncino gonfiato per dissolverla.|Escondido na nuvem, tocar não adianta. Estoure um balão inflado para espalhar a nuvem.|बादल में छिपा हो तो छूना बेकार है। फुलाया हुआ गुब्बारा फोड़ो, बादल हट जाएगा।|حين يختبئ في الغيمة لا ينفع اللمس. فرقع بالونًا منفوخًا لتتبدد الغيمة.
+Yavrulu balon|Mama balloon|Mama-Ballon|Globo mamá|Ballon maman|Mamma palloncino|Balão mamãe|माँ गुब्बारा|البالون الأم
+Patlayınca içinden üç küçük balon çıkar.|When it pops, three little balloons come out.|Platzt er, kommen drei kleine Ballons heraus.|Al reventar salen tres globitos.|En éclatant, il libère trois petits ballons.|Quando scoppia, escono tre palloncini piccoli.|Ao estourar, saem três balõezinhos.|फूटने पर तीन छोटे गुब्बारे निकलते हैं।|عندما يفرقع تخرج منه ثلاثة بالونات صغيرة.
+Hayalet balon|Ghost balloon|Geisterballon|Globo fantasma|Ballon fantôme|Palloncino fantasma|Balão fantasma|भूत गुब्बारा|البالون الشبح
+Bir görünür bir kaybolur. Yerini aklında tut.|Now you see it, now you don't. Remember where it was.|Mal da, mal weg. Merk dir, wo er war.|Aparece y desaparece. Recuerda dónde estaba.|Il apparaît et disparaît. Retiens sa place.|Appare e scompare. Ricorda dov'era.|Aparece e some. Lembre onde ele estava.|कभी दिखता है, कभी गायब। जगह याद रखो।|يظهر ثم يختفي. تذكّر مكانه.
+Renk görevi|Colour mission|Farbaufgabe|Misión de color|Mission couleur|Missione colore|Missão de cor|रंग मिशन|مهمة الألوان
+Yalnızca mavi balonlar sayılır. Diğerleri kaçarsa can gitmez.|Only blue balloons count. Missing the others costs nothing.|Nur blaue Ballons zählen. Die anderen zu verpassen kostet nichts.|Solo cuentan los globos azules. Si escapan otros, no pierdes vidas.|Seuls les ballons bleus comptent. Rater les autres ne coûte rien.|Contano solo i palloncini blu. Se scappano gli altri, non perdi vite.|Só os balões azuis contam. Se os outros fugirem, você não perde vida.|सिर्फ़ नीले गुब्बारे गिने जाएँगे। बाकी छूटें तो जान नहीं जाती।|تُحسب البالونات الزرقاء فقط. إن أفلت غيرها لا تخسر حياة.
+Titreyince dikenleri çıkacak demektir. Dikenliyken dokunma, içeri çekmesini bekle.|When it shakes, the spikes are coming. Don't touch it then: wait until they go back in.|Zittert er, kommen die Stacheln. Dann nicht berühren: Warte, bis er sie einzieht.|Si tiembla, van a salir las púas. No lo toques: espera a que las esconda.|S'il tremble, les piques arrivent. N'y touche pas : attends qu'il les rentre.|Se trema, stanno per uscire gli aculei. Non toccarlo: aspetta che li ritiri.|Quando treme, os espinhos vão sair. Não toque: espere ele recolher.|काँपे तो समझो काँटे निकलने वाले हैं। तब मत छुओ, काँटे अंदर जाने का इंतज़ार करो।|إذا ارتجف فأشواكه على وشك الخروج. لا تلمسه حينها، وانتظر حتى يُدخلها.
+Balon sürüsü|Balloon swarm|Ballonschwarm|Enjambre de globos|Nuée de ballons|Sciame di palloncini|Enxame de balões|गुब्बारों का झुंड|سرب البالونات
+Küçükler artık beşli gruplar hâlinde geliyor.|The little ones now come in groups of five.|Die Kleinen kommen jetzt in Fünfergruppen.|Los pequeños vienen ahora en grupos de cinco.|Les petits arrivent maintenant par groupes de cinq.|I piccoli ora arrivano a gruppi di cinque.|Os pequenos agora vêm em grupos de cinco.|छोटे गुब्बारे अब पाँच-पाँच के झुंड में आते हैं।|الصغار تأتي الآن في مجموعات من خمسة.
+Fırıldak balon|Swirly balloon|Kreiselballon|Globo remolino|Ballon tourbillon|Palloncino a spirale|Balão espiral|चकरी गुब्बारा|البالون الدوّار
+Geniş kıvrımlar çizerek yükselir.|It rises in wide curves.|Er steigt in weiten Bögen auf.|Sube dibujando curvas amplias.|Il monte en larges courbes.|Sale disegnando ampie curve.|Sobe fazendo curvas largas.|चौड़े मोड़ बनाते हुए ऊपर जाता है।|يصعد في منحنيات واسعة.
+Canı yarıya inince ikiye bölünür. İkisini de patlat.|At half health it splits in two. Pop them both.|Bei halber Energie teilt er sich. Lass beide platzen.|Con media vida se divide en dos. Revienta ambos.|À la moitié de sa vie, il se divise en deux. Éclate les deux.|A metà energia si divide in due. Falli scoppiare entrambi.|Com metade da vida ele se divide em dois. Estoure os dois.|आधी जान बचने पर दो में बँट जाता है। दोनों को फोड़ो।|عندما تنتصف طاقته ينقسم إلى اثنين. فرقعهما معًا.
+Borular geziyor|The pipes are moving|Die Rohre wandern|Los tubos se mueven|Les tuyaux se déplacent|I tubi si muovono|Os canos se movem|पाइप घूम रहे हैं|الأنابيب تتحرك
+Uzayda borular aşağı yukarı süzülüyor. Balonun nereden çıkacağını takip et!|In space the pipes float up and down. Watch where the next balloon comes from!|Im All schweben die Rohre auf und ab. Achte darauf, wo der nächste Ballon herauskommt!|En el espacio los tubos flotan arriba y abajo. ¡Fíjate por dónde sale el globo!|Dans l'espace, les tuyaux flottent de haut en bas. Surveille d'où sort le ballon !|Nello spazio i tubi fluttuano su e giù. Osserva da dove esce il palloncino!|No espaço os canos flutuam para cima e para baixo. Veja de onde sai o balão!|अंतरिक्ष में पाइप ऊपर-नीचे तैरते हैं। देखो गुब्बारा कहाँ से निकलेगा!|في الفضاء تطفو الأنابيب صعودًا وهبوطًا. راقب من أين سيخرج البالون!
+Çevresinde dönen uydular onu korur. Önce uyduları patlat.|The satellites circling it are its shield. Pop them first.|Kreisende Satelliten schützen ihn. Lass zuerst sie platzen.|Los satélites que lo rodean lo protegen. Reviéntalos primero.|Les satellites qui tournent autour le protègent. Éclate-les d'abord.|I satelliti che gli girano intorno lo proteggono. Fai scoppiare prima quelli.|Os satélites em volta o protegem. Estoure-os primeiro.|चारों ओर घूमते उपग्रह इसे बचाते हैं। पहले उन्हें फोड़ो।|الأقمار التي تدور حوله تحميه. فرقعها أولًا.
+Mıknatıs balon|Magnet balloon|Magnetballon|Globo imán|Ballon aimant|Palloncino magnete|Balão ímã|चुंबक गुब्बारा|البالون المغناطيس
+Çevresindeki balonları kendine çeker. Kalabalık toplanınca hepsini birden patlat!|It pulls nearby balloons in. Wait for a crowd, then pop them all at once!|Er zieht Ballons an. Warte auf ein Gedränge und lass alle auf einmal platzen!|Atrae a los globos cercanos. ¡Espera a que se junten y reviéntalos de golpe!|Il attire les ballons voisins. Attends la foule, puis éclate tout d'un coup !|Attira i palloncini vicini. Aspetta il mucchio e falli scoppiare tutti insieme!|Ele puxa os balões próximos. Espere juntar e estoure todos de uma vez!|यह आसपास के गुब्बारे खींचता है। भीड़ जुटने पर सबको एक साथ फोड़ो!|يجذب البالونات القريبة إليه. انتظر حتى تتجمع ثم فرقعها كلها دفعة واحدة!
+Denizden zıplayıp geri dalar. Havadayken yakala.|It leaps out of the sea and dives back in. Catch it in mid-air.|Er springt aus dem Meer und taucht wieder ab. Erwisch ihn in der Luft.|Salta del mar y vuelve a zambullirse. Atrápalo en el aire.|Il bondit hors de la mer puis replonge. Attrape-le en l'air.|Salta fuori dal mare e si rituffa. Colpiscilo in aria.|Ele salta do mar e mergulha de novo. Pegue-o no ar.|समुद्र से उछलकर फिर डुबकी लगाता है। हवा में ही पकड़ो।|يقفز من البحر ثم يغوص من جديد. أصبه وهو في الهواء.
+Palyaço balon|Clown balloon|Clownballon|Globo payaso|Ballon clown|Palloncino pagliaccio|Balão palhaço|जोकर गुब्बारा|البالون المهرج
+Dokununca kahkaha atıp kaçar. İkinci dokunuşta ya da zincirde patlar.|Tap it and it laughs and dodges. The second tap, or a chain, pops it.|Tippst du ihn an, lacht er und weicht aus. Beim zweiten Mal oder in einer Kette platzt er.|Si lo tocas, se ríe y escapa. Revienta al segundo toque o en una cadena.|Touche-le : il rit et s'esquive. La deuxième touche, ou une chaîne, l'éclate.|Se lo tocchi, ride e scappa. Scoppia al secondo tocco o in una catena.|Ao tocar, ele ri e foge. No segundo toque, ou numa corrente, estoura.|छूने पर हँसकर भागता है। दूसरी बार छूने पर या चेन में फूटता है।|إذا لمسته ضحك وهرب. يفرقع باللمسة الثانية أو ضمن سلسلة.
+Üçünden yalnızca biri gerçek. Parlayanı gözünle takip et!|Only one of the three is real. Follow the glowing one!|Nur einer der drei ist echt. Behalte den leuchtenden im Auge!|Solo uno de los tres es real. ¡Sigue al que brilla!|Un seul des trois est vrai. Suis celui qui brille !|Solo uno dei tre è vero. Segui quello che brilla!|Só um dos três é verdadeiro. Siga o que brilha!|तीन में से सिर्फ़ एक असली है। चमकने वाले पर नज़र रखो!|واحد فقط من الثلاثة حقيقي. تابع بعينيك البالون المتوهج!
+mavi|blue|blaue|azules|bleus|blu|azuis|नीले|الزرقاء
+sarı|yellow|gelbe|amarillos|jaunes|gialli|amarelos|पीले|الصفراء
+turkuaz|turquoise|türkise|turquesa|turquoise|turchesi|turquesa|फ़िरोज़ी|الفيروزية
+kırmızı|red|rote|rojos|rouges|rossi|vermelhos|लाल|الحمراء
+zincir|chains|Ketten|cadenas|chaînes|catene|correntes|चेन|سلاسل
+{0} kaçmadan patlat|Pop it before it escapes!|Lass ihn platzen, bevor er entkommt!|¡Reviéntalo antes de que escape!|Éclate-le avant qu'il s'échappe !|Fallo scoppiare prima che scappi!|Estoure antes que ele fuja!|भागने से पहले फोड़ दो!|فرقعه قبل أن يهرب!
+{0} balon patlat|Pop {0} balloons|Lass {0} Ballons platzen|Revienta {0} globos|Éclate {0} ballons|Fai scoppiare {0} palloncini|Estoure {0} balões|{0} गुब्बारे फोड़ो|فرقع {0} من البالونات
+{0} {1} balon patlat|Pop {0} {1} balloons|Lass {0} {1} Ballons platzen|Revienta {0} globos {1}|Éclate {0} ballons {1}|Fai scoppiare {0} palloncini {1}|Estoure {0} balões {1}|{0} {1} गुब्बारे फोड़ो|فرقع {0} من البالونات {1}
+Bir seferde en az {0} balon, {1} kez|At least {0} balloons at once, {1} times|Mindestens {0} Ballons auf einmal, {1} Mal|Al menos {0} globos a la vez, {1} veces|Au moins {0} ballons d'un coup, {1} fois|Almeno {0} palloncini insieme, {1} volte|Pelo menos {0} balões de uma vez, {1} vezes|एक बार में कम से कम {0} गुब्बारे, {1} बार|{0} بالونات على الأقل دفعة واحدة، {1} مرات
+Seviye {0}|Level {0}|Level {0}|Nivel {0}|Niveau {0}|Livello {0}|Nível {0}|लेवल {0}|المستوى {0}
+Başla|Start|Los|Empezar|Commencer|Inizia|Começar|शुरू|ابدأ
+Başla!|Go!|Los!|¡Ya!|C'est parti !|Via!|Já!|शुरू!|انطلق!
+Hazır!|Ready!|Bereit!|¡Listos!|Prêt !|Pronti!|Preparar!|तैयार!|استعد!
+Dayanabildiğin kadar dayan|Last as long as you can|Halte so lange durch, wie du kannst|Aguanta todo lo que puedas|Tiens le plus longtemps possible|Resisti più che puoi|Aguente o máximo que puder|जितना टिक सको, टिको|اصمد قدر ما تستطيع
+Hızlanıyor!|Speeding up!|Es wird schneller!|¡Más rápido!|Ça accélère !|Si accelera!|Mais rápido!|रफ़्तार बढ़ रही है!|السرعة تزداد!
+Coşku günü|Fever day|Fiebertag|Día de fiebre|Jour de fièvre|Giorno febbre|Dia da febre|जोश का दिन|يوم الحماس
+Coşku iki kat hızlı dolar.|Fever fills up twice as fast.|Das Fieber füllt sich doppelt so schnell.|La fiebre se llena el doble de rápido.|La fièvre se remplit deux fois plus vite.|La febbre si riempie due volte più in fretta.|A febre enche duas vezes mais rápido.|जोश दोगुनी तेज़ी से भरता है।|يمتلئ الحماس بسرعة مضاعفة.
+Küme günü|Cluster day|Gruppentag|Día de grupos|Jour des groupes|Giorno dei gruppi|Dia dos grupos|झुंड का दिन|يوم المجموعات
+Balonlar hep kalabalık gelir.|Balloons always come in crowds.|Die Ballons kommen immer in Gruppen.|Los globos siempre vienen en grupo.|Les ballons arrivent toujours en groupe.|I palloncini arrivano sempre in gruppo.|Os balões sempre vêm em grupo.|गुब्बारे हमेशा झुंड में आते हैं।|البالونات تأتي دائمًا في مجموعات.
+Minik günü|Tiny day|Winzlingstag|Día diminuto|Jour des minis|Giorno mini|Dia dos pequeninos|नन्हा दिन|يوم الصغار
+Her şey küçücük.|Everything is tiny.|Alles ist winzig.|Todo es diminuto.|Tout est minuscule.|È tutto piccolissimo.|Tudo é pequenininho.|सब कुछ नन्हा-सा है।|كل شيء صغير جدًا.
+Fişek günü|Rocket day|Raketentag|Día de cohetes|Jour des fusées|Giorno dei razzi|Dia dos foguetes|रॉकेट का दिन|يوم الصواريخ
+Fişek balonlar gökten yağar.|Rocket balloons everywhere.|Überall Raketenballons.|Globos cohete por todas partes.|Des ballons-fusées partout.|Palloncini razzo ovunque.|Balões-foguete por toda parte.|हर तरफ़ रॉकेट गुब्बारे।|بالونات صاروخية في كل مكان.
+Rüzgâr günü|Windy day|Windtag|Día de viento|Jour de vent|Giorno di vento|Dia de vento|हवा का दिन|يوم الرياح
+Sıkı tutun, çok esiyor.|Hold on tight, it's blowing hard.|Halt dich fest, es weht kräftig.|Agárrate, sopla muy fuerte.|Accroche-toi, ça souffle fort.|Tieniti forte, tira un gran vento.|Segure firme, está ventando muito.|कसकर पकड़ो, तेज़ हवा है।|تمسّك جيدًا، الريح قوية.
+Altın günü|Golden day|Goldtag|Día de oro|Jour doré|Giorno d'oro|Dia de ouro|सुनहरा दिन|يوم الذهب
+Altın balonlar her yerde.|Golden balloons everywhere.|Überall goldene Ballons.|Globos dorados por todas partes.|Des ballons dorés partout.|Palloncini d'oro ovunque.|Balões dourados por toda parte.|हर तरफ़ सुनहरे गुब्बारे।|بالونات ذهبية في كل مكان.
+Hayalet günü|Ghost day|Geistertag|Día fantasma|Jour fantôme|Giorno fantasma|Dia fantasma|भूतों का दिन|يوم الأشباح
+Balonların çoğu görünmez oluyor.|Most balloons fade out of sight.|Die meisten Ballons werden unsichtbar.|Casi todos los globos se vuelven invisibles.|La plupart des ballons deviennent invisibles.|Quasi tutti i palloncini diventano invisibili.|A maioria dos balões fica invisível.|ज़्यादातर गुब्बारे गायब हो जाते हैं।|معظم البالونات تختفي عن الأنظار.
+60 saniyede en çok puanı topla. Bugün herkese aynı balonlar geliyor.|Score as much as you can in 60 seconds. Everyone gets the same balloons today.|Sammle in 60 Sekunden so viele Punkte wie möglich. Heute bekommen alle dieselben Ballons.|Consigue todos los puntos que puedas en 60 segundos. Hoy todos reciben los mismos globos.|Marque un maximum de points en 60 secondes. Aujourd'hui, tout le monde a les mêmes ballons.|Fai più punti che puoi in 60 secondi. Oggi tutti ricevono gli stessi palloncini.|Faça o máximo de pontos em 60 segundos. Hoje todos recebem os mesmos balões.|60 सेकंड में सबसे ज़्यादा अंक बनाओ। आज सबको एक जैसे गुब्बारे मिलते हैं।|اجمع أكبر عدد من النقاط في 60 ثانية. اليوم يحصل الجميع على البالونات نفسها.
+Bugünkü en iyin: {0}|Your best today: {0}|Dein Bestwert heute: {0}|Tu mejor marca de hoy: {0}|Ton record du jour : {0}|Il tuo record di oggi: {0}|Seu melhor de hoje: {0}|आज का सबसे अच्छा: {0}|أفضل نتيجة لك اليوم: {0}
+{0} saniye|{0} s|{0} s|{0} s|{0} s|{0} s|{0} s|{0} सेकंड|الوقت: {0}
+{0} balon|{0} balloons|{0} Ballons|{0} globos|{0} ballons|{0} palloncini|{0} balões|{0} गुब्बारे|البالونات: {0}
+Kaçak avı: {0}|Caught: {0}|Gefangen: {0}|Atrapados: {0}|Attrapés : {0}|Presi: {0}|Pegos: {0}|पकड़े: {0}|أمسكت: {0}
+Kaçak avı!|Runaway hunt!|Ausreißerjagd!|¡A por los fugados!|Chasse aux fuyards !|Caccia ai fuggitivi!|Caça aos fujões!|भगोड़ों का शिकार!|مطاردة الهاربين!
+Hepsini yakala, altın kazan|Catch them all, win gold|Fang sie alle, gewinne Gold|Atrápalos todos y gana oro|Attrape-les tous, gagne de l'or|Prendili tutti, vinci oro|Pegue todos, ganhe ouro|सबको पकड़ो, सोना जीतो|أمسكهم جميعًا واربح الذهب
+Elden kaçtı!|It got away!|Entwischt!|¡Se escapó!|Il s'échappe !|È scappato!|Escapou!|हाथ से निकल गया!|أفلت منك!
+Havası bitmeden dokun, yakala|Tap it before it runs out of air|Tippe ihn an, bevor ihm die Luft ausgeht|Tócalo antes de que se quede sin aire|Touche-le avant qu'il se dégonfle|Toccalo prima che si sgonfi|Toque antes que o ar acabe|हवा खत्म होने से पहले छुओ|المسه قبل أن ينفد هواؤه
+Kaçtı!|Oops!|Ups!|¡Uy!|Oups !|Ops!|Ops!|उफ़!|أوبس!
+Pıt…|Pfft…|Pfft…|Pfff…|Pfff…|Pfff…|Pfff…|फुस्स…|فسس…
+Yakaladın!|Got it!|Erwischt!|¡Atrapado!|Attrapé !|Preso!|Pegou!|पकड़ लिया!|أمسكته!
+Patladı!|Popped!|Geplatzt!|¡Reventó!|Éclaté !|Scoppiato!|Estourou!|फूट गया!|فرقع!
+Öhö!|Cough!|Hust!|¡Cof!|Kof !|Coff!|Cof!|खों!|كح!
+Ham!|Gulp!|Happs!|¡Ñam!|Gloups !|Gnam!|Nhac!|गप!|هم!
+Ham! −1 can|Gulp! −1 life|Happs! −1 Leben|¡Ñam! −1 vida|Gloups ! −1 vie|Gnam! −1 vita|Nhac! −1 vida|गप! −1 जान|هم! −1 حياة
+Obur yuttu!|Swallowed by a Gulper!|Vom Vielfraß verschluckt!|¡Se lo tragó un Tragón!|Avalé par un Glouton !|Inghiottito da un Ingordo!|Um Comilão engoliu!|पेटू निगल गया!|ابتلعه الشره!
+Balonlar bulutlara değmeden patlat|Pop balloons before they reach the clouds|Lass sie platzen, bevor sie die Wolken erreichen|Reviéntalos antes de que lleguen a las nubes|Éclate les ballons avant les nuages|Falli scoppiare prima che tocchino le nuvole|Estoure antes que cheguem às nuvens|बादलों को छूने से पहले फोड़ो|فرقع البالونات قبل أن تبلغ الغيوم
+Ağzından aldın!|Snatched away!|Weggeschnappt!|¡Salvado!|Sauvé de justesse !|Salvato!|Salvo!|मुँह से छीन लिया!|أنقذته من فمه!
+Son anda!|Just in time!|Gerade noch!|¡Por los pelos!|Juste à temps !|Appena in tempo!|Por pouco!|आख़िरी पल में!|في آخر لحظة!
+Battı!|Ouch!|Autsch!|¡Ay!|Aïe !|Ahi!|Ai!|चुभ गया!|آخ!
+Ah!|Ouch!|Aua!|¡Ay!|Aïe !|Ahi!|Ai!|आह!|آخ!
+Sahte!|Fake!|Falsch!|¡Falso!|Faux !|Falso!|Falso!|नकली!|مزيف!
+Bulutta!|In the cloud!|In der Wolke!|¡En la nube!|Dans le nuage !|Nella nuvola!|Na nuvem!|बादल में है!|في الغيمة!
+Önce uydular!|Satellites first!|Erst die Satelliten!|¡Primero los satélites!|D'abord les satellites !|Prima i satelliti!|Primeiro os satélites!|पहले उपग्रह!|الأقمار أولًا!
+İkiye bölündü!|It split in two!|Er hat sich geteilt!|¡Se partió en dos!|Il s'est divisé !|Si è diviso in due!|Dividiu-se em dois!|दो में बँट गया!|انقسم إلى اثنين!
+Hortum!|Whirlwind!|Wirbelwind!|¡Torbellino!|Tornade !|Vortice!|Tornado!|बवंडर!|زوبعة!
+Dondu!|Frozen!|Gefroren!|¡Congelado!|Gelé !|Congelato!|Congelou!|जम गया!|تجمّد!
+İğne yağmuru!|Needle rain!|Nadelregen!|¡Lluvia de agujas!|Pluie d'aiguilles !|Pioggia di aghi!|Chuva de agulhas!|सुई की बारिश!|مطر الإبر!
+Coşku!|Fever!|Fieber!|¡Fiebre!|Fièvre !|Febbre!|Febre!|जोश!|حماس!
+Her dokunuş patlıyor, puan iki kat|Every tap explodes, double points|Jeder Tipp explodiert, doppelte Punkte|Cada toque explota, puntos dobles|Chaque touche explose, points doublés|Ogni tocco esplode, punti doppi|Cada toque explode, pontos em dobro|हर छुअन धमाका, अंक दोगुने|كل لمسة تنفجر والنقاط مضاعفة
+Fişek kazandın!|You won a rocket!|Rakete gewonnen!|¡Ganaste un cohete!|Fusée gagnée !|Hai vinto un razzo!|Ganhou um foguete!|रॉकेट मिला!|ربحت صاروخًا!
+Gökkuşağı kazandın!|You won a rainbow!|Regenbogen gewonnen!|¡Ganaste un arcoíris!|Arc-en-ciel gagné !|Hai vinto un arcobaleno!|Ganhou um arco-íris!|इंद्रधनुष मिला!|ربحت قوس قزح!
+Dokun: boydan boya patlatır|Tap: it blasts right across|Antippen: räumt ganze Reihen ab|Tócalo: arrasa de lado a lado|Touche : il balaie tout l'écran|Tocca: spazza da parte a parte|Toque: varre de ponta a ponta|छुओ: पूरी कतार फोड़ देता है|المسه: يفرقع من طرف إلى طرف
+Dokun: bir rengi tamamen siler|Tap: it clears a whole colour|Antippen: löscht eine ganze Farbe|Tócalo: borra un color entero|Touche : il efface toute une couleur|Tocca: elimina un colore intero|Toque: limpa uma cor inteira|छुओ: एक पूरा रंग मिटा देता है|المسه: يمحو لونًا كاملًا
+−3 saniye|−3 seconds|−3 Sekunden|−3 segundos|−3 secondes|−3 secondi|−3 segundos|−3 सेकंड|−3 ثوانٍ
+Süre doldu!|Time's up!|Zeit um!|¡Se acabó el tiempo!|Temps écoulé !|Tempo scaduto!|Acabou o tempo!|समय समाप्त!|انتهى الوقت!
+{0} kaçak yakaladın!|Runaways caught: {0}|Ausreißer gefangen: {0}|Fugados atrapados: {0}|Fuyards attrapés : {0}|Fuggitivi presi: {0}|Fujões pegos: {0}|भगोड़े पकड़े: {0}|هاربون أمسكتهم: {0}
+Harika!|Awesome!|Super!|¡Genial!|Génial !|Fantastico!|Incrível!|शानदार!|رائع!
++5 altın|+5 gold|+5 Gold|+5 de oro|+5 or|+5 oro|+5 ouro|+5 सोना|+5 ذهب
++{0} altın|+{0} gold|+{0} Gold|+{0} de oro|+{0} or|+{0} oro|+{0} ouro|+{0} सोना|+{0} ذهب
+Kombo ×{0}|Combo ×{0}|Kombo ×{0}|Combo ×{0}|Combo ×{0}|Combo ×{0}|Combo ×{0}|कॉम्बो ×{0}|كومبو ×{0}
+{0} balon birden!|{0} at once!|{0} auf einmal!|¡{0} a la vez!|{0} d'un coup !|{0} in un colpo!|{0} de uma vez!|एक साथ {0}!|{0} دفعة واحدة!
+{0} balon eksik|{0} short|{0} zu wenig|Faltan {0}|Il en manque {0}|Ne mancano {0}|Faltam {0}|{0} कम पड़े|ينقصك {0}
++1 can|+1 life|+1 Leben|+1 vida|+1 vie|+1 vita|+1 vida|+1 जान|+1 حياة
+Yavaşla|Slow motion|Zeitlupe|Cámara lenta|Ralenti|Rallentatore|Câmera lenta|धीमी चाल|حركة بطيئة
+Şimşek!|Lightning!|Blitz!|¡Rayo!|Éclair !|Fulmine!|Raio!|बिजली!|برق!
+Hahaha!|Hahaha!|Hahaha!|¡Jajaja!|Hahaha !|Ahahah!|Hahaha!|हाहाहा!|هاهاها!
+Duraklatıldı|Paused|Pause|En pausa|Pause|In pausa|Pausado|रुका हुआ|متوقف مؤقتًا
+Devam et|Continue|Weiter|Seguir|Continuer|Continua|Continuar|जारी रखो|متابعة
+Baştan|Restart|Neustart|Reiniciar|Recommencer|Ricomincia|Reiniciar|फिर से|من البداية
+Ana menü|Main menu|Menü|Menú|Menu|Menu|Menu|मेन्यू|القائمة
+Efekt|Sounds|Sounds|Efectos|Effets|Effetti|Efeitos|आवाज़ें|المؤثرات
+Müzik|Music|Musik|Música|Musique|Musica|Música|संगीत|الموسيقى
+Titreşim|Vibration|Vibration|Vibración|Vibration|Vibrazione|Vibração|कंपन|الاهتزاز
+Efektleri kapat|Turn sounds off|Sounds aus|Quitar efectos|Couper les effets|Disattiva effetti|Desligar efeitos|आवाज़ें बंद करो|إيقاف المؤثرات
+Efektleri aç|Turn sounds on|Sounds an|Activar efectos|Activer les effets|Attiva effetti|Ligar efeitos|आवाज़ें चालू करो|تشغيل المؤثرات
+Müziği kapat|Turn music off|Musik aus|Quitar música|Couper la musique|Disattiva musica|Desligar música|संगीत बंद करो|إيقاف الموسيقى
+Müziği aç|Turn music on|Musik an|Activar música|Activer la musique|Attiva musica|Ligar música|संगीत चालू करो|تشغيل الموسيقى
+Titreşimi kapat|Turn vibration off|Vibration aus|Quitar vibración|Couper la vibration|Disattiva vibrazione|Desligar vibração|कंपन बंद करो|إيقاف الاهتزاز
+Titreşimi aç|Turn vibration on|Vibration an|Activar vibración|Activer la vibration|Attiva vibrazione|Ligar vibração|कंपन चालू करो|تشغيل الاهتزاز
+Titreşim açık|Vibration on|Vibration an|Vibración activada|Vibration activée|Vibrazione attiva|Vibração ligada|कंपन चालू|الاهتزاز مفعّل
+Bu cihaz titreşim vermiyor|This device can't vibrate|Dieses Gerät kann nicht vibrieren|Este dispositivo no vibra|Cet appareil ne vibre pas|Questo dispositivo non vibra|Este aparelho não vibra|इस फ़ोन में कंपन नहीं चलता|هذا الجهاز لا يدعم الاهتزاز
+En büyük zincir: {0} balon.|Biggest chain: {0} balloons.|Größte Kette: {0} Ballons.|Mayor cadena: {0} globos.|Plus grande chaîne : {0} ballons.|Catena più lunga: {0} palloncini.|Maior corrente: {0} balões.|सबसे बड़ी चेन: {0} गुब्बारे।|أطول سلسلة: {0}.
+Yeni rekor!|New record!|Neuer Rekord!|¡Nuevo récord!|Nouveau record !|Nuovo record!|Novo recorde!|नया रिकॉर्ड!|رقم قياسي جديد!
+{0} bitti|{0}: done|{0}: geschafft|{0}: terminado|{0} : terminé|{0}: finito|{0}: fim|{0}: पूरा|{0}: انتهى
+Bugünkü en iyin {0}.|Your best today: {0}.|Dein Bestwert heute: {0}.|Tu mejor marca de hoy: {0}.|Ton record du jour : {0}.|Il tuo record di oggi: {0}.|Seu melhor de hoje: {0}.|आज का सबसे अच्छा: {0}।|أفضل نتيجة لك اليوم: {0}.
+{0} gündür üst üste oynuyorsun.|You've played {0} days in a row.|Du spielst seit {0} Tagen in Folge.|Llevas {0} días seguidos jugando.|Tu joues depuis {0} jours d'affilée.|Giochi da {0} giorni di fila.|Você joga há {0} dias seguidos.|लगातार {0} दिन से खेल रहे हो।|أيام اللعب المتتالية: {0}.
+Yarın da gelirsen seri başlar.|Come back tomorrow to start a streak.|Komm morgen wieder und starte eine Serie.|Vuelve mañana para empezar una racha.|Reviens demain pour lancer une série.|Torna domani per iniziare una serie.|Volte amanhã para começar uma sequência.|कल फिर आओ और सिलसिला शुरू करो।|عد غدًا لتبدأ سلسلة أيام متتالية.
+Tekrar oyna|Play again|Nochmal spielen|Jugar otra vez|Rejouer|Gioca ancora|Jogar de novo|फिर खेलो|العب مجددًا
+Sonucu kopyala|Copy result|Ergebnis kopieren|Copiar resultado|Copier le résultat|Copia risultato|Copiar resultado|नतीजा कॉपी करो|نسخ النتيجة
+Paylaş|Share|Teilen|Compartir|Partager|Condividi|Compartilhar|शेयर करो|مشاركة
+Kopyalandı|Copied|Kopiert|Copiado|Copié|Copiato|Copiado|कॉपी हो गया|تم النسخ
+PufPat, günün oyunu ({0}): {1} puan. Beni geçebilir misin?|PufPat daily game ({0}): {1} points. Can you beat me?|PufPat-Tagesspiel ({0}): {1} Punkte. Schlägst du mich?|PufPat, reto diario ({0}): {1} puntos. ¿Me superas?|PufPat, défi du jour ({0}) : {1} points. Tu peux me battre ?|PufPat, sfida del giorno ({0}): {1} punti. Riesci a battermi?|PufPat, desafio diário ({0}): {1} pontos. Consegue me vencer?|PufPat, आज का खेल ({0}): {1} अंक। क्या मुझे हरा सकते हो?|PufPat، تحدي اليوم ({0}): {1} نقطة. هل تستطيع التغلب عليّ؟
+PufPat, günün oyunu ({0}): {1} puan, en büyük zincirim {2} balon. Beni geçebilir misin?|PufPat daily game ({0}): {1} points, best chain {2} balloons. Can you beat me?|PufPat-Tagesspiel ({0}): {1} Punkte, größte Kette {2} Ballons. Schlägst du mich?|PufPat, reto diario ({0}): {1} puntos, mi mayor cadena {2} globos. ¿Me superas?|PufPat, défi du jour ({0}) : {1} points, ma plus grande chaîne {2} ballons. Tu peux me battre ?|PufPat, sfida del giorno ({0}): {1} punti, catena più lunga {2} palloncini. Riesci a battermi?|PufPat, desafio diário ({0}): {1} pontos, maior corrente {2} balões. Consegue me vencer?|PufPat, आज का खेल ({0}): {1} अंक, सबसे बड़ी चेन {2} गुब्बारे। क्या मुझे हरा सकते हो?|PufPat، تحدي اليوم ({0}): {1} نقطة، أطول سلسلة {2}. هل تستطيع التغلب عليّ؟
+Oyun bitti|Game over|Game over|Fin del juego|Partie terminée|Fine partita|Fim de jogo|खेल खत्म|انتهت اللعبة
+{0} balon patlattın.|Balloons popped: {0}.|Geplatzte Ballons: {0}.|Globos reventados: {0}.|Ballons éclatés : {0}.|Palloncini scoppiati: {0}.|Balões estourados: {0}.|फोड़े गए गुब्बारे: {0}।|بالونات فرقعتها: {0}.
+Rekorun {0} puan.|Your record: {0} points.|Dein Rekord: {0} Punkte.|Tu récord: {0} puntos.|Ton record : {0} points.|Il tuo record: {0} punti.|Seu recorde: {0} pontos.|तुम्हारा रिकॉर्ड: {0} अंक।|رقمك القياسي: {0} نقطة.
+{0} kazandı|{0} wins|{0} gewinnt|{0} gana|{0} gagne|{0} vince|{0} venceu|{0} जीत गया|فاز {0}
+Oburlar doydu!|The Gulpers are full!|Die Vielfraße sind satt!|¡Tragones satisfechos!|Les Gloutons sont repus !|Ingordi sazi!|Comilões satisfeitos!|पेटुओं का पेट भर गया!|شبع الشرهون!
+{0} vuruşluk canı kalmıştı.|So close! Hits left: {0}.|So knapp! Treffer übrig: {0}.|¡Casi! Golpes que faltaban: {0}.|Si près ! Coups restants : {0}.|Quasi! Colpi rimasti: {0}.|Quase! Golpes que faltavam: {0}.|बस थोड़ा और! बचे वार: {0}।|كدت تفوز! الضربات المتبقية: {0}.
+{0} zincir daha yapsan geçiyordun.|So close! Chains left: {0}.|So knapp! Ketten übrig: {0}.|¡Casi! Cadenas que faltaban: {0}.|Si près ! Chaînes restantes : {0}.|Quasi! Catene rimaste: {0}.|Quase! Correntes que faltavam: {0}.|बस थोड़ा और! बची चेन: {0}।|كدت تنجح! السلاسل المتبقية: {0}.
+{0} balon daha patlatsan geçiyordun.|So close! Balloons left: {0}.|So knapp! Ballons übrig: {0}.|¡Casi! Globos que faltaban: {0}.|Si près ! Ballons restants : {0}.|Quasi! Palloncini rimasti: {0}.|Quase! Balões que faltavam: {0}.|बस थोड़ा और! बचे गुब्बारे: {0}।|كدت تنجح! البالونات المتبقية: {0}.
+{0} {1} balon daha patlatsan geçiyordun.|So close! Balloons left: {0}.|So knapp! Ballons übrig: {0}.|¡Casi! Globos que faltaban: {0}.|Si près ! Ballons restants : {0}.|Quasi! Palloncini rimasti: {0}.|Quase! Balões que faltavam: {0}.|बस थोड़ा और! बचे {1} गुब्बारे: {0}।|كدت تنجح! البالونات {1} المتبقية: {0}.
+Tekrar dene|Try again|Nochmal|Reintentar|Réessayer|Riprova|Tentar de novo|फिर कोशिश करो|حاول مجددًا
+Tekrar|Replay|Nochmal|Repetir|Rejouer|Rigioca|Repetir|फिर से|إعادة
+Sonraki seviye|Next level|Nächstes Level|Siguiente nivel|Niveau suivant|Livello successivo|Próximo nível|अगला लेवल|المستوى التالي
+Seviye {0} bitti|Level {0} complete|Level {0} geschafft|Nivel {0} superado|Niveau {0} réussi|Livello {0} superato|Nível {0} concluído|लेवल {0} पूरा|اكتمل المستوى {0}
+{0} kaçak balon yakaladın.|Runaways caught: {0}.|Ausreißer gefangen: {0}.|Fugados atrapados: {0}.|Fuyards attrapés : {0}.|Fuggitivi presi: {0}.|Fujões pegos: {0}.|पकड़े गए भगोड़े: {0}।|هاربون أمسكتهم: {0}.
+Bütün seviyeleri bitirdin, tebrikler!|You finished every level, congratulations!|Du hast alle Level geschafft, Glückwunsch!|¡Has superado todos los niveles, enhorabuena!|Tu as fini tous les niveaux, bravo !|Hai finito tutti i livelli, complimenti!|Você terminou todos os níveis, parabéns!|तुमने सारे लेवल पूरे कर लिए, बधाई!|أنهيت كل المستويات، تهانينا!
+Sonsuz mod açıldı. Yeni bölge: {0}.|Endless mode unlocked. New area: {0}.|Endlos ist offen. Neue Welt: {0}.|Modo infinito abierto. Nueva zona: {0}.|Mode sans fin débloqué. Nouvelle zone : {0}.|Modalità infinita sbloccata. Nuova zona: {0}.|Modo infinito aberto. Nova área: {0}.|अंतहीन मोड खुल गया। नया इलाका: {0}।|فُتح وضع بلا نهاية. منطقة جديدة: {0}.
+Günün oyunu açıldı, ana menüde.|The daily game is now open in the main menu.|Das Tagesspiel ist jetzt im Hauptmenü offen.|El reto diario ya está abierto en el menú.|Le défi du jour est ouvert dans le menu.|La sfida del giorno è aperta nel menu.|O desafio diário já está aberto no menu.|आज का खेल खुल गया, मेन्यू में देखो।|فُتح تحدي اليوم، ستجده في القائمة.
+Yeni bölge: {0}.|New area: {0}.|Neue Welt: {0}.|Nueva zona: {0}.|Nouvelle zone : {0}.|Nuova zona: {0}.|Nova área: {0}.|नया इलाका: {0}।|منطقة جديدة: {0}.
+Hiç can kaybetmedin.|You didn't lose a single life.|Du hast kein Leben verloren.|No perdiste ni una vida.|Tu n'as perdu aucune vie.|Non hai perso neanche una vita.|Você não perdeu nenhuma vida.|तुमने एक भी जान नहीं गँवाई।|لم تخسر أي حياة.
+Üç yıldız için hiç can kaybetme.|Lose no lives to get three stars.|Für drei Sterne darfst du kein Leben verlieren.|No pierdas vidas para lograr tres estrellas.|Ne perds aucune vie pour avoir trois étoiles.|Non perdere vite per avere tre stelle.|Não perca vidas para ganhar três estrelas.|तीन सितारों के लिए एक भी जान मत गँवाओ।|لا تخسر أي حياة لتحصل على ثلاث نجوم.
+Dil|Language|Sprache|Idioma|Langue|Lingua|Idioma|भाषा|اللغة
+Duraklat|Pause|Pause|Pausa|Pause|Pausa|Pausar|रोको|إيقاف مؤقت
+Geri|Back|Zurück|Atrás|Retour|Indietro|Voltar|वापस|رجوع
+Puan|Score|Punkte|Puntos|Score|Punti|Pontos|अंक|النقاط
+{0} can kaldı|Lives left: {0}|Leben übrig: {0}|Vidas: {0}|Vies restantes : {0}|Vite rimaste: {0}|Vidas: {0}|बची जानें: {0}|الأرواح المتبقية: {0}
+{0}, {1} tane|{0}, {1} left|{0}, noch {1}|{0}, quedan {1}|{0}, reste {1}|{0}, rimasti {1}|{0}, restam {1}|{0}, बचे {1}|{0}، المتبقي {1}
+{0} yıldız|Stars: {0}|Sterne: {0}|Estrellas: {0}|Étoiles : {0}|Stelle: {0}|Estrelas: {0}|सितारे: {0}|النجوم: {0}
+kilitli|locked|gesperrt|bloqueado|verrouillé|bloccato|bloqueado|बंद|مغلق`.split('\n')){const p=l.split('|');SOZ[p[0]]=p}
+let DIL='tr',DN=0;
+/* seçilmediyse telefonun dili, o da yoksa İngilizce */
+const dilBul=()=>{if(DILLER[S.dil])return S.dil;for(const l of navigator.languages?.length?navigator.languages:[navigator.language||'en']){const k=l.toLowerCase().split(/[-_]/)[0];if(DILLER[k])return k}return'en'};
+function Tx(s,...a){let t=SOZ[s]?.[DN]||s;if(DIL==='ar')t=t.replace(/[+−×](?=[\d{])/g,'\u200e$&');return a.length?t.replace(/\{(\d)\}/g,(m,i)=>a[i]):t}
+function dilKur(){
+  DIL=dilBul();DN=Object.keys(DILLER).indexOf(DIL);const h=document.documentElement;h.lang=DIL;h.dir=DIL==='ar'?'rtl':'ltr';
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=Tx(e.dataset.t);for(const e of document.querySelectorAll('[data-a]'))e.setAttribute('aria-label',Tx(e.dataset.a));
+}
+function dilSec(){
+  card(`<h2 id="dH">${Tx('Dil')}</h2><div class="dil">${Object.keys(DILLER).map(k=>`<button id="d-${k}" lang="${k}" aria-pressed="${k===DIL}">${DILLER[k][0]}</button>`).join('')}</div>`,Object.fromEntries(Object.keys(DILLER).map(k=>['d-'+k,()=>{S.dil=k;save();dilKur();menu()}])));
+}
 const LAST=35,ENDAT=10,DAYAT=2;
 
 /* ---------- ses ---------- */
@@ -397,10 +644,10 @@ const ICON={
 /* ses, müzik ve titreşim düğmeleri: ana menüde, oyunda ve duraklatınca aynı */
 function musBtn(){
   for(const[i,k,on,n]of[['bSnd','snd',!S.mute,'Efektleri'],['cSnd','snd',!S.mute],['bMus','mus',S.mus,'Müziği'],['bMus2','mus',S.mus,'Müziği'],['cMus','mus',S.mus],['bVib','vib',S.vib,'Titreşimi'],['bVib2','vib',S.vib,'Titreşimi'],['cVib','vib',S.vib]]){
-    const b=$(i);if(!b)continue;if(n){fill(b,ICON[k]());b.setAttribute('aria-label',n+(on?' kapat':' aç'))}else{fill(b,ICON[k]()+`<span>${{snd:'Efekt',mus:'Müzik',vib:'Titreşim'}[k]}</span>`);b.setAttribute('aria-pressed',on)}}
+    const b=$(i);if(!b)continue;if(n){fill(b,ICON[k]());b.setAttribute('aria-label',Tx(n+(on?' kapat':' aç')))}else{fill(b,ICON[k]()+`<span>${Tx({snd:'Efekt',mus:'Müzik',vib:'Titreşim'}[k])}</span>`);b.setAttribute('aria-pressed',on)}}
 }
 function sndToggle(){S.mute=!S.mute;save();musBtn();if(!S.mute)snd.gift()}
-function vibToggle(){S.vib=!S.vib;save();musBtn();if(S.vib){hap('gift');if(!HAPTIC)ban('Titreşim açık','Bu cihaz titreşim vermiyor')}else if(window.KABUK)KABUK.sus();else try{navigator.vibrate?.(0)}catch(e){}}
+function vibToggle(){S.vib=!S.vib;save();musBtn();if(S.vib){hap('gift');if(!HAPTIC)ban(Tx('Titreşim açık'),Tx('Bu cihaz titreşim vermiyor'))}else if(window.KABUK)KABUK.sus();else try{navigator.vibrate?.(0)}catch(e){}}
 function musToggle(){S.mus=!S.mus;save();if(!S.mus&&ac)hushSong(.15);mT=0;mI=Math.floor(mI/8)*8;musBtn()}
 
 /* ---------- bölgeler ---------- */
@@ -584,7 +831,7 @@ let SP={};
 function sprite(k,col='',m='c',hi=0,sk=S.skin){
   const id=k+col+m+(hi?'+':'')+(k==='n'||k==='mini'?sk:'');if(SP[id])return SP[id];
   const big=hi||k.startsWith('boss')?2:1,c=document.createElement('canvas');c.width=300*big;c.height=340*big;const x=c.getContext('2d');x.scale(100*big,100*big);x.translate(1.5,1.7);
-  if(k.length===2&&k[0]==='_'){body(x,col);x.fillStyle='#fff';x.font='800 1.35px "Baloo 2","Trebuchet MS",sans-serif';x.textAlign='center';x.textBaseline='alphabetic';x.save();x.scale(.01,.01);x.font='800 135px "Baloo 2","Trebuchet MS",sans-serif';x.fillStyle=mix(col,'#2a0b45',.5);x.fillText(k[1],4,46);x.fillStyle='#fff';x.fillText(k[1],0,40);x.restore()}
+  if(k.length===2&&k[0]==='_'){body(x,col);x.fillStyle='#fff';x.font='800 1.35px "Baloo 2","Baloo Bhaijaan 2","Trebuchet MS",sans-serif';x.textAlign='center';x.textBaseline='alphabetic';x.save();x.scale(.01,.01);x.font='800 135px "Baloo 2","Baloo Bhaijaan 2","Trebuchet MS",sans-serif';x.fillStyle=mix(col,'#2a0b45',.5);x.fillText(k[1],4,46);x.fillStyle='#fff';x.fillText(k[1],0,40);x.restore()}
   else DRAW[k](x,col,m,sk);
   return SP[id]=c;
 }
@@ -759,7 +1006,7 @@ function cfg(L,end){
   return{w,go,v:Math.min(.4,.112+.0088*e),inf:Math.max(.16,.62-.02*e),gap:Math.max(.4,1.02*.968**e)*(ch?1.15:1),r:Math.max(.074,.112-.0015*e),need:go?go[2]:Math.round(12+e*2.1),lives:L<=14?5:4,wind:L>=8?Math.min(.16,.05+(L-8)*.005):0,
     swarm:L>=16,roam:L>20&&L<26,gift:L>=3,gold:L>=3?.032:0,hp:[23,24,26,36,30,30,30][chOf(L)],mix:L<2?[1]:ch?{3:[30,12,25,20,13],4:[32,8,10,24,16,10],5:[30,6,7,12,22,14,9]}[go[1]]:[73-e*.4,13,8+e*.15,6+e*.25],cb:L>=12?.3:0,fk:1};
 }
-const goalText=()=>{const o=G.c.go;return G.isBoss?BOSS[G.ch]+' kaçmadan patlat':!o?G.need+' balon patlat':o[0]==='chain'?`Bir seferde en az ${o[1]} balon, ${o[2]} kez`:`${o[2]} ${o[3]} balon patlat`};
+const goalText=()=>{const o=G.c.go;return G.isBoss?Tx('{0} kaçmadan patlat',Tx(BOSS[G.ch])):!o?Tx('{0} balon patlat',G.need):o[0]==='chain'?Tx('Bir seferde en az {0} balon, {1} kez',o[1],o[2]):Tx('{0} {1} balon patlat',o[2],Tx(o[3]))};
 
 /* ---------- oyun durumu ---------- */
 let G=null,mode='menu',view=0,shake=0,flash=0,scare=0,clockT=0,demoT=0;
@@ -781,11 +1028,11 @@ const busy=b=>b.held||b.zap||b.fly||b.pw>0;
 /* kaçak balon: elden kayar, havası bitene kadar savrulur. Dokununca kalan havası kadar güçlü patlar */
 function slipAway(b,R,life,dir){
   b.fly=1;b.air=1;b.fr=R;b.life=life;b.dir=dir;b.pw=0;b.lt=0;b.held=0;b.ph=rnd(9);b.tr=0;b.snd=snd.fly(life);hap('slip');
-  if(!S.seen.kac){S.seen.kac=1;save();ban('Elden kaçtı!','Havası bitmeden dokun, yakala')}
+  if(!S.seen.kac){S.seen.kac=1;save();ban(Tx('Elden kaçtı!'),Tx('Havası bitmeden dokun, yakala'))}
 }
 function stepFly(b,d){
   b.air-=d/b.life;const A=Math.max(0,b.air);
-  if(b.air<=0){rm(b);snd.plop();bits.push({x:b.x,y:b.y,vx:rnd(-40,40),vy:-60,a:b.dir,va:rnd(-7,7),t:0,l:1.3,s:b.r0*.5,c:b.col,f:'lastik',g:420});say(b.x,b.y,'Pıt…','#fff',22);return}
+  if(b.air<=0){rm(b);snd.plop();bits.push({x:b.x,y:b.y,vx:rnd(-40,40),vy:-60,a:b.dir,va:rnd(-7,7),t:0,l:1.3,s:b.r0*.5,c:b.col,f:'lastik',g:420});say(b.x,b.y,Tx('Pıt…'),'#fff',22);return}
   b.r=b.r0*.42+(b.fr-b.r0*.42)*A**.8;b.dir+=(Math.sin(b.t*6.5+b.ph)*6.5+Math.sin(b.t*2.1+b.ph*2)*4.2)*d;
   const v=F.w*(.34+1.02*A);b.x+=Math.cos(b.dir)*v*d;b.y+=Math.sin(b.dir)*v*d;
   const L=F.x+b.r,R=F.x+F.w-b.r,T=SKY+6+b.r,B=mouth(0).y-b.r*.4;if(b.x<L||b.x>R){b.x=clamp(b.x,L,R);b.dir=Math.PI-b.dir}if(b.y<T||b.y>B){b.y=clamp(b.y,T,Math.max(T,B));b.dir=-b.dir}
@@ -795,12 +1042,12 @@ function stepFly(b,d){
 }
 function grab(b){
   const A=Math.max(0,b.air),pt=(Math.round((40+220*A)/10)*10)*(G.fever>0?2:1),ch={n:0,p:0};G.score+=pt;G.caught++;G.au+=G.bon>0?1:2;addFev(.09);
-  const x=b.x,y=b.y;b.fly=0;b.air=0;kill(b,ch);hap('grab');say(x,y-34,'Yakaladın!','#ffd84a',32);say(x,y+8,'+'+pt,'#fff',28);if(G.over)return;blast(x,y,b.r*1.15+F.w*.13*A,ch,1+Math.round(3*A));if(!ch.p&&!G.over)endChain(ch);
+  const x=b.x,y=b.y;b.fly=0;b.air=0;kill(b,ch);hap('grab');say(x,y-34,Tx('Yakaladın!'),'#ffd84a',32);say(x,y+8,'+'+pt,'#fff',28);if(G.over)return;blast(x,y,b.r*1.15+F.w*.13*A,ch,1+Math.round(3*A));if(!ch.p&&!G.over)endChain(ch);
 }
 /* dev balon yenilince: ödül turu */
 function bonus(){
   dropHolds();for(const b of[...G.b]){burst(b);rm(b)}G.q=[];G.nd=[];G.bolt=[];G.fever=G.fev=G.vor=G.frz=G.slow=0;for(const P of PIPE)P.f=0;
-  G.bon=13;G.bsp=0;G.bb=0;G.slo=.75;snd.win();ban('Patladı!','');hud();
+  G.bon=13;G.bsp=0;G.bb=0;G.slo=.75;snd.win();ban(Tx('Patladı!'),'');hud();
 }
 /* ---------- Oburlar ----------
    Tepeyi kaplayan bulutlar. Balon yaklaşınca ağızlarını açar, dudaklarına değeni yutarlar.
@@ -818,10 +1065,10 @@ function suck(b,d){
   if(!b.eat){b.eat=.001;b.er=b.r;b.ex=b.x;b.ey=b.y;b.en=lane(b.x);snd.slurp();hap('hup')}
   b.eat+=d/.42;const e=Math.min(1,b.eat)**2,o=OB[b.en]||OB[0];b.x=b.ex+(laneX(b.en)+o.x-b.ex)*Math.min(1,e*1.6);b.y=b.ey+(SKY+2-b.ey)*e;b.r=b.er*(1-.74*e);b.bx=b.x;o.o=Math.max(o.o,.6);
   if(b.eat<1)return;rm(b);o.g=.95;o.c=b.k==='bomb'?'#3a3650':b.col||'#ffd84a';const x=clamp(b.x,F.x+46,F.x+F.w-46),y=SKY+44;
-  if(b.k==='bomb'){o.s=2.2;o.g=.3;snd.bomb();say(x,y,'Öhö!','#fff',26);for(let i=0;i<12;i++)bits.push({x:b.x,y:SKY,vx:rnd(-90,90),vy:rnd(-30,120),a:0,va:0,t:0,l:.9,s:rnd(7,15),c:'#3a3650',f:'boya',g:-120});return}
+  if(b.k==='bomb'){o.s=2.2;o.g=.3;snd.bomb();say(x,y,Tx('Öhö!'),'#fff',26);for(let i=0;i<12;i++)bits.push({x:b.x,y:SKY,vx:rnd(-90,90),vy:rnd(-30,120),a:0,va:0,t:0,l:.9,s:rnd(7,15),c:'#3a3650',f:'boya',g:-120});return}
   snd.gulp();const bad=!K[b.k].safe&&!G.over&&!(G.fever>0)&&(G.c.go?.[0]!=='color'||b.col===G.c.go[1]);
-  if(!bad){if(!G.over)say(x,y,'Ham!','#fff',22);return}
-  if(G.day)G.combo=0;else{hap('yut');lose(1);if(!S.seen.obur){S.seen.obur=1;save();ban('Obur yuttu!','Balonlar bulutlara değmeden patlat')}}say(x,y,G.day?'Ham!':'Ham! −1 can',G.day?'#fff':'#ffb3b3',24);
+  if(!bad){if(!G.over)say(x,y,Tx('Ham!'),'#fff',22);return}
+  if(G.day)G.combo=0;else{hap('yut');lose(1);if(!S.seen.obur){S.seen.obur=1;save();ban(Tx('Obur yuttu!'),Tx('Balonlar bulutlara değmeden patlat'))}}say(x,y,Tx(G.day?'Ham!':'Ham! −1 can'),G.day?'#fff':'#ffb3b3',24);
 }
 /* balonun yüzü: borudan neşeli çıkar, Oburlara yaklaştıkça sırasıyla sakin, huzursuz, endişeli ve panik olur */
 function fear(b,boo){
@@ -872,12 +1119,12 @@ function start(lv,res){
   G={lv:L,end,day,D,c,rg,ch:end?0:day?today().getDate()%7:chOf(L),t:0,b:[],q:[],bs:[],nd:[],lives:c.lives,max:c.lives,score:0,popped:0,prog:0,need:c.need,combo:0,best:0,slow:0,frz:0,vor:0,pwT:0,fev:0,fever:0,au:0,left:60,slo:0,fx:W/2,fy:H/2,sp:.3,n:0,lx:.5,isBoss:!end&&!day&&L%5===0,ln:1,over:0,bon:0,caught:0,bolt:[]};
   if(G.isBoss)G.need=c.hp;for(const P of PIPE)P.f=P.k=0;if(res)Object.assign(G,res);
   view=G.ch;bits=[];txt=[];pops=[];beams=[];flash=0;show('play');sky();for(const o of OB)o.o=o.x=o.g=o.s=0;hud();
-  if(day){mode='card';card(`<svg class="big" aria-hidden="true"><use href="#cal"/></svg><p>Günün oyunu</p><h2 id="dH">${D[0]}</h2><p>${D[1]} 60 saniyede en çok puanı topla. Bugün herkese aynı balonlar geliyor.</p>${S.day.d===dkey(today())&&S.day.best?`<p>Bugünkü en iyin: ${S.day.best.toLocaleString('tr')}</p>`:''}<button class="go" id="cGo">Başla</button>`,{cGo(){hide();mode='play';ban('Başla!',D[0])}});return}
+  if(day){mode='card';card(`<svg class="big" aria-hidden="true"><use href="#cal"/></svg><p>${Tx('Günün oyunu')}</p><h2 id="dH">${Tx(D[0])}</h2><p>${Tx(D[1])} ${Tx('60 saniyede en çok puanı topla. Bugün herkese aynı balonlar geliyor.')}</p>${S.day.d===dkey(today())&&S.day.best?`<p>${Tx('Bugünkü en iyin: {0}',num(S.day.best))}</p>`:''}<button class="go" id="cGo">${Tx('Başla')}</button>`,{cGo(){hide();mode='play';ban(Tx('Başla!'),Tx(D[0]))}});return}
   if(!end&&NEW[L]&&!res){
     mode='card';demoT=0;const[k,h,p]=NEW[L],hold=k==='hold',pow=k==='pow';
-    card(`${pow?`<div class="pw3">${Object.keys(PW).map(i=>`<i><svg aria-hidden="true"><use href="#p-${i}"/></svg>${PW[i].n}</i>`).join('')}</div>`:`<canvas id="pic" class="${hold?'w':''}" width="${hold?560:300}" height="340"></canvas>`}<p>Seviye ${L}</p><h2 id="dH">${h}</h2><p>${p}</p><button class="go" id="cGo">Başla</button>`,{cGo(){hide();mode='play';ban('Hazır!',goalText())}});
+    card(`${pow?`<div class="pw3">${Object.keys(PW).map(i=>`<i><svg aria-hidden="true"><use href="#p-${i}"/></svg>${Tx(PW[i].n)}</i>`).join('')}</div>`:`<canvas id="pic" class="${hold?'w':''}" width="${hold?560:300}" height="340"></canvas>`}<p>${Tx('Seviye {0}',L)}</p><h2 id="dH">${Tx(h)}</h2><p>${Tx(p)}</p><button class="go" id="cGo">${Tx('Başla')}</button>`,{cGo(){hide();mode='play';ban(Tx('Hazır!'),goalText())}});
     if(!hold&&!pow)$('pic').getContext('2d').drawImage(sprite(k,FIX[k]?'':c.go?.[0]==='color'?c.go[1]:CH[G.ch].col[0]),0,0,300,340);
-  }else{mode='play';ban(end?'Sonsuz mod':'Seviye '+L,end?'Dayanabildiğin kadar dayan':goalText())}
+  }else{mode='play';ban(end?Tx('Sonsuz mod'):Tx('Seviye {0}',L),end?Tx('Dayanabildiğin kadar dayan'):goalText())}
 }
 function add(k,o={}){
   const d=K[k],z=rs(.9,1.14),r=G.c.r*F.w*d.r*(k==='n'&&!o.cl?z:1);let u=.5;if(o.bx===undefined){u=rs();for(let i=0;i<6&&Math.abs(u-G.lx)<.24;i++)u=rs();G.lx=u}
@@ -913,9 +1160,9 @@ function step(dt){
   if(G.over){G.over-=dt;if(G.b.length&&G.won&&(G.cas-=dt)<0){G.cas=.05;const b=G.b.pop();b.snd?.();burst(b);snd.pop(rnd(10)|0)}if(G.over<=0)result();if(G.won)return}
   if(G.fever>0){G.fever-=dt;G.fev=Math.max(0,G.fever/FEV);if(G.fever<=0){G.fever=G.fev=0;check()}}else G.fev=Math.max(0,G.fev-.006*d);
   if(G.day&&!G.over){G.left-=dt;if(G.left<=0){G.left=0;finish(true)}hudT()}
-  if(G.end){const e=6+G.t/9;if(e-G.lv>=1){G.lv=Math.floor(e);G.c=cfg(G.lv,1);const c=Math.floor((G.lv-6)/4)%7;if(c!==G.ch){G.ch=view=c;ban(CH[c].n,'Hızlanıyor!')}}}
+  if(G.end){const e=6+G.t/9;if(e-G.lv>=1){G.lv=Math.floor(e);G.c=cfg(G.lv,1);const c=Math.floor((G.lv-6)/4)%7;if(c!==G.ch){G.ch=view=c;ban(Tx(CH[c].n),Tx('Hızlanıyor!'))}}}
   if(G.bon>0&&!G.over){
-    G.bon-=dt;if(!G.bb&&G.bon<11.9){G.bb=1;ban('Kaçak avı!','Hepsini yakala, altın kazan')}
+    G.bon-=dt;if(!G.bb&&G.bon<11.9){G.bb=1;ban(Tx('Kaçak avı!'),Tx('Hepsini yakala, altın kazan'))}
     if(G.bb&&G.bon>2.4&&G.bon<11.4&&(G.bsp-=d)<=0){G.bsp=rnd(.42,.72);const b=add('n',{slip:1});pipe(b,rnd()<.5?0:1);b.pw-=b.inf-.22;b.inf=.22}
     hudB();if(G.bon<=0){G.bon=0;finish(true)}
   }else if(!G.over&&d>0){
@@ -961,10 +1208,10 @@ function stepHolds(dt,d){
     h.t+=dt;const f=Math.min(1,h.t/FULL);b.r=Math.min(b.r0*(1+1.3*f**.8),Math.max(b.r0,F.w*.25));
     const m=F.w*1.7*dt,mx=h.px+h.ox-b.x,my=h.py+h.oy-b.y,l=Math.hypot(mx,my)||1,s=Math.min(l,m,l*14*dt);b.x+=mx/l*s;b.y+=my/l*s;b.x=clamp(b.x,F.x+b.r0*.5,F.x+F.w-b.r0*.5);b.y=clamp(b.y,SKY+b.r0*.7,H-b.r0*.5);b.bx=b.x;h.oy-=b.v*H*.1*d;
     if(h.t>.22){const c=G.b.find(c=>c.k==='bomb'&&!(c.pw>0)&&Math.hypot(c.x-b.x,c.y-b.y)<(b.r+c.r)*.93);
-      if(c){h.snd?.();holds.delete(id);rm(b);rm(c);burst(b);burst(c);snd.bomb();hap('bomb');say(b.x,b.y,'Battı!','#ff8f8f',34);lose(1);continue}}
+      if(c){h.snd?.();holds.delete(id);rm(b);rm(c);burst(b);burst(c);snd.bomb();hap('bomb');say(b.x,b.y,Tx('Battı!'),'#ff8f8f',34);lose(1);continue}}
     /* şişerken tık tık: doldukça sıklaşır, dolunca belirgin, kaçmadan önce uyarır */
     if(h.t>.2&&h.t<OVER&&(h.hn=(h.hn??0)-dt)<=0){if(h.t>=FULL&&!h.fl){h.fl=1;hap('full');h.hn=.2}else{hap('tick',h.fl?1:f*.7);h.hn=h.fl?.085:.19-.1*f}}
-    if(h.t>OVER){h.snd?.();holds.delete(id);say(b.x,b.y-b.r,'Kaçtı!','#fff',28);slipAway(b,b.r,3.6,rnd(-2.4,-.7))}
+    if(h.t>OVER){h.snd?.();holds.delete(id);say(b.x,b.y-b.r,Tx('Kaçtı!'),'#fff',28);slipAway(b,b.r,3.6,rnd(-2.4,-.7))}
   }
 }
 
@@ -997,13 +1244,13 @@ function moveBoss(b,d){
 }
 function splash(x){snd.tink();for(let i=0;i<16;i++)bits.push({x:x+rnd(-30,30),y:H-10,vx:rnd(-240,240),vy:rnd(-760,-260),a:0,va:0,t:0,l:rnd(.6,1.1),s:rnd(5,13),c:pick(['#ffffff','#9fe3ea','#4fc1cf']),f:'boya'})}
 function bossHit(b,n,bl){
-  if(!b||G.over||!G.b.includes(b))return;const no=s=>{snd.tink();hap('tink');b.q=.6;say(b.x,b.y-b.r*.6,s,'#fff',28)},ice=G.frz>0;
-  if(b.fake){rm(b);burst(b);snd.fizz();hap('no');G.combo=0;say(b.x,b.y,'Sahte!','#fff',34);return}
+  if(!b||G.over||!G.b.includes(b))return;const no=s=>{snd.tink();hap('tink');b.q=.6;say(b.x,b.y-b.r*.6,Tx(s),'#fff',28)},ice=G.frz>0;
+  if(b.fake){rm(b);burst(b);snd.fizz();hap('no');G.combo=0;say(b.x,b.y,Tx('Sahte!'),'#fff',34);return}
   if(b.id===1&&b.hid&&!ice){if(!bl){no('Bulutta!');return}b.clr=2.6;b.hid=0}
-  if(b.id===2&&b.spk&&!bl&&!ice){snd.bomb();hap('bomb');say(b.x,b.y,'Ah!','#ff8f8f',38);lose(1);return}
+  if(b.id===2&&b.spk&&!bl&&!ice){snd.bomb();hap('bomb');say(b.x,b.y,Tx('Ah!'),'#ff8f8f',38);lose(1);return}
   if(b.id===4&&guards(b).length&&!ice){if(!bl)no('Önce uydular!');return}
   b.hp-=n;if(b.hp<=0){kill(b);return}
-  if(b.id===3&&!b.dir&&b.hp<=G.need/2){const h=b.hp;b.dir=-1;b.hp=Math.ceil(h/2);b.r=b.r0=b.r*.76;const t=add('boss',{...b,dir:1,hp:Math.floor(h/2)||1,bx:b.x+30,t:b.t+2});G.bs.push(t);burst({...b,k:'n'});hap('split');ban('İkiye bölündü!','')}
+  if(b.id===3&&!b.dir&&b.hp<=G.need/2){const h=b.hp;b.dir=-1;b.hp=Math.ceil(h/2);b.r=b.r0=b.r*.76;const t=add('boss',{...b,dir:1,hp:Math.floor(h/2)||1,bx:b.x+30,t:b.t+2});G.bs.push(t);burst({...b,k:'n'});hap('split');ban(Tx('İkiye bölündü!'),'')}
   b.q=1;G.prog=Math.max(0,G.need-G.bs.reduce((a,o)=>a+o.hp,0));b.kick+=(rnd()<.5?-1:1)*F.w*rnd(.08,.2);b.r*=1-.007*n;G.score+=5*n;addFev(.012*n);snd.pop(G.prog%11);hap('boss',n);scare=.3;if(n>1)say(b.x,b.y-b.r*.5,'−'+n,'#ffd84a',40);
   for(let i=0;i<4+n*2;i++){const a=rnd(TAU);bits.push({x:b.x+Math.cos(a)*b.r*.5,y:b.y+Math.sin(a)*b.r*.5,vx:Math.cos(a)*260,vy:Math.sin(a)*260,a:rnd(6),va:9,t:0,l:.5,s:b.r*.07,c:b.col})}hud();
 }
@@ -1014,9 +1261,9 @@ function power(k){
   const on=G.b.filter(b=>!isB(b)&&b.k!=='bomb'&&!K[b.k].gift&&!busy(b)&&b.y>0);
   if(k==='igne'&&!on.length&&!G.bs.length)return;
   S.pw[k]--;save();G.pwT=.8;hap(k);
-  if(k==='kas'){G.vor=3;snd.wind();ban('Hortum!','')}
-  else if(k==='don'){G.frz=4.5;snd.ice();ban('Dondu!','')}
-  else{const c={n:0,p:0,sp:1};on.sort((a,b)=>a.y-b.y).slice(0,14).forEach((b,i)=>{b.zap=1;c.p++;G.nd.push({b,c,x:b.x,y:-60-i*70})});for(const b of G.bs)for(let i=0;i<5;i++)G.nd.push({b,x:b.x+rnd(-.6,.6)*b.r,y:-90-i*150,boss:1});snd.rocket();ban('İğne yağmuru!','')}
+  if(k==='kas'){G.vor=3;snd.wind();ban(Tx('Hortum!'),'')}
+  else if(k==='don'){G.frz=4.5;snd.ice();ban(Tx('Dondu!'),'')}
+  else{const c={n:0,p:0,sp:1};on.sort((a,b)=>a.y-b.y).slice(0,14).forEach((b,i)=>{b.zap=1;c.p++;G.nd.push({b,c,x:b.x,y:-60-i*70})});for(const b of G.bs)for(let i=0;i<5;i++)G.nd.push({b,x:b.x+rnd(-.6,.6)*b.r,y:-90-i*150,boss:1});snd.rocket();ban(Tx('İğne yağmuru!'),'')}
   pwHud();
 }
 function stepNeedles(dt){
@@ -1025,7 +1272,7 @@ function stepNeedles(dt){
 }
 function addFev(x){
   if(G.fever>0||G.over||G.lv<2)return;G.fev=Math.min(1,G.fev+x*G.c.fk);
-  if(G.fev>=1){G.fever=FEV;snd.fever();hap('fever');ban('Coşku!','Her dokunuş patlıyor, puan iki kat');dropHolds();if(!calm)shake=.3;for(const b of G.b)if(b.k==='bomb'){burst(b);b.k='n';b.col=pick(CH[G.ch].col)}}
+  if(G.fev>=1){G.fever=FEV;snd.fever();hap('fever');ban(Tx('Coşku!'),Tx('Her dokunuş patlıyor, puan iki kat'));dropHolds();if(!calm)shake=.3;for(const b of G.b)if(b.k==='bomb'){burst(b);b.k='n';b.col=pick(CH[G.ch].col)}}
 }
 function special(b,ch){
   const go=(o,t)=>{o.zap=1;ch.p++;G.q.push({b:o,c:ch,t})};
@@ -1040,16 +1287,16 @@ function special(b,ch){
 }
 function give(k,x,y){
   const b=add(k,{bx:clamp(x,F.x+40,F.x+F.w-40),y:clamp(y,Math.max(H*.25,SKY+70),H*.8),v:G.c.v*.35,age:0});b.q=1;
-  if(!S.seen[k]){S.seen[k]=1;save();ban(k==='rocket'?'Fişek kazandın!':'Gökkuşağı kazandın!',k==='rocket'?'Dokun: boydan boya patlatır':'Dokun: bir rengi tamamen siler')}
+  if(!S.seen[k]){S.seen[k]=1;save();ban(Tx(k==='rocket'?'Fişek kazandın!':'Gökkuşağı kazandın!'),Tx(k==='rocket'?'Dokun: boydan boya patlatır':'Dokun: bir rengi tamamen siler'))}
 }
 
 /* ---------- patlatma ---------- */
 function lose(n){
   if(G.over)return;G.combo=0;if(!calm)shake=.35;snd.lose();hap('lose');flash=1;
-  if(G.day){G.left=Math.max(.01,G.left-3);say(W/2,SKY+50,'−3 saniye','#ff8f8f',30);return}
+  if(G.day){G.left=Math.max(.01,G.left-3);say(W/2,SKY+50,Tx('−3 saniye'),'#ff8f8f',30);return}
   G.lives=Math.max(0,G.lives-n);G.fev=Math.max(0,G.fev-.15);hud();if(!G.lives)finish(false);
 }
-function finish(won){dropHolds();G.q=[];G.nd=[];G.fever=0;G.won=won;G.over=won?1.25:.9;G.cas=.25;if(won){G.slo=.75;snd.win();hap('win');ban(G.day?'Süre doldu!':G.isBoss?G.caught+' kaçak yakaladın!':'Harika!','')}else{snd.fail();hap('fail')}}
+function finish(won){dropHolds();G.q=[];G.nd=[];G.fever=0;G.won=won;G.over=won?1.25:.9;G.cas=.25;if(won){G.slo=.75;snd.win();hap('win');ban(G.day?Tx('Süre doldu!'):G.isBoss?Tx('{0} kaçak yakaladın!',G.caught):Tx('Harika!'),'')}else{snd.fail();hap('fail')}}
 function burst(b){
   const c=b.k==='split'?'#bfe6fa':b.k==='ghost'?'#f1eaff':b.k==='bomb'?'#3a3650':K[b.k]?.gift?'#ffe08a':b.col,big=b.r0&&b.r>b.r0*1.3||isB(b),n=isB(b)?46:big?26:b.k==='mini'?7:12,f=b.k==='bomb'?'lastik':S.fx;
   pops.push({x:b.x,y:b.y,r:b.r,t:0,c:mix(c,'#ffffff',.6)});scare=.35;
@@ -1058,10 +1305,10 @@ function burst(b){
 function kill(b,ch){
   if(!G.b.includes(b))return;const boss=isB(b);rm(b);burst(b);G.combo++;G.fx=b.x;G.fy=b.y;
   const m=(G.combo>=30?4:G.combo>=15?3:G.combo>=6?2:1)*(G.fever>0?2:1),res=b.resc&&!boss,late=!res&&!ch&&!boss&&b.y<SKY+b.r+H*.075;let p=K[b.k].p*m;if(late)p+=30;if(res)p+=60;G.score+=p;snd.pop(ch?ch.n:G.combo%11);hap(boss?'die':'pop',ch?ch.n:0);addFev(res?.08:late?.05:.016);
-  if(b.k==='gold'){snd.coin();hap('gold');G.au+=5;say(b.x,b.y-30,'+5 altın','#ffd84a',30)}
-  if(late||res)say(b.x,b.y+44,res?'Ağzından aldın!':'Son anda!','#ffd84a',28);
+  if(b.k==='gold'){snd.coin();hap('gold');G.au+=5;say(b.x,b.y-30,Tx('+5 altın'),'#ffd84a',30)}
+  if(late||res)say(b.x,b.y+44,Tx(res?'Ağzından aldın!':'Son anda!'),'#ffd84a',28);
   say(b.x,late||res?b.y+76:b.y,'+'+p,'#fff',boss?52:20+Math.min(m,4)*4);
-  if([6,15,30].includes(G.combo)&&!ch)txt.push({x:W/2,y:H*.4,s:'Kombo ×'+(G.combo===6?2:G.combo===15?3:4),c:'#ffd84a',t:-.1,z:44});
+  if([6,15,30].includes(G.combo)&&!ch)txt.push({x:W/2,y:H*.4,s:Tx('Kombo ×{0}',G.combo===6?2:G.combo===15?3:4),c:'#ffd84a',t:-.1,z:44});
   if(b.k==='split')for(const s of[-1,0,1])add('mini',{bx:clamp(b.x+s*b.r*.8,F.x+20,F.x+F.w-20),y:b.y+(s?0:b.r*.6),col:['#ff7a1f','#58bd35','#e84aa8'][s+1],v:G.c.v*rnd(.75,.95)});
   G.popped++;if(ch){ch.n++;if(ch.x===undefined){ch.x=b.x;ch.y=b.y}}
   const go=G.c.go;
@@ -1080,23 +1327,23 @@ function blast(x,y,R,ch,dmg){
 function endChain(ch){
   if(ch.n>=3){
     const s=10*ch.n*(ch.n-1)*(G.fever>0?2:1),y=clamp(ch.y??H/2,190,H-150);G.score+=s;G.best=Math.max(G.best,ch.n);G.au+=Math.max(0,Math.min(8,ch.n-3));addFev(.036*ch.n);if(!calm)shake=Math.max(shake,.12+Math.min(.3,ch.n*.02));snd.chain(ch.n);hap('chain',ch.n);
-    say(W/2,y,ch.n+' balon birden!','#ffd84a',36+Math.min(12,ch.n),1.2);say(W/2,y+44,'+'+s,'#fff',30,1.2);
+    say(W/2,y,Tx('{0} balon birden!',ch.n),'#ffd84a',36+Math.min(12,ch.n),1.2);say(W/2,y+44,'+'+s,'#fff',30,1.2);
     if(!(G.fever>0)){const k=ch.sp?4:0;if(ch.n>=6+k)give('rain',ch.x,ch.y);else if(ch.n>=4+k)give('rocket',ch.x,ch.y)}
   }
-  const go=G.c.go;if(go?.[0]==='chain'){if(ch.n>=go[1])G.prog++;else if(ch.n>1)say(W/2,clamp((ch.y??H/2)+(ch.n>=3?90:0),190,H-110),`${go[1]-ch.n} balon eksik`,'#fff',28)}
+  const go=G.c.go;if(go?.[0]==='chain'){if(ch.n>=go[1])G.prog++;else if(ch.n>1)say(W/2,clamp((ch.y??H/2)+(ch.n>=3?90:0),190,H-110),Tx('{0} balon eksik',go[1]-ch.n),'#fff',28)}
   hud();check();
 }
 function hit(b){
-  if(b.k==='bomb'){rm(b);burst(b);snd.bomb();hap('bomb');say(b.x,b.y,'Ah!','#ff8f8f',34);lose(1);return}
+  if(b.k==='bomb'){rm(b);burst(b);snd.bomb();hap('bomb');say(b.x,b.y,Tx('Ah!'),'#ff8f8f',34);lose(1);return}
   if(K[b.k].gift){
     rm(b);burst(b);snd.gift();hap(b.k==='bolt'?'bolt':'gift');
-    if(b.k==='heart'){G.lives=Math.min(G.max,G.lives+1);ban('+1 can','')}else if(b.k==='clock'){G.slow=5;ban('Yavaşla','')}
-    else{ban('Şimşek!','');G.bolt=G.b.filter(x=>!isB(x)&&!K[x.k].safe&&!(x.pw>0)).sort((a,c)=>c.y-a.y);G.bt=0;for(const o of[...G.bs])bossHit(o,6,1)}
+    if(b.k==='heart'){G.lives=Math.min(G.max,G.lives+1);ban(Tx('+1 can'),'')}else if(b.k==='clock'){G.slow=5;ban(Tx('Yavaşla'),'')}
+    else{ban(Tx('Şimşek!'),'');G.bolt=G.b.filter(x=>!isB(x)&&!K[x.k].safe&&!(x.pw>0)).sort((a,c)=>c.y-a.y);G.bt=0;for(const o of[...G.bs])bossHit(o,6,1)}
     hud();return}
   if(isB(b)){bossHit(b,G.fever>0?2:1);return}
   if(K[b.k].sp){const ch={n:0,p:0,sp:1};kill(b,ch);special(b,ch);if(!ch.p&&!G.over)endChain(ch);return}
   if(--b.hp>0){b.q=1;
-    if(b.k==='clown'){const x=F.x+b.r+rnd(F.w-2*b.r);b.hop=b.x-x;b.bx=x;snd.fizz();hap('no');say(b.x,b.y,'Hahaha!','#fff',28);return}
+    if(b.k==='clown'){const x=F.x+b.r+rnd(F.w-2*b.r);b.hop=b.x-x;b.bx=x;snd.fizz();hap('no');say(b.x,b.y,Tx('Hahaha!'),'#fff',28);return}
     snd.tink();hap('tink');for(let i=0;i<6;i++)bits.push({x:b.x,y:b.y-b.r*.6,vx:rnd(-220,220),vy:rnd(-320,-80),a:rnd(6),va:rnd(-9,9),t:0,l:.7,s:b.r*.2,c:'#aab8c8'});return}
   kill(b);
 }
@@ -1121,42 +1368,44 @@ function release(id,cancel){
 }
 
 /* ---------- arayüz ---------- */
-const use=(id,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#${id}"/></svg>`,num=n=>n.toLocaleString('tr');
-function hudT(){$('bar').firstElementChild.style.width=G.left/60*100+'%';$('bar').lastElementChild.textContent=Math.ceil(G.left)+' saniye'}
-function hudB(){$('bar').firstElementChild.className='';$('bar').firstElementChild.style.width=clamp(G.bon/11.9,0,1)*100+'%';$('bar').lastElementChild.textContent=`Kaçak avı: ${G.caught}`}
+const use=(id,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#${id}"/></svg>`,num=n=>n.toLocaleString(DILLER[DIL][1]);
+function hudT(){$('bar').lastElementChild.style.fontSize='';$('bar').firstElementChild.style.width=G.left/60*100+'%';$('bar').lastElementChild.textContent=Tx('{0} saniye',Math.ceil(G.left))}
+function hudB(){$('bar').firstElementChild.className='';$('bar').firstElementChild.style.width=clamp(G.bon/11.9,0,1)*100+'%';$('bar').lastElementChild.textContent=Tx('Kaçak avı: {0}',G.caught)}
 function hud(){
   $('sc').textContent=G.score;const f=$('bar').firstElementChild,t=$('bar').lastElementChild;f.className=G.isBoss?'boss':'';
   if(G.bon>0)hudB();else if(G.day)hudT();else{f.style.width=(G.end?100:G.isBoss?100-G.prog/G.need*100:Math.min(100,G.prog/G.need*100))+'%';
-    t.textContent=G.end?G.popped+' balon':G.isBoss?BOSS[G.ch]:Math.min(G.prog,G.need)+' / '+G.need+(G.c.go?' '+(G.c.go[3]||'zincir'):'')}
-  if(G.day){$('lv').textContent=G.D[0];$('lv').removeAttribute('aria-label')}
-  else{$('lv').innerHTML=Array.from({length:G.max},(_,i)=>use('bl',i<G.lives?'':'x')).join('');$('lv').setAttribute('aria-label',G.lives+' can kaldı')}
+    const n=G.end?Tx('{0} balon',G.popped):G.isBoss?Tx(BOSS[G.ch]):Math.min(G.prog,G.need)+' / '+G.need+(G.c.go?' '+Tx(G.c.go[3]||'zincir'):'');if(t.textContent!==n){t.textContent=n;sig(t)}}
+  if(G.day){$('lv').textContent=Tx(G.D[0]);$('lv').removeAttribute('aria-label')}
+  else{$('lv').innerHTML=Array.from({length:G.max},(_,i)=>use('bl',i<G.lives?'':'x')).join('');$('lv').setAttribute('aria-label',Tx('{0} can kaldı',G.lives))}
   $('fw').hidden=G.lv<2;pwHud();musBtn();
 }
-function pwHud(){$('pw').hidden=!G||G.day||!G.end&&G.lv<3;for(const k in PW){const b=$('b-'+k);b.lastElementChild.textContent=S.pw[k];b.setAttribute('aria-disabled',S.pw[k]<1);b.setAttribute('aria-label',`${PW[k].n}, ${S.pw[k]} tane`)}}
-function ban(a,b){const e=$('ban');e.innerHTML=a+(b?`<small>${b}</small>`:'');e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
-function card(h,ev){$('card').innerHTML=h;$('dlg').hidden=false;$('card').style.animation='none';void $('card').offsetWidth;$('card').style.animation='';for(const k in ev)$(k).onclick=()=>{actx();ev[k]()};$('card').querySelector('.go').focus({preventScroll:true})}
+function pwHud(){$('pw').hidden=!G||G.day||!G.end&&G.lv<3;for(const k in PW){const b=$('b-'+k);b.lastElementChild.textContent=S.pw[k];b.setAttribute('aria-disabled',S.pw[k]<1);b.setAttribute('aria-label',Tx('{0}, {1} tane',Tx(PW[k].n),S.pw[k]))}}
+/* uzun gelen dilde yazı kutusuna sığana kadar küçülür */
+function sig(e){e.style.fontSize='';const k=e.clientWidth/e.scrollWidth;if(k<1)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*k*.97+'px'}
+function ban(a,b){const e=$('ban');e.innerHTML=a+(b?`<small>${b}</small>`:'');sig(e);e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
+function card(h,ev){$('card').innerHTML=h;$('dlg').hidden=false;$('card').style.animation='none';void $('card').offsetWidth;$('card').style.animation='';for(const k in ev)$(k).onclick=()=>{actx();ev[k]()};$('card').querySelector('.go,[aria-pressed=true]')?.focus({preventScroll:true})}
 const hide=()=>{$('dlg').hidden=true};
 function show(s){for(const[i,v]of [['menu','menu'],['top','menu'],['map','map'],['shop','shop'],['hud','play'],['pw','play']])$(i).hidden=s!==v;hide();$('ban').classList.remove('on')}
 function menu(){
   mode='menu';G=null;view=chOf(Math.min(S.max,LAST));bits=[];txt=[];beams=[];show('menu');if(W)letters();
   const tot=Object.values(S.sc).reduce((a,b)=>a+b,0),st=Object.values(S.st).reduce((a,b)=>a+b,0);
-  $('rec').textContent=tot?`${st} / ${LAST*3} yıldız, toplam ${num(tot)} puan`:'Şişir, patlat!';
-  $('bPlay').textContent=S.max>1?`Oyna: seviye ${Math.min(S.max,LAST)}`:'Oyna';$('bEnd').setAttribute('aria-disabled',S.max<=ENDAT);$('bDay').setAttribute('aria-disabled',S.max<=DAYAT);
-  fill($('bShop'),'Dükkân'+use('coin','c')+num(S.gold));$('bDay').classList.toggle('new',S.max>DAYAT&&S.day.d!==dkey(today()));
+  $('rec').textContent=tot?Tx('{0} / {1} yıldız, toplam {2} puan',st,LAST*3,num(tot)):Tx('Şişir, patlat!');
+  $('bPlay').textContent=S.max>1?Tx('Oyna: seviye {0}',Math.min(S.max,LAST)):Tx('Oyna');$('bEnd').setAttribute('aria-disabled',S.max<=ENDAT);$('bDay').setAttribute('aria-disabled',S.max<=DAYAT);
+  fill($('bShop'),Tx('Dükkân')+use('coin','c')+num(S.gold));$('bDay').classList.remove('new');for(const i of['bMap','bDay','bShop','bEnd','bPlay'])sig($(i));$('bDay').classList.toggle('new',S.max>DAYAT&&S.day.d!==dkey(today()));
   musBtn();
 }
 function map(){
   mode='map';show('map');
-  $('secs').innerHTML=CH.map((c,i)=>`<section style="background:${c.css}"><h3>${c.n}</h3><div class="row">${[1,2,3,4,5].map(j=>{const l=i*5+j,o=l<=S.max,s=S.st[l]||0;
-    return`<button data-l="${l}" aria-disabled="${!o}" aria-label="Seviye ${l}${j===5?', '+BOSS[i]:''}${o?`, ${s} yıldız`:', kilitli'}"><svg class="b" style="fill:${o?c.col[j-1]==='#fff0c9'?'#7a2f8f':c.col[j-1]:'#182046'}" aria-hidden="true"><use href="#bl"/>${j===5?'<use href="#crown"/>':''}</svg><span>${l}</span><em>${o?[1,2,3].map(n=>use('st',n<=s?'':'o')).join(''):''}</em></button>`}).join('')}</div></section>`).reverse().join('');
+  $('secs').innerHTML=CH.map((c,i)=>`<section style="background:${c.css}"><h3>${Tx(c.n)}</h3><div class="row">${[1,2,3,4,5].map(j=>{const l=i*5+j,o=l<=S.max,s=S.st[l]||0;
+    return`<button data-l="${l}" aria-disabled="${!o}" aria-label="${Tx('Seviye {0}',l)}${j===5?', '+Tx(BOSS[i]):''}, ${o?Tx('{0} yıldız',s):Tx('kilitli')}"><svg class="b" style="fill:${o?c.col[j-1]==='#fff0c9'?'#7a2f8f':c.col[j-1]:'#182046'}" aria-hidden="true"><use href="#bl"/>${j===5?'<use href="#crown"/>':''}</svg><span>${l}</span><em>${o?[1,2,3].map(n=>use('st',n<=s?'':'o')).join(''):''}</em></button>`}).join('')}</div></section>`).reverse().join('');
   $('secs').querySelector(`[data-l="${Math.min(S.max,LAST)}"]`).scrollIntoView({block:'center'});
 }
 function shop(){
   if(mode!=='shop'){mode='shop';show('shop');$('shop').scrollTop=0}
   $('purse').innerHTML=use('coin')+num(S.gold);
-  const it=(t,id,o,on)=>`<button data-b="${t}:${id}" class="${on?'on':''}" aria-pressed="${on}"><canvas width="180" height="200" data-c="${t}:${id}"></canvas><b>${o.n}</b><em>${on?'Kullanılıyor':S.own[id]?'Kullan':use('coin')+o.p}</em></button>`;
+  const it=(t,id,o,on)=>`<button data-b="${t}:${id}" class="${on?'on':''}" aria-pressed="${on}"><canvas width="180" height="200" data-c="${t}:${id}"></canvas><b>${Tx(o.n)}</b><em>${on?Tx('Kullanılıyor'):S.own[id]?Tx('Kullan'):use('coin')+o.p}</em></button>`;
   $('gSkin').innerHTML=Object.keys(SKIN).map(k=>it('skin',k,SKIN[k],S.skin===k)).join('');$('gFx').innerHTML=Object.keys(FXS).map(k=>it('fx',k,FXS[k],S.fx===k)).join('');
-  $('gPw').innerHTML=Object.keys(PW).map(k=>`<button data-b="pw:${k}">${use('p-'+k)}<span><b>${PW[k].n}</b><small>${PW[k].d}. Sende ${S.pw[k]} tane var.</small></span><em>${use('coin')}${PW[k].p}</em></button>`).join('');
+  $('gPw').innerHTML=Object.keys(PW).map(k=>`<button data-b="pw:${k}">${use('p-'+k)}<span><b>${Tx(PW[k].n)}</b><small>${Tx('{0}. Sende {1} tane var.',Tx(PW[k].d),S.pw[k])}</small></span><em>${use('coin')}${PW[k].p}</em></button>`).join('');
   const C=['#e5232e','#2459e0','#0fa3a0','#ff5c9e','#ff7a1f','#58bd35'];let i=0;
   for(const e of $('shop').querySelectorAll('canvas')){const[t,k]=e.dataset.c.split(':'),c=e.getContext('2d'),col=C[i++%6];
     if(t==='skin')c.drawImage(sprite('n',col,'c',1,k),15,13,150,170);
@@ -1165,30 +1414,30 @@ function shop(){
 function buy(s){
   const[t,k]=s.split(':'),o=t==='pw'?PW[k]:t==='fx'?FXS[k]:SKIN[k];
   if(t!=='pw'&&S.own[k])S[t]=k;
-  else if(S.gold<o.p){snd.tink();hap('no');ban('Altın yetmiyor',`${num(o.p-S.gold)} altın daha lazım`);return}
+  else if(S.gold<o.p){snd.tink();hap('no');ban(Tx('Altın yetmiyor'),Tx('{0} altın daha lazım',num(o.p-S.gold)));return}
   else{S.gold-=o.p;if(t==='pw')S.pw[k]++;else{S.own[k]=1;S[t]=k}snd.coin();hap('gold')}
   if(t==='skin')SP={};save();shop();$('shop').querySelector(`[data-b="${s}"]`)?.focus({preventScroll:true});
 }
 const again=()=>G.end?'end':G.day?'day':G.lv;
 function pause(){
   if(mode!=='play'||G.over)return;dropHolds();mode='pause';
-  card(`<h2 id="dH">Duraklatıldı</h2><button class="go" id="cGo">Devam et</button><div class="r"><button id="cRe">Baştan</button><button id="cMn">Ana menü</button></div><div class="r tg"><button id="cSnd"></button><button id="cMus"></button><button id="cVib"></button></div>`,{cGo(){hide();mode='play'},cRe(){start(again())},cMn:menu,cSnd:sndToggle,cMus:musToggle,cVib:vibToggle});musBtn();
+  card(`<h2 id="dH">${Tx('Duraklatıldı')}</h2><button class="go" id="cGo">${Tx('Devam et')}</button><div class="r"><button id="cRe">${Tx('Baştan')}</button><button id="cMn">${Tx('Ana menü')}</button></div><div class="r tg"><button id="cSnd"></button><button id="cMus"></button><button id="cVib"></button></div>`,{cGo(){hide();mode='play'},cRe(){start(again())},cMn:menu,cSnd:sndToggle,cMus:musToggle,cVib:vibToggle});musBtn();
 }
-const earn=n=>{S.gold+=n;save();return n?`<p class="au">${use('coin')}+${num(n)} altın</p>`:''};
+const earn=n=>{S.gold+=n;save();return n?`<p class="au">${use('coin')}${Tx('+{0} altın',num(n))}</p>`:''};
 function result(){
-  mode='done';const L=G.lv,re=()=>start(again()),z=G.best>2?`En büyük zincir: ${G.best} balon. `:'';
+  mode='done';const L=G.lv,re=()=>start(again()),z=G.best>2?Tx('En büyük zincir: {0} balon.',G.best)+' ':'';
   if(G.day){
     const d=dkey(today()),first=S.day.d!==d;let au=Math.min(first?60:12,G.au+Math.min(25,Math.floor(G.score/600)));if(first){S.day={d,best:0,streak:S.day.d===dkey(today(-1))?S.day.streak+1:1};au+=15+5*Math.min(6,S.day.streak)}
-    const rec=G.score>S.day.best;S.day.best=Math.max(S.day.best,G.score);const e=earn(au),t=`PufPat, günün oyunu (${today().toLocaleDateString('tr',{day:'numeric',month:'long'})}): ${num(G.score)} puan${G.best>2?`, en büyük zincirim ${G.best} balon`:''}. Beni geçebilir misin?`;
-    card(`<h2 id="dH">${rec&&!first?'Yeni rekor!':G.D[0]+' bitti'}</h2><p class="n">${num(G.score)}</p><p>${z}Bugünkü en iyin ${num(S.day.best)}. ${S.day.streak>1?`${S.day.streak} gündür üst üste oynuyorsun.`:'Yarın da gelirsen seri başlar.'}</p>${e}<button class="go" id="cGo">Tekrar oyna</button><div class="r"><button id="cCp">${window.KABUK?'Paylaş':'Sonucu kopyala'}</button><button id="cMn">Ana menü</button></div>`,{cGo:re,cMn:menu,cCp(){if(window.KABUK){KABUK.paylas(t);return}const ok=()=>{$('cCp').textContent='Kopyalandı'},no=()=>{$('cCp').outerHTML=`<textarea id="cTx" readonly rows="3"></textarea>`;$('cTx').value=t;$('cTx').select()};try{navigator.clipboard.writeText(t).then(ok,no)}catch(x){no()}}});return}
+    const rec=G.score>S.day.best;S.day.best=Math.max(S.day.best,G.score);const e=earn(au),t=Tx(G.best>2?'PufPat, günün oyunu ({0}): {1} puan, en büyük zincirim {2} balon. Beni geçebilir misin?':'PufPat, günün oyunu ({0}): {1} puan. Beni geçebilir misin?',today().toLocaleDateString(DILLER[DIL][1],{day:'numeric',month:'long'}),num(G.score),G.best);
+    card(`<h2 id="dH">${rec&&!first?Tx('Yeni rekor!'):Tx('{0} bitti',Tx(G.D[0]))}</h2><p class="n">${num(G.score)}</p><p>${z}${Tx('Bugünkü en iyin {0}.',num(S.day.best))} ${S.day.streak>1?Tx('{0} gündür üst üste oynuyorsun.',S.day.streak):Tx('Yarın da gelirsen seri başlar.')}</p>${e}<button class="go" id="cGo">${Tx('Tekrar oyna')}</button><div class="r"><button id="cCp">${Tx(window.KABUK?'Paylaş':'Sonucu kopyala')}</button><button id="cMn">${Tx('Ana menü')}</button></div>`,{cGo:re,cMn:menu,cCp(){if(window.KABUK){KABUK.paylas(t);return}const ok=()=>{$('cCp').textContent=Tx('Kopyalandı')},no=()=>{$('cCp').outerHTML=`<textarea id="cTx" readonly rows="3"></textarea>`;$('cTx').value=t;$('cTx').select()};try{navigator.clipboard.writeText(t).then(ok,no)}catch(x){no()}}});return}
   if(G.end){const r=G.score>S.end;if(r)S.end=G.score;const e=earn(G.au+Math.min(60,Math.floor(G.popped/8)));
-    card(`<h2 id="dH">${r?'Yeni rekor!':'Oyun bitti'}</h2><p class="n">${num(G.score)}</p><p>${G.popped} balon patlattın. ${z}Rekorun ${num(S.end)} puan.</p>${e}<button class="go" id="cGo">Tekrar oyna</button><div class="r"><button id="cSh">Dükkân</button><button id="cMn">Ana menü</button></div>`,{cGo:re,cMn:menu,cSh:shop});return}
-  if(!G.won){const e=earn(G.au);card(`<h2 id="dH">${G.isBoss?BOSS[G.ch]+' kazandı':'Oburlar doydu!'}</h2><p>${G.isBoss?`${Math.max(1,G.need-G.prog)} vuruşluk canı kalmıştı.`:`${G.need-G.prog} ${G.c.go?.[0]==='chain'?'zincir daha yapsan':(G.c.go?G.c.go[3]+' ':'')+'balon daha patlatsan'} geçiyordun.`}</p>${e}<button class="go" id="cGo">Tekrar dene</button><div class="r"><button id="cMp">Seviyeler</button><button id="cMn">Ana menü</button></div>`,{cGo:re,cMp:map,cMn:menu});return}
-  const lost=G.max-G.lives,s=lost<=0?3:lost<=2?2:1,had=S.st[L]||0;let gift='';if(s===3&&had<3){const k=pick(Object.keys(PW));S.pw[k]++;gift=`<p class="au">${use('p-'+k)}+1 ${PW[k].n}</p>`}
+    card(`<h2 id="dH">${Tx(r?'Yeni rekor!':'Oyun bitti')}</h2><p class="n">${num(G.score)}</p><p>${Tx('{0} balon patlattın.',G.popped)} ${z}${Tx('Rekorun {0} puan.',num(S.end))}</p>${e}<button class="go" id="cGo">${Tx('Tekrar oyna')}</button><div class="r"><button id="cSh">${Tx('Dükkân')}</button><button id="cMn">${Tx('Ana menü')}</button></div>`,{cGo:re,cMn:menu,cSh:shop});return}
+  if(!G.won){const e=earn(G.au);card(`<h2 id="dH">${G.isBoss?Tx('{0} kazandı',Tx(BOSS[G.ch])):Tx('Oburlar doydu!')}</h2><p>${G.isBoss?Tx('{0} vuruşluk canı kalmıştı.',Math.max(1,G.need-G.prog)):Tx(!G.c.go?'{0} balon daha patlatsan geçiyordun.':G.c.go[0]==='chain'?'{0} zincir daha yapsan geçiyordun.':'{0} {1} balon daha patlatsan geçiyordun.',G.need-G.prog,Tx(G.c.go?.[3]||'zincir'))}</p>${e}<button class="go" id="cGo">${Tx('Tekrar dene')}</button><div class="r"><button id="cMp">${Tx('Seviyeler')}</button><button id="cMn">${Tx('Ana menü')}</button></div>`,{cGo:re,cMp:map,cMn:menu});return}
+  const lost=G.max-G.lives,s=lost<=0?3:lost<=2?2:1,had=S.st[L]||0;let gift='';if(s===3&&had<3){const k=pick(Object.keys(PW));S.pw[k]++;gift=`<p class="au">${use('p-'+k)}&lrm;+1 ${Tx(PW[k].n)}</p>`}
   S.st[L]=Math.max(had,s);S.sc[L]=Math.max(S.sc[L]||0,G.score);S.max=Math.max(S.max,L+1);const e=earn(G.au+(had?4:8)+s*4);
-  const msg=L===LAST?'Bütün seviyeleri bitirdin, tebrikler!':L===ENDAT?`Sonsuz mod açıldı. Yeni bölge: ${CH[chOf(L+1)].n}.`:L===DAYAT?'Günün oyunu açıldı, ana menüde.':L%5===0?`Yeni bölge: ${CH[chOf(L+1)].n}.`:s===3?'Hiç can kaybetmedin.':'Üç yıldız için hiç can kaybetme.';
+  const msg=Tx(L===LAST?'Bütün seviyeleri bitirdin, tebrikler!':L===ENDAT?'Sonsuz mod açıldı. Yeni bölge: {0}.':L===DAYAT?'Günün oyunu açıldı, ana menüde.':L%5===0?'Yeni bölge: {0}.':s===3?'Hiç can kaybetmedin.':'Üç yıldız için hiç can kaybetme.',Tx(CH[chOf(Math.min(L+1,LAST))].n));
   for(let n=0;n<s;n++)setTimeout(()=>{if(mode==='done')hap('star')},260+n*250);
-  card(`<div class="st" role="img" aria-label="${s} yıldız">${[1,2,3].map(n=>use('st',n<=s?'y':'')).join('')}</div><h2 id="dH">Seviye ${L} bitti</h2><p class="n">${num(G.score)}</p><p>${G.caught?`${G.caught} kaçak balon yakaladın. `:''}${z}${msg}</p><div class="aus">${e}${gift}</div><button class="go" id="cGo">${L===LAST?'Sonsuz mod':'Sonraki seviye'}</button><div class="r"><button id="cRe">Tekrar</button><button id="cSh">Dükkân</button><button id="cMp">Seviyeler</button></div>`,{cGo(){start(L===LAST?'end':L+1)},cRe:re,cMp:map,cSh:shop});
+  card(`<div class="st" role="img" aria-label="${Tx('{0} yıldız',s)}">${[1,2,3].map(n=>use('st',n<=s?'y':'')).join('')}</div><h2 id="dH">${Tx('Seviye {0} bitti',L)}</h2><p class="n">${num(G.score)}</p><p>${G.caught?Tx('{0} kaçak balon yakaladın.',G.caught)+' ':''}${z}${msg}</p><div class="aus">${e}${gift}</div><button class="go" id="cGo">${Tx(L===LAST?'Sonsuz mod':'Sonraki seviye')}</button><div class="r"><button id="cRe">${Tx('Tekrar')}</button><button id="cSh">${Tx('Dükkân')}</button><button id="cMp">${Tx('Seviyeler')}</button></div>`,{cGo(){start(L===LAST?'end':L+1)},cRe:re,cMp:map,cSh:shop});
 }
 
 /* ---------- çizim ---------- */
@@ -1239,7 +1488,7 @@ function draw(dt){
     pops=pops.filter(p=>p.t<.25);
     for(const p of bits){p.t+=z;p.vy+=(p.g??900)*z;p.vx*=1-1.8*z;p.x+=p.vx*z;p.y+=p.vy*z;p.a+=p.va*z;g.globalAlpha=clamp((p.l-p.t)/.25,0,1);bit(g,p)}
     bits=bits.filter(p=>p.t<p.l);
-    g.textAlign='center';g.lineJoin='round';for(const p of txt){p.t+=z;if(p.t<0)continue;const f=p.t/(p.d||.85);g.globalAlpha=clamp(2-f*2,0,1);g.font=`800 ${p.z*Math.min(1,.5+p.t*6)}px "Baloo 2","Trebuchet MS",sans-serif`;g.strokeStyle='#182046';g.lineWidth=p.z*.2;const hw=Math.min(F.w/2,g.measureText(p.s).width/2+8),x=clamp(p.x,F.x+hw,F.x+F.w-hw);g.strokeText(p.s,x,p.y-f*46);g.fillStyle=p.c;g.fillText(p.s,x,p.y-f*46)}
+    g.textAlign='center';g.lineJoin='round';for(const p of txt){p.t+=z;if(p.t<0)continue;const f=p.t/(p.d||.85);g.globalAlpha=clamp(2-f*2,0,1);g.font=`800 ${p.z*Math.min(1,.5+p.t*6)}px "Baloo 2","Baloo Bhaijaan 2","Trebuchet MS",sans-serif`;g.direction=/[\u0600-\u06ff]/.test(p.s)?'rtl':'ltr';g.strokeStyle='#182046';g.lineWidth=p.z*.2;const hw=Math.min(F.w/2,g.measureText(p.s).width/2+8),x=clamp(p.x,F.x+hw,F.x+F.w-hw);g.strokeText(p.s,x,p.y-f*46);g.fillStyle=p.c;g.fillText(p.s,x,p.y-f*46)}
     txt=txt.filter(p=>p.t<(p.d||.85));g.globalAlpha=1;
   }
   if(G&&(G.slow>0||G.frz>0)){g.fillStyle=G.frz>0?'#c9f1ff4d':'#7fd8ff2e';g.fillRect(-20,-20,W+40,H+40)}
@@ -1261,7 +1510,7 @@ function demo(dt){
   if(!pop){for(const[x,y,k]of S3)blit('n',k,f>.55?'s':'c',x,y,40);const r=44*(1+1.3*f**.8);if(f>0){c.strokeStyle='#182046';c.lineWidth=4;c.setLineDash([12,10]);c.beginPath();c.arc(280,165,r*1.45,0,TAU);c.stroke();c.setLineDash([])}blit('n',C[0],f>.5?'p':'c',280,165,r);
     const a=clamp((t-.35)/.25,0,1),y=205+60*(1-a);c.globalAlpha=a;c.fillStyle='#fff';c.strokeStyle='#182046';c.lineWidth=6;c.lineJoin='round';c.beginPath();c.roundRect(262,y,36,150,18);c.fill();c.stroke();c.globalAlpha=1}
   else{const q=(t-1.75)/.5;for(const[x,y,k,z,w]of[[280,165,C[0],96,0],...S3.map(v=>[...v,44,.12])]){const u=q-w;if(u<0){blit('n',k,'s',x,y,40);continue}if(u>1)continue;c.globalAlpha=1-u;c.fillStyle=k;for(let i=0;i<14;i++){const a=i/14*TAU;c.beginPath();c.ellipse(x+Math.cos(a)*z*(.5+u*1.2),y+Math.sin(a)*z*(.5+u*1.2),z*.16,z*.07,a,0,TAU);c.fill()}c.globalAlpha=1}
-    if(t>2){c.globalAlpha=clamp((3.4-t)*3,0,1);c.fillStyle='#d91f2d';c.font='800 64px "Baloo 2","Trebuchet MS",sans-serif';c.textAlign='center';c.fillText('5 birden!',280,190);c.globalAlpha=1}}
+    if(t>2){c.globalAlpha=clamp((3.4-t)*3,0,1);c.fillStyle='#d91f2d';c.font='800 64px "Baloo 2","Baloo Bhaijaan 2","Trebuchet MS",sans-serif';c.textAlign='center';c.fillText('5 birden!',280,190);c.globalAlpha=1}}
   g=o;
 }
 let last=0;
@@ -1271,7 +1520,7 @@ function frame(t){let dt=Math.min(.04,(t-last)/1000||0);last=t;if(mode==='card')
    TEOGAMES: harfler dağınık belirir, uçup birleşir, sonra O'nun içinden ana menü açılır. Dokununca geçilir */
 function teoLogo(c,w,h,t,still){ // t saniye; still: bitmiş logo
   const HARF=[...'TEOGAMES'],COL=['#ff4d4f','#ffc21a','#22c7c0',...Array(5).fill('#ffffff')],E3=x=>1-(1-x)**3;
-  c.font='800 100px "Baloo 2","Trebuchet MS",sans-serif';const O=62,ws=HARF.map((k,i)=>i===2?O:c.measureText(k).width),gap=4,en=(a,b)=>ws.slice(a,b).reduce((p,q)=>p+q,0)+gap*(b-a-1),alt=en(3,8),B=alt/en(0,3),z=Math.min(w*.66,h*.5,460)/alt,cx=w/2,cy=h*.47; // TEO üstte, GAMES altta, ikisi aynı genişlikte
+  c.font='800 100px "Baloo 2","Baloo Bhaijaan 2","Trebuchet MS",sans-serif';const O=62,ws=HARF.map((k,i)=>i===2?O:c.measureText(k).width),gap=4,en=(a,b)=>ws.slice(a,b).reduce((p,q)=>p+q,0)+gap*(b-a-1),alt=en(3,8),B=alt/en(0,3),z=Math.min(w*.66,h*.5,460)/alt,cx=w/2,cy=h*.47; // TEO üstte, GAMES altta, ikisi aynı genişlikte
   const YT=-24*B-2,YG=62;let x=0,ox=0;
   const hit=clamp((t-2)/.42,0,1),pulse=still?1:1+.07*Math.sin(hit*Math.PI);
   c.textAlign='center';c.textBaseline='alphabetic';c.lineCap='round';
@@ -1319,9 +1568,9 @@ for(const n of['touchstart','contextmenu','dblclick'])cv.addEventListener(n,e=>e
 document.addEventListener('click',e=>{if(e.target.closest?.('button'))hap('btn')},true);
 const on=(i,f)=>{$(i).onclick=()=>{actx();f()}};
 on('bPlay',()=>start(Math.min(S.max,LAST)));on('bMap',map);on('bBack',menu);on('bBack2',menu);on('bShop',shop);$('bPause').onclick=pause;
-on('bEnd',()=>{if(S.max>ENDAT)start('end');else hap('no'),ban('Kilitli',ENDAT+'. seviyeyi geçince açılır')});
-on('bDay',()=>{if(S.max>DAYAT)start('day');else hap('no'),ban('Kilitli',DAYAT+'. seviyeyi geçince açılır')});
-on('bSnd',sndToggle);on('bVib',vibToggle);on('bVib2',vibToggle);on('bMus',musToggle);on('bMus2',musToggle);
+on('bEnd',()=>{if(S.max>ENDAT)start('end');else hap('no'),ban(Tx('Kilitli'),Tx('{0}. seviyeyi geçince açılır',ENDAT))});
+on('bDay',()=>{if(S.max>DAYAT)start('day');else hap('no'),ban(Tx('Kilitli'),Tx('{0}. seviyeyi geçince açılır',DAYAT))});
+on('bSnd',sndToggle);on('bDil',dilSec);$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&mode==='menu')hide()});on('bVib',vibToggle);on('bVib2',vibToggle);on('bMus',musToggle);on('bMus2',musToggle);
 for(const k in PW)$('b-'+k).onpointerdown=e=>{e.preventDefault();actx();power(k)};
 $('pw').onkeydown=e=>{const b=e.target.closest('button');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();power(b.id.slice(2))}};
 $('secs').onclick=e=>{const b=e.target.closest('button');if(b&&b.getAttribute('aria-disabled')!=='true'){actx();start(+b.dataset.l)}};
@@ -1331,11 +1580,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();hu
 /* iPhone sesi ancak parmak kalkınca açtırır, o yüzden her dokunuşun sonunda sesin açık olduğundan emin ol */
 for(const n of['touchend','pointerup','click','keydown'])document.addEventListener(n,()=>{if(S.mute&&!S.mus||document.hidden||away)return;if(!hush||hush.paused)loud();if(!ac||ac.state!=='running')actx()},true);
 addEventListener('resize',resize);
-resize();menu();hxInit();intro();
+dilKur();resize();menu();hxInit();intro();
 Promise.resolve(document.fonts?.load('800 40px "Baloo 2"','BALON')).then(()=>{for(const k in SP)if(k[0]==='_')delete SP[k]},()=>{});
 requestAnimationFrame(frame);
 /* ---------- uygulama kabuğu ---------- */
-window.appBack=()=>{if(mode==='play'){pause();return true}if(mode==='menu')return false;menu();return true};
+window.appBack=()=>{if(mode==='menu'&&!$('dlg').hidden){hide();return true}if(mode==='play'){pause();return true}if(mode==='menu')return false;menu();return true};
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend().catch(()=>{});else if(!away)ac.resume().catch(()=>{})});
 Promise.race([document.fonts?.load('800 40px "Baloo 2"','PUFPAT')??0,new Promise(r=>setTimeout(r,1200))]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>window.KABUK?.hazir())));
 </script>
