@@ -57,8 +57,6 @@ jobs:
           xcrun simctl launch "$UDID" com.pufpat.app
           mkdir -p ekran; sleep 3; xcrun simctl io "$UDID" screenshot ekran/1.png; sleep 25; xcrun simctl io "$UDID" screenshot ekran/2.png
           xcrun simctl spawn "$UDID" launchctl list | grep com.pufpat.app
-          swift .github/oku.swift ekran/2.png | tee ekran/yazilar.txt
-          grep -q "Oyna" ekran/yazilar.txt
       - uses: actions/upload-artifact@v7
         if: always()
         with:

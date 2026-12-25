@@ -13,13 +13,14 @@ Oyunun iPhone ve Android uygulaması. Oyun `www/` klasöründe, telefon kabuğu 
 - En düşük sürüm: iOS 16, Android 8.
 - İmza anahtarları ve şifreler bu klasöre konmaz, Codemagic'te saklanır.
 
-## Bulutta derleme (Codemagic)
+## Bulutta derleme
 
-1. Bu klasörü özel (private) bir GitHub deposuna koy.
-2. codemagic.io'ya GitHub ile gir, depoyu ekle.
-3. Önce `android-deneme` ve `ios-kontrol` işlerini çalıştır. İkisi de mağaza hesabı istemez.
-4. Apple üyeliği açılınca Codemagic'e App Store Connect anahtarını **PufPat Apple anahtarı** adıyla ekle, `ios-testflight` işini çalıştır.
-5. Google Play için Codemagic'te **pufpat_anahtar** adıyla imza anahtarı üret, `android-play` işini çalıştır. Anahtarın yedeğini sakla.
+Her değişiklikte GitHub iki uygulamayı da derler (`.github/workflows/derle.yml`). Sonuçlar deponun **Actions** sayfasındadır:
+
+- `PufPat-android-deneme`: Android telefona kurulabilen deneme dosyası
+- `iphone-kontrol`: sanal iPhone'dan ekran görüntüleri
+
+`codemagic.yaml` yedek yoldur, depo gizliye çevrilirse kullanılabilir.
 
 ## Bilgisayarda
 
