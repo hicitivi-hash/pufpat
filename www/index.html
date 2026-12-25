@@ -56,14 +56,14 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 </svg>
 
 <style>
-#hud{position:fixed;inset:0 0 auto;margin:auto;padding:var(--t) 12px 0;pointer-events:none;display:grid;grid-template-columns:44px 44px 44px 1fr auto;grid-template-rows:22px 20px;gap:2px 6px;align-items:center}
-#hud button{pointer-events:auto;grid-row:1/3;width:44px;height:44px;min-height:44px;border-radius:15px;box-shadow:0 3px 0 #18204645}#hud button svg{width:23px;height:23px}
+#hud{position:fixed;inset:0 0 auto;margin:auto;padding:var(--t) 12px 0;pointer-events:none;display:grid;--d:clamp(40px,11vw,44px);grid-template-columns:repeat(4,var(--d)) 1fr auto;grid-template-rows:22px 20px;gap:2px 6px;align-items:center}
+#hud button{pointer-events:auto;grid-row:1/3;width:var(--d);height:var(--d);min-height:var(--d);border-radius:15px;box-shadow:0 3px 0 #18204645}#hud button svg{width:23px;height:23px}
 #bar{height:20px;margin-left:4px;border-radius:10px;background:#18204666;overflow:hidden;position:relative}
 #bar i{display:block;height:100%;width:0;border-radius:10px;background:var(--gold);transition:width .15s}
 #bar b{position:absolute;inset:0;text-align:center;white-space:nowrap;font:800 14px/22px "Baloo 2","Baloo Bhaijaan 2",sans-serif;color:#fff;text-shadow:0 1px 3px #182046,0 0 2px #182046}
 #sc{font:800 21px/1 "Baloo 2","Baloo Bhaijaan 2",sans-serif;font-variant-numeric:tabular-nums;min-width:40px;text-align:right;padding-top:4px;color:#fff;text-shadow:0 2px 0 #182046aa,0 0 6px #18204688}
 #bar i.boss{background:#e5232e}
-#r2{grid-column:4/6;margin-left:4px;display:flex;justify-content:space-between;align-items:center;gap:8px;height:20px;min-width:0}
+#r2{grid-column:5/7;margin-left:4px;display:flex;justify-content:space-between;align-items:center;gap:8px;height:20px;min-width:0}
 #lv{flex:none;display:flex;gap:2px;height:20px;align-items:center;white-space:nowrap;font-size:14px;color:#fff;font-weight:800;text-shadow:0 1px 4px #182046,0 0 3px #182046}
 #fw{flex:0 1 104px;min-width:44px;height:16px;border-radius:8px;background:#18204666;position:relative;overflow:hidden}
 #fv{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#ff5c9e,#ffc21a 45%,#22cfc4)}
@@ -74,6 +74,7 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 #pw svg{width:36px;height:36px}
 #pw b{position:absolute;right:-5px;top:-5px;min-width:25px;height:25px;border-radius:13px;background:#d91f2d;color:#fff;font:800 15px/27px "Baloo 2","Baloo Bhaijaan 2",sans-serif;padding:0 5px}
 #pw button[aria-disabled=true]{opacity:.45}#pw button[aria-disabled=true] b{background:#5a6484}
+@media(max-width:350px){#hud{grid-template-columns:repeat(3,var(--d)) 1fr auto}#r2{grid-column:4/6}#hud #bVib2{display:none}}
 #lv svg{width:16px;height:21px;fill:#e5232e;transition:transform .3s,opacity .3s}
 #lv svg.x{opacity:.35;fill:#182046;transform:scale(.72)}
 #ban{z-index:5;position:fixed;inset:34% 0 auto;text-align:center;pointer-events:none;color:#fff;font:800 46px/1 "Baloo 2","Baloo Bhaijaan 2",sans-serif;text-shadow:0 3px 0 #182046aa,0 0 14px #182046aa;opacity:0;padding:0 16px}
@@ -83,6 +84,7 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 </style>
 <div id="hud" hidden>
   <button class="ic" id="bPause" aria-label="Duraklat" data-a="Duraklat"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></svg></button>
+  <button class="ic" id="bSnd2" aria-label="Ses"></button>
   <button class="ic" id="bMus2" aria-label="Müzik"></button>
   <button class="ic" id="bVib2" aria-label="Titreşim"></button>
   <div id="bar"><i></i><b></b></div>
@@ -654,7 +656,7 @@ const ICON={
 };
 /* ses, müzik ve titreşim düğmeleri: ana menüde, oyunda ve duraklatınca aynı */
 function musBtn(){
-  for(const[i,k,on,n]of[['bSnd','snd',!S.mute,'Sesi'],['cSnd','snd',!S.mute],['bMus','mus',caliyor(),'Müziği'],['bMus2','mus',caliyor(),'Müziği'],['cMus','mus',caliyor()],['bVib','vib',S.vib,'Titreşimi'],['bVib2','vib',S.vib,'Titreşimi'],['cVib','vib',S.vib]]){
+  for(const[i,k,on,n]of[['bSnd','snd',!S.mute,'Sesi'],['bSnd2','snd',!S.mute,'Sesi'],['cSnd','snd',!S.mute],['bMus','mus',caliyor(),'Müziği'],['bMus2','mus',caliyor(),'Müziği'],['cMus','mus',caliyor()],['bVib','vib',S.vib,'Titreşimi'],['bVib2','vib',S.vib,'Titreşimi'],['cVib','vib',S.vib]]){
     const b=$(i);if(!b)continue;if(n){fill(b,ICON[k]());b.setAttribute('aria-label',Tx(n+(on?' kapat':' aç')))}else{fill(b,ICON[k]()+`<span>${Tx({snd:'Ses',mus:'Müzik',vib:'Titreşim'}[k])}</span>`);b.setAttribute('aria-pressed',on)}}
 }
 function sndToggle(){S.mute=!S.mute;sesUygula();if(!S.mute)snd.gift()}
@@ -1390,8 +1392,8 @@ function hud(){
   $('sc').textContent=G.score;const f=$('bar').firstElementChild,t=$('bar').lastElementChild;f.className=G.isBoss?'boss':'';
   if(G.bon>0)hudB();else if(G.day)hudT();else{f.style.width=(G.end?100:G.isBoss?100-G.prog/G.need*100:Math.min(100,G.prog/G.need*100))+'%';
     const n=G.end?Tx('{0} balon',G.popped):G.isBoss?Tx(BOSS[G.ch]):Math.min(G.prog,G.need)+' / '+G.need+(G.c.go?' '+Tx(G.c.go[3]||'zincir'):'');if(t.textContent!==n){t.textContent=n;sig(t)}}
-  if(G.day){$('lv').textContent=Tx(G.D[0]);$('lv').removeAttribute('aria-label')}
-  else{$('lv').innerHTML=Array.from({length:G.max},(_,i)=>use('bl',i<G.lives?'':'x')).join('');$('lv').setAttribute('aria-label',Tx('{0} can kaldı',G.lives))}
+  if(G.day){const l=$('lv'),y=Tx(G.D[0]);if(l.textContent!==y){l.style.fontSize='';l.textContent=y;const k=($('r2').clientWidth-54)/l.offsetWidth;if(k<1)l.style.fontSize=14*k+'px'}$('lv').removeAttribute('aria-label')}
+  else{$('lv').style.fontSize='';$('lv').innerHTML=Array.from({length:G.max},(_,i)=>use('bl',i<G.lives?'':'x')).join('');$('lv').setAttribute('aria-label',Tx('{0} can kaldı',G.lives))}
   $('fw').hidden=G.lv<2;pwHud();musBtn();
 }
 function pwHud(){$('pw').hidden=!G||G.day||!G.end&&G.lv<3;for(const k in PW){const b=$('b-'+k);b.lastElementChild.textContent=S.pw[k];b.setAttribute('aria-disabled',S.pw[k]<1);b.setAttribute('aria-label',Tx('{0}, {1} tane',Tx(PW[k].n),S.pw[k]))}}
@@ -1586,7 +1588,7 @@ const on=(i,f)=>{$(i).onclick=()=>{actx();f()}};
 on('bPlay',()=>start(Math.min(S.max,LAST)));on('bMap',map);on('bBack',menu);on('bBack2',menu);on('bShop',shop);$('bPause').onclick=pause;
 on('bEnd',()=>{if(S.max>ENDAT)start('end');else hap('no'),ban(Tx('Kilitli'),Tx('{0}. seviyeyi geçince açılır',ENDAT))});
 on('bDay',()=>{if(S.max>DAYAT)start('day');else hap('no'),ban(Tx('Kilitli'),Tx('{0}. seviyeyi geçince açılır',DAYAT))});
-on('bSnd',sndToggle);on('bDil',dilSec);$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&mode==='menu')hide()});on('bVib',vibToggle);on('bVib2',vibToggle);on('bMus',musToggle);on('bMus2',musToggle);
+on('bSnd',sndToggle);on('bSnd2',sndToggle);on('bDil',dilSec);$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&mode==='menu')hide()});on('bVib',vibToggle);on('bVib2',vibToggle);on('bMus',musToggle);on('bMus2',musToggle);
 for(const k in PW)$('b-'+k).onpointerdown=e=>{e.preventDefault();actx();power(k)};
 $('pw').onkeydown=e=>{const b=e.target.closest('button');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();power(b.id.slice(2))}};
 $('secs').onclick=e=>{const b=e.target.closest('button');if(b&&b.getAttribute('aria-disabled')!=='true'){actx();start(+b.dataset.l)}};
