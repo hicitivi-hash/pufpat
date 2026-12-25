@@ -15,15 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24 }
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 21 }
       - run: npm ci
       - run: npx cap sync android
       - run: cd android && sh ./gradlew assembleDebug --stacktrace
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: PufPat-android-deneme
           path: android/app/build/outputs/apk/debug/*.apk
@@ -32,8 +32,8 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with: { node-version: 24 }
       - run: npm ci
       - run: npx cap sync ios
@@ -46,17 +46,23 @@ jobs:
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build | tee xcodebuild.log | grep -E "error:|warning: .*App/App|BUILD|SwiftCompile.*App\.swift" || (tail -60 xcodebuild.log; exit 1)
       - name: Sanal iPhone'da aç ve fotoğrafla
         run: |
-          UDID=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k,v in d.items() if 'iOS' in k for x in v if x['name'].startswith('iPhone')][-1])")
-          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys,re
+          d=json.load(sys.stdin)['devices']
+          a=[(k,x['name'],x['udid']) for k,v in d.items() if 'iOS' in k for x in v if re.fullmatch(r'iPhone \d+( Pro| Pro Max|e)?',x['name'])]
+          print(a[-1][1],file=sys.stderr); print(a[-1][2])")
+          xcrun simctl boot "$UDID" || true; xcrun simctl bootstatus "$UDID" -b
           APP=$(find dd/Build/Products -maxdepth 2 -name App.app | head -1)
           xcrun simctl install "$UDID" "$APP"
           xcrun simctl launch "$UDID" com.pufpat.app
-          mkdir -p ekran; sleep 4; xcrun simctl io "$UDID" screenshot ekran/1.png; sleep 20; xcrun simctl io "$UDID" screenshot ekran/2.png
+          mkdir -p ekran; sleep 3; xcrun simctl io "$UDID" screenshot ekran/1.png; sleep 25; xcrun simctl io "$UDID" screenshot ekran/2.png
           xcrun simctl spawn "$UDID" launchctl list | grep com.pufpat.app
-      - uses: actions/upload-artifact@v4
+          swift .github/oku.swift ekran/2.png | tee ekran/yazilar.txt
+          grep -q "Oyna" ekran/yazilar.txt
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: iphone-kontrol
           path: |
-            ekran/*.png
+            ekran/*
             xcodebuild.log
