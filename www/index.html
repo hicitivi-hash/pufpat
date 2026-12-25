@@ -1280,7 +1280,7 @@ function teoLogo(c,w,h,t,still){ // t saniye; still: bitmiş logo
     const a=i*2.4+.6,sx=Math.cos(a)*w*.36/z,sy=Math.sin(a)*h*(.2+.13*(i%3)/2)/z,g=clamp((t-.7-i*.06)/.86,0,1),q=still?1:g<1?1-(1-g)**3*(1+1.6*g):1,on=still?1:clamp((t-.08-i*.045)/.32,0,1);if(!on)return;
     const bob=still?0:Math.sin(t*4+i*2)*5*(1-g),px=(sx+(hx-sx)*q),py=sy+bob+(hy-sy-bob)*q,rot=still?0:(i%2?1:-1)*(.5+.12*i)*(1-q),s=(still?b:(.75+(b-.75)*q)*(.4+.6*E3(on)))*pulse;
     c.save();c.globalAlpha=on;c.translate(cx+px*z*pulse,cy+py*z*pulse);c.rotate(rot);c.scale(z*s,z*s);
-    const golge=mix(COL[i],'#0b1030',i<3?.5:.62);for(let dy=7;dy>=0;dy--){const col=dy?golge:COL[i];
+    const golge=mix(COL[i],'#0b1030',i<3?.5:.62);for(let dy=7;dy>=0;dy-=still?.125:1){const col=dy?golge:COL[i];
       if(i===2){c.fillStyle=c.strokeStyle=col;c.lineWidth=17;c.beginPath();c.arc(0,dy-3,22.500,0,TAU);c.stroke();if(dy<4){c.beginPath();c.moveTo(-2,dy+26);c.lineTo(-6.500,dy+36);c.quadraticCurveTo(0,dy+33.500,6.500,dy+36);c.lineTo(2,dy+26);c.closePath();c.fill()}}
       else{c.fillStyle=col;c.fillText(k,0,dy+30)}
     }
