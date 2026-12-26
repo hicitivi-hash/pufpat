@@ -45,6 +45,7 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 <canvas id="cv" aria-label="Oyun alanı: yükselen balonlara dokun ya da basılı tutup şişir"></canvas>
 
 <svg class="hid" aria-hidden="true">
+<symbol id="horn" viewBox="0 0 100 130"><path d="M12 32C0 24-1 11 5 2c5 11 14 14 27 13zM88 32c12-8 13-21 7-30-5 11-14 14-27 13z" stroke-linejoin="round"/></symbol>
 <symbol id="bl" viewBox="0 0 100 130"><path d="M50 112C34 106 6 80 6 50 6 24 25 5 50 5s44 19 44 45c0 30-28 56-44 62z"/><path d="M50 108l-9 14h18z"/><path d="M22 44c1-14 9-23 20-26" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="8" stroke-linecap="round"/></symbol>
 <symbol id="crown" viewBox="0 0 100 130"><path d="M31 15 26-1l13 7L50-6l11 12 13-7-5 16c-12-5-26-5-38 0z" transform="translate(0 7)" fill="#ffc21a"/></symbol>
 <symbol id="coin" viewBox="0 0 40 40"><circle cx="20" cy="21" r="17" fill="#b36b00"/><circle cx="20" cy="19" r="17" fill="#ffc21a"/><circle cx="20" cy="19" r="12" fill="none" stroke="#e08a00" stroke-width="2.500"/><path d="M20 11l2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z" fill="#fff"/></symbol>
@@ -75,6 +76,7 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 #pw b{position:absolute;right:-5px;top:-5px;min-width:25px;height:25px;border-radius:13px;background:#d91f2d;color:#fff;font:800 15px/27px "Baloo 2","Baloo Bhaijaan 2",sans-serif;padding:0 5px}
 #pw button[aria-disabled=true]{opacity:.45}#pw button[aria-disabled=true] b{background:#5a6484}
 @media(max-width:350px){#hud{grid-template-columns:repeat(3,var(--d)) 1fr auto}#r2{grid-column:4/6}#hud #bVib2{display:none}}
+#bPlay.zor{background:#7a2fb8;box-shadow:0 6px 0 #4d1a7d}#map .bz{fill:#fff;stroke:#182046;stroke-width:3}#map .z2 .bz{fill:#ffc21a}
 #lv svg{width:16px;height:21px;fill:#e5232e;transition:transform .3s,opacity .3s}
 #lv svg.x{opacity:.35;fill:#182046;transform:scale(.72)}
 #ban{z-index:5;position:fixed;inset:34% 0 auto;text-align:center;pointer-events:none;color:#fff;font:800 46px/1 "Baloo 2","Baloo Bhaijaan 2",sans-serif;text-shadow:0 3px 0 #182046aa,0 0 14px #182046aa;opacity:0;padding:0 16px}
@@ -414,6 +416,41 @@ Puan|Score|Punkte|Puntos|Score|Punti|Pontos|अंक|النقاط
 {0} can kaldı|Lives left: {0}|Leben übrig: {0}|Vidas: {0}|Vies restantes : {0}|Vite rimaste: {0}|Vidas: {0}|बची जानें: {0}|الأرواح المتبقية: {0}
 {0}, {1} tane|{0}, {1} left|{0}, noch {1}|{0}, quedan {1}|{0}, reste {1}|{0}, rimasti {1}|{0}, restam {1}|{0}, बचे {1}|{0}، المتبقي {1}
 {0} yıldız|Stars: {0}|Sterne: {0}|Estrellas: {0}|Étoiles : {0}|Stelle: {0}|Estrelas: {0}|सितारे: {0}|النجوم: {0}
+turuncu|orange|orange|naranjas|orange|arancioni|laranjas|नारंगी|البرتقالية
+yeşil|green|grüne|verdes|verts|verdi|verdes|हरे|الخضراء
+pembe|pink|rosa|rosas|roses|rosa|rosas|गुलाबी|الوردية
+mor|purple|lila|morados|violets|viola|roxos|बैंगनी|البنفسجية
+kaçak|runaways|Ausreißer|fugados|fuyards|fuggitivi|fujões|भगोड़े|هاربون
+{0} kaçak yakala|Catch {0} runaways|Fang {0} Ausreißer|Atrapa {0} fugados|Attrape {0} fuyards|Prendi {0} fuggitivi|Pegue {0} fujões|{0} भगोड़े पकड़ो|أمسك {0} من الهاربين
+{0} saniyede {1} balon patlat|Pop {1} balloons in {0} seconds|{1} Ballons in {0} Sekunden|Revienta {1} globos en {0} segundos|Éclate {1} ballons en {0} secondes|Fai scoppiare {1} palloncini in {0} secondi|Estoure {1} balões em {0} segundos|{0} सेकंड में {1} गुब्बारे फोड़ो|فرقع {1} من البالونات في {0} ثانية
+Toplayabildiğin kadar altın topla|Grab as much gold as you can|Sammle so viel Gold, wie du kannst|Consigue todo el oro que puedas|Ramasse un maximum d'or|Raccogli più oro che puoi|Pegue todo o ouro que puder|जितना हो सके सोना बटोरो|اجمع أكبر قدر من الذهب
+Zor seviye!|Hard level!|Schweres Level!|¡Nivel difícil!|Niveau difficile !|Livello difficile!|Nível difícil!|कठिन लेवल!|مستوى صعب!
+Çok zor seviye!|Super hard level!|Sehr schweres Level!|¡Nivel muy difícil!|Niveau très difficile !|Livello durissimo!|Nível muito difícil!|बहुत कठिन लेवल!|مستوى صعب جدًا!
+Fişek şenliği|Rocket party|Raketenparty|Fiesta de cohetes|Fête des fusées|Festa dei razzi|Festa dos foguetes|रॉकेट मेला|حفلة الصواريخ
+Zamana karşı|Beat the clock|Gegen die Zeit|Contrarreloj|Contre la montre|Contro il tempo|Contra o relógio|समय से होड़|سباق مع الوقت
+Süre bitmeden yeterince balon patlat. Bu seviyede Oburlar can götürmez.|Pop enough balloons before time runs out. The Gulpers can't take lives here.|Lass genug Ballons platzen, bevor die Zeit um ist. Die Vielfraße kosten hier keine Leben.|Revienta suficientes globos antes de que acabe el tiempo. Aquí los Tragones no quitan vidas.|Éclate assez de ballons avant la fin du temps. Ici, les Gloutons ne coûtent pas de vie.|Fai scoppiare abbastanza palloncini prima che scada il tempo. Qui gli Ingordi non tolgono vite.|Estoure balões suficientes antes do tempo acabar. Aqui os Comilões não tiram vidas.|समय खत्म होने से पहले काफ़ी गुब्बारे फोड़ो। इस लेवल में पेटू जान नहीं लेते।|فرقع ما يكفي من البالونات قبل انتهاء الوقت. هنا لا يأخذ الشرهون أي حياة.
+Işıklar söndü!|Lights out!|Licht aus!|¡Luces fuera!|Extinction des feux !|Luci spente!|Luzes apagadas!|बत्ती गुल!|انطفأت الأنوار!
+Her dokunuş ve her patlama çevresini aydınlatır.|Every tap and every pop lights up the spot around it.|Jeder Tipp und jeder Knall erhellt die Umgebung.|Cada toque y cada explosión iluminan alrededor.|Chaque touche et chaque éclat illuminent les alentours.|Ogni tocco e ogni scoppio illuminano intorno.|Cada toque e cada estouro iluminam em volta.|हर छुअन और हर धमाका आसपास रोशनी करता है।|كل لمسة وكل فرقعة تضيء ما حولها.
+Altın yağmuru|Golden rain|Goldregen|Lluvia de oro|Pluie d'or|Pioggia d'oro|Chuva de ouro|सोने की बारिश|مطر الذهب
+Kaybetmek yok! Süre bitene kadar altın balonları yakala.|You can't lose! Catch golden balloons until time runs out.|Verlieren geht nicht! Fang Goldballons, bis die Zeit um ist.|¡No puedes perder! Atrapa globos dorados hasta que acabe el tiempo.|Impossible de perdre ! Attrape les ballons dorés jusqu'à la fin.|Non si può perdere! Prendi i palloncini d'oro finché c'è tempo.|Não dá para perder! Pegue balões dourados até o tempo acabar.|हारने का डर नहीं! समय खत्म होने तक सुनहरे गुब्बारे पकड़ो।|لا خسارة هنا! أمسك البالونات الذهبية حتى ينتهي الوقت.
+Buz balon|Ice balloon|Eisballon|Globo de hielo|Ballon de glace|Palloncino di ghiaccio|Balão de gelo|बर्फ़ीला गुब्बारा|بالون الجليد
+Dokunmak işlemez. Yanında şişirilmiş balon patlat, buzu kır.|Taps don't work. Pop an inflated balloon next to it to break the ice.|Tippen hilft nicht. Lass daneben einen aufgepusteten Ballon platzen, dann bricht das Eis.|Tocarlo no sirve. Revienta un globo inflado a su lado para romper el hielo.|Le toucher ne sert à rien. Éclate un ballon gonflé à côté pour briser la glace.|Toccarlo non serve. Fai scoppiare lì vicino un palloncino gonfiato per rompere il ghiaccio.|Tocar não adianta. Estoure um balão inflado ao lado para quebrar o gelo.|छूने से कुछ नहीं होता। पास में फुलाया हुआ गुब्बारा फोड़ो, बर्फ़ टूटेगी।|اللمس لا ينفع. فرقع بالونًا منفوخًا بجانبه لتكسر الجليد.
+Buz!|Ice!|Eis!|¡Hielo!|Glace !|Ghiaccio!|Gelo!|बर्फ़!|جليد!
+Saatli balon|Ticking balloon|Tickender Ballon|Globo reloj|Ballon à retardement|Palloncino a tempo|Balão-relógio|टिक-टिक गुब्बारा|البالون الموقوت
+Süresi bitmeden patlat. Geç kalırsan kendi patlar ve bir can götürür.|Pop it before its time runs out, or it goes off and costs you a life.|Lass ihn platzen, bevor seine Zeit um ist, sonst kostet er dich ein Leben.|Reviéntalo antes de que se le acabe el tiempo o te quitará una vida.|Éclate-le avant la fin de son temps, sinon il te coûte une vie.|Fallo scoppiare prima che scada il suo tempo, o ti costerà una vita.|Estoure antes que o tempo dele acabe, ou você perde uma vida.|इसका समय खत्म होने से पहले फोड़ो, वरना एक जान जाएगी।|فرقعه قبل أن ينتهي وقته، وإلا خسرت حياة.
+Bağlı ikizler|Tied twins|Verbundene Zwillinge|Gemelos atados|Jumeaux attachés|Gemelli legati|Gêmeos amarrados|बँधे जुड़वाँ|التوأمان المربوطان
+Birini patlatınca ötekini de hemen patlat, yoksa ilki geri gelir.|Pop one, then quickly pop the other, or the first comes back.|Lass einen platzen und gleich den anderen, sonst kommt der erste zurück.|Revienta uno y enseguida el otro, o el primero vuelve.|Éclate l'un puis vite l'autre, sinon le premier revient.|Fai scoppiare uno e subito l'altro, o il primo ritorna.|Estoure um e logo o outro, ou o primeiro volta.|एक को फोड़ो तो दूसरे को भी तुरंत फोड़ो, वरना पहला लौट आएगा।|فرقع أحدهما ثم الآخر بسرعة، وإلا عاد الأول.
+İkisi birden!|Both of them!|Alle beide!|¡Los dos!|Les deux !|Tutti e due!|Os dois!|दोनों एक साथ!|كلاهما معًا!
+Şişko balon|Chubby balloon|Dickerchen|Globo gordito|Ballon dodu|Palloncino cicciotto|Balão gorducho|मोटू गुब्बारा|البالون السمين
+Dokundukça şişer. Dördüncü dokunuşta patlar, çevresindekileri de götürür.|Each tap puffs it up. The fourth tap pops it, along with everything around it.|Jeder Tipp macht ihn dicker. Beim vierten platzt er und nimmt alles drumherum mit.|Cada toque lo infla más. Al cuarto revienta y se lleva a los de alrededor.|Chaque touche le gonfle. À la quatrième, il éclate avec tout ce qui l'entoure.|Ogni tocco lo gonfia. Al quarto scoppia e porta via tutto quello che ha intorno.|Cada toque o infla mais. No quarto ele estoura e leva os que estão em volta.|हर छुअन पर फूलता है। चौथी बार फूटता है और आसपास वालों को भी ले जाता है।|كل لمسة تنفخه أكثر. في الرابعة يفرقع ومعه كل ما حوله.
+Kış|Winter|Winter|Invierno|Hiver|Inverno|Inverno|सर्दी|الشتاء
+Sonbahar|Autumn|Herbst|Otoño|Automne|Autunno|Outono|पतझड़|الخريف
+Ateş böcekleri|Fireflies|Glühwürmchen|Luciérnagas|Lucioles|Lucciole|Vaga-lumes|जुगनू|اليراعات
+Bahar|Spring|Frühling|Primavera|Printemps|Primavera|Primavera|वसंत|الربيع
+Dünyayı bir tur dolaştın! Aynı yerler, yeni mevsim, daha zorlu balonlar.|You've been around the world! Same places, new season, tougher balloons.|Einmal um die Welt! Gleiche Orte, neue Jahreszeit, härtere Ballons.|¡Diste la vuelta al mundo! Mismos lugares, nueva estación, globos más duros.|Tu as fait le tour du monde ! Mêmes lieux, nouvelle saison, ballons plus coriaces.|Hai fatto il giro del mondo! Stessi luoghi, nuova stagione, palloncini più tosti.|Você deu a volta ao mundo! Mesmos lugares, nova estação, balões mais difíceis.|तुमने दुनिया का चक्कर लगा लिया! वही जगहें, नया मौसम, और कठिन गुब्बारे।|أكملت جولة حول العالم! الأماكن نفسها، موسم جديد، وبالونات أصعب.
+{0} yıldız, toplam {1} puan|{0} stars, {1} points in total|{0} Sterne, insgesamt {1} Punkte|{0} estrellas, {1} puntos en total|{0} étoiles, {1} points au total|{0} stelle, {1} punti in totale|{0} estrelas, {1} pontos no total|{0} सितारे, कुल {1} अंक|النجوم: {0}، المجموع: {1} نقطة
+{0} kaçak daha yakalasan geçiyordun.|So close! Runaways left: {0}.|So knapp! Ausreißer übrig: {0}.|¡Casi! Fugados que faltaban: {0}.|Si près ! Fuyards restants : {0}.|Quasi! Fuggitivi rimasti: {0}.|Quase! Fujões que faltavam: {0}.|बस थोड़ा और! बचे भगोड़े: {0}।|كدت تنجح! الهاربون المتبقون: {0}.
+Zor seviye, iki kat altın!|Hard level, double gold!|Schweres Level, doppeltes Gold!|¡Nivel difícil, oro doble!|Niveau difficile, or doublé !|Livello difficile, oro doppio!|Nível difícil, ouro em dobro!|कठिन लेवल, दोगुना सोना!|مستوى صعب، ذهب مضاعف!
 kilitli|locked|gesperrt|bloqueado|verrouillé|bloccato|bloqueado|बंद|مغلق`.split('\n')){const p=l.split('|');SOZ[p[0]]=p}
 let DIL='tr',DN=0;
 /* seçilmediyse telefonun dili, o da yoksa İngilizce */
@@ -426,7 +463,7 @@ function dilKur(){
 function dilSec(){
   card(`<h2 id="dH">${Tx('Dil')}</h2><div class="dil">${Object.keys(DILLER).map(k=>`<button id="d-${k}" lang="${k}" aria-pressed="${k===DIL}">${DILLER[k][0]}</button>`).join('')}</div>`,Object.fromEntries(Object.keys(DILLER).map(k=>['d-'+k,()=>{S.dil=k;save();dilKur();menu()}])));
 }
-const LAST=35,ENDAT=10,DAYAT=2;
+const ENDAT=10,DAYAT=2;
 
 /* ---------- ses ---------- */
 let ac=null,nz=null,out=null,musG=null;
@@ -683,7 +720,11 @@ const CH=[
  {n:'Boğaz',sky:['#35a9c9','#a5e2e2','#ffeeda'],css:'linear-gradient(#d95694,#157f9c 60%)',col:['#e5232e','#ffb700','#2459e0','#ff7a1f','#8a3fc4']},
  {n:'Lunapark',sky:['#ff8fb0','#ffc3cf','#fff0d2'],css:'linear-gradient(#ff8fb0,#f2607f)',col:['#d91f2d','#2459e0','#0fa3a0','#ffb700','#58bd35']}
 ];
-const chOf=l=>Math.min(6,Math.floor((l-1)/5));
+const chOf=l=>Math.floor((l-1)/5)%7;
+/* her 35 seviyede dünya bir tur döner: aynı yerler yeni mevsimle gelir */
+const MEV=[null,{n:'Kış',t:'#6fb0ff',a:.78,m:'#dbe9ff'},{n:'Sonbahar',t:'#e8762a',a:.5,m:'#ffe2b4'},{n:'Ateş böcekleri',t:'#3550c8',a:.66,m:'#7383c4'},{n:'Bahar',t:'#ff8cc4',a:.5,m:'#fff0f6'}];
+const mevOf=l=>{const t=Math.floor((l-1)/35);return t?(t-1)%4+1:0},yer=l=>Tx(CH[chOf(l)].n)+(mevOf(l)?' · '+Tx(MEV[mevOf(l)].n):'');
+let tur=0,KAR=[];
 
 /* ---------- balon çizimleri (R=1 birim) ---------- */
 function shape(c){c.beginPath();c.moveTo(0,1.18);c.bezierCurveTo(-.36,1.06,-1,.46,-1,-.1);c.bezierCurveTo(-1,-.68,-.56,-1.08,0,-1.08);c.bezierCurveTo(.56,-1.08,1,-.68,1,-.1);c.bezierCurveTo(1,.46,.36,1.06,0,1.18);c.closePath()}
@@ -789,6 +830,21 @@ const DRAW={
     mini(-.38,-.3,'#ff7a1f');mini(.4,-.22,'#e84aa8');mini(-.02,.42,'#58bd35');
     c.strokeStyle='#ffffffcc';c.lineWidth=.06;shape(c);c.stroke();
   },
+  ice(c,col,m){
+    body(c,'#8fd6f7',{in(c){c.fillStyle='#ffffff66';for(const p of[[-1,-.2,-.2,-1.1,.1,-1.1,-.75,.25],[.1,1.1,1,-.3,1.1,.05,.42,1.1],[-.5,.9,.1,.2,.2,.3,-.3,1.1]]){c.beginPath();c.moveTo(p[0],p[1]);for(let i=2;i<8;i+=2)c.lineTo(p[i],p[i+1]);c.fill()}}});face(c,m==='c'||m==='g'?'u':m);
+    c.fillStyle='#f4fcff';c.strokeStyle='#5fb4dd';c.lineWidth=.04;c.lineJoin='round';c.beginPath();c.moveTo(-.86,-.5);[[-.72,-.1],[-.55,-.42],[-.38,-.2],[-.2,-.5],[0,-.32],[.2,-.5],[.4,-.16],[.56,-.44],[.72,-.14],[.86,-.5]].forEach(p=>c.lineTo(p[0],p[1]-.12));c.bezierCurveTo(.6,-1.2,-.6,-1.2,-.86,-.5);c.fill();c.stroke();
+  },
+  tick(c,col,m){
+    body(c,col);c.save();c.translate(0,.2);c.scale(.86,.86);face(c,m==='c'||m==='g'?'u':m);c.restore();
+    c.fillStyle='#182046';c.beginPath();c.arc(0,-.66,.36,0,TAU);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(0,-.66,.29,0,TAU);c.fill();c.fillStyle='#182046';for(const x of[-.27,.27]){c.save();c.translate(x,-.98);c.rotate(x*1.6);c.beginPath();c.ellipse(0,0,.13,.08,0,0,TAU);c.fill();c.restore()}
+  },
+  pair(c,col,m){
+    body(c,col);face(c,m);c.fillStyle='#fff';c.strokeStyle='#182046';c.lineWidth=.045;c.lineJoin='round';for(const d of[-1,1]){c.beginPath();c.moveTo(0,1.0);c.lineTo(d*.36,.84);c.lineTo(d*.36,1.2);c.closePath();c.fill();c.stroke()}c.beginPath();c.arc(0,1.01,.1,0,TAU);c.fill();c.stroke();
+  },
+  fat(c,col,m){
+    body(c,col,{in(c){c.fillStyle='#ffffff30';c.beginPath();c.ellipse(0,.52,.62,.42,0,0,TAU);c.fill()}});c.save();c.translate(0,-.1);face(c,m);c.restore();c.fillStyle='#ff5c8f88';for(const x of[-.56,.56]){c.beginPath();c.ellipse(x,.16,.2,.14,0,0,TAU);c.fill()}
+    c.strokeStyle='#2a0b45';c.lineWidth=.05;c.lineCap='round';c.beginPath();c.moveTo(-.05,.6);c.lineTo(.05,.7);c.moveTo(.05,.6);c.lineTo(-.05,.7);c.stroke();
+  },
   ghost(c,col,m){body(c,'#f1eaff');face(c,m==='c'?'s':m);c.fillStyle='#ff9ec4aa';for(const x of[-.52,.52]){c.beginPath();c.ellipse(x,.16,.12,.07,0,0,TAU);c.fill()}},
   swirl(c,col,m){
     body(c,col,{in(c){c.strokeStyle='#ffffffd0';c.lineWidth=.2;c.beginPath();for(let a=0;a<17;a+=.15){const r=a*.075;c.lineTo(Math.cos(a)*r,Math.sin(a)*r-.05)}c.stroke()}});face(c,m);
@@ -893,7 +949,7 @@ function hotair(c,x,y,s,a,b,sky,t){
   c.strokeStyle=D;c.lineWidth=.04;c.beginPath();c.moveTo(-.19,1.12);c.lineTo(-.14,1.5);c.moveTo(.19,1.12);c.lineTo(.14,1.5);c.stroke();c.fillStyle=D;c.beginPath();c.roundRect(-.17,1.46,.34,.27,.06);c.fill();c.restore();
 }
 function scene(i){
-  if(BG[i])return BG[i];
+  const ky=i+'_'+tur;if(BG[ky])return BG[ky];
   const k=document.createElement('canvas');k.width=W*dpr;k.height=H*dpr;const c=k.getContext('2d');c.scale(dpr,dpr);
   const s=CH[i].sky,G1=c.createLinearGradient(0,0,0,H*(i===0?.82:1));G1.addColorStop(0,s[0]);G1.addColorStop(.62,s[1]);G1.addColorStop(1,s[2]);c.fillStyle=G1;c.fillRect(0,0,W,H);
   const u=Math.min(W,H*.75),r=seeded(77+i);
@@ -962,7 +1018,9 @@ function scene(i){
     tent(W*.08,H*.9,u*.42,H*.17,'#2459e0','#ffffff');tent(W*.94,H*.91,u*.44,H*.17,'#0fa3a0','#ffffff');tent(W*.5,H*.945,u*.62,H*.21,'#e5232e','#ffffff');
     ridge(c,H*.93,u*.012,5/u,1,'#d95575');ridge(c,H*.965,u*.01,6/u,4,'#b83a5e');
   }
-  return BG[i]=k;
+  if(tur){const M=MEV[tur];c.setTransform(1,0,0,1,0,0);c.globalAlpha=M.a;c.globalCompositeOperation='color';c.fillStyle=M.t;c.fillRect(0,0,k.width,k.height);c.globalAlpha=1;c.globalCompositeOperation='multiply';c.fillStyle=M.m;c.fillRect(0,0,k.width,k.height);
+    if(tur===1&&i!==4){c.globalCompositeOperation='screen';const f=c.createLinearGradient(0,k.height*.55,0,k.height);f.addColorStop(0,'#00000000');f.addColorStop(1,'#a9c6ea');c.fillStyle=f;c.fillRect(0,0,k.width,k.height)}c.globalCompositeOperation='source-over'}
+  return BG[ky]=k;
 }
 const drift=Array.from({length:4},(_,i)=>({x:i/4+.05,y:.1+i*.11,s:.09+.05*((i*7)%3),v:.006+.004*i}));
 function cloudSprite(i){
@@ -981,36 +1039,69 @@ function resize(){
 const GIFT={r:.92,v:1.05,p:0,safe:1,gift:1};
 const K={n:{r:1,v:1,p:10},fast:{r:.78,v:1.7,p:20},bomb:{r:.98,v:.95,p:0,safe:1},armor:{r:1.08,v:.82,p:25,hp:2},split:{r:1.16,v:.78,p:15},mini:{r:.64,v:1.05,p:5},
  ghost:{r:1,v:.9,p:25},swirl:{r:.95,v:.92,p:20},mag:{r:1.1,v:.72,p:25},clown:{r:1,v:.88,p:30,hp:2},gold:{r:.76,v:1.7,p:100,safe:1},rocket:{r:1.05,v:.42,p:20,safe:1,sp:1},rain:{r:1.12,v:.42,p:20,safe:1,sp:1},
+ ice:{r:1.04,v:.8,p:30},tick:{r:1.06,v:.5,p:35},pair:{r:.92,v:.72,p:20},fat:{r:1.2,v:.46,p:60,hp:4},
  heart:GIFT,clock:GIFT,bolt:GIFT,guard:{r:.62,v:0,p:10,safe:1},boss:{r:2.3,v:1,p:200}};
 const FIX={mag:'#7d89a3',rocket:'#ff5a5f',rain:'#ffc21a',gold:'#ffc21a',guard:'#7fe6ff'};
 const BOSS=['Kral balon','Pilot balon','Kirpi balon','İkiz balon','Uzaylı balon','Kaptan balon','Sihirbaz balon'];
 const NEW={
  1:['n','Balonlara dokun','Borular şişirip fırlatır, sen patlatırsın! Tepedeki Oburlar balon yutmaya bayılır: yuttukları her balon bir can götürür.'],
  2:['hold','Basılı tut, şişir','Parmağını balonda tut, büyüsün. Kalabalığa sürükle ve bırak: çevresindekiler de patlar. Çok uzun tutarsan elinden kaçar!'],
- 3:['pow','Güçlerin hazır','Hortum balonları toplar, iğneler yağar, dondur her şeyi durdurur. Zor anda alttaki düğmelere bas.'],
+ 3:['rocket','Fişek şenliği','Dokun: boydan boya patlatır'],
  4:['bomb','Dikenli balon','Sakın dokunma! Şişirdiğin balonu da ona değdirme, yoksa can kaybedersin.'],
  5:['boss0',BOSS[0],'Üst üste dokun. Yanında şişirilmiş balon patlatırsan çok daha fazla hasar alır.'],
- 6:['fast','Ninja balon','Küçük ve çok hızlı. Yakalarsan iki kat puan.'],
- 7:['hold','Zincir görevi','Bu kez sayı değil, zincir önemli: bir seferde en az 3 balon patlat. Bunu 3 kez yap.'],
- 8:['n','Rüzgâr çıktı','Balonlar artık sağa sola savruluyor.'],
- 9:['armor','Şövalye balon','Zırhı var: dokunarak iki vuruşta, şişirilmiş balonla tek seferde patlar.'],
+ 6:['n','Kaçak avı!','Havası bitmeden dokun, yakala'],
+ 7:['pow','Güçlerin hazır','Hortum balonları toplar, iğneler yağar, dondur her şeyi durdurur. Zor anda alttaki düğmelere bas.'],
+ 8:['clock','Zamana karşı','Süre bitmeden yeterince balon patlat. Bu seviyede Oburlar can götürmez.'],
+ 9:['fast','Ninja balon','Küçük ve çok hızlı. Yakalarsan iki kat puan.'],
  10:['boss1',BOSS[1],'Buluta saklanınca dokunmak işlemez. Şişirilmiş balon patlatırsan bulut dağılır.'],
- 11:['split','Yavrulu balon','Patlayınca içinden üç küçük balon çıkar.'],
- 13:['ghost','Hayalet balon','Bir görünür bir kaybolur. Yerini aklında tut.'],
- 14:['n','Renk görevi','Yalnızca mavi balonlar sayılır. Diğerleri kaçarsa can gitmez.'],
+ 11:['mini','Balon sürüsü','Küçükler artık beşli gruplar hâlinde geliyor.'],
+ 12:['n','Renk görevi','Yalnızca mavi balonlar sayılır. Diğerleri kaçarsa can gitmez.'],
+ 13:['armor','Şövalye balon','Zırhı var: dokunarak iki vuruşta, şişirilmiş balonla tek seferde patlar.'],
  15:['boss2',BOSS[2],'Titreyince dikenleri çıkacak demektir. Dikenliyken dokunma, içeri çekmesini bekle.'],
- 16:['mini','Balon sürüsü','Küçükler artık beşli gruplar hâlinde geliyor.'],
- 18:['swirl','Fırıldak balon','Geniş kıvrımlar çizerek yükselir.'],
+ 16:['ghost','Işıklar söndü!','Her dokunuş ve her patlama çevresini aydınlatır.'],
+ 17:['split','Yavrulu balon','Patlayınca içinden üç küçük balon çıkar.'],
+ 18:['gold','Altın yağmuru','Kaybetmek yok! Süre bitene kadar altın balonları yakala.'],
+ 19:['swirl','Fırıldak balon','Geniş kıvrımlar çizerek yükselir.'],
  20:['boss3',BOSS[3],'Canı yarıya inince ikiye bölünür. İkisini de patlat.'],
  21:['n','Borular geziyor','Uzayda borular aşağı yukarı süzülüyor. Balonun nereden çıkacağını takip et!'],
+ 22:['ice','Buz balon','Dokunmak işlemez. Yanında şişirilmiş balon patlat, buzu kır.'],
  25:['boss4',BOSS[4],'Çevresinde dönen uydular onu korur. Önce uyduları patlat.'],
  26:['mag','Mıknatıs balon','Çevresindeki balonları kendine çeker. Kalabalık toplanınca hepsini birden patlat!'],
+ 28:['ghost','Hayalet balon','Bir görünür bir kaybolur. Yerini aklında tut.'],
  30:['boss5',BOSS[5],'Denizden zıplayıp geri dalar. Havadayken yakala.'],
  31:['clown','Palyaço balon','Dokununca kahkaha atıp kaçar. İkinci dokunuşta ya da zincirde patlar.'],
- 35:['boss6',BOSS[6],'Üçünden yalnızca biri gerçek. Parlayanı gözünle takip et!']
+ 35:['boss6',BOSS[6],'Üçünden yalnızca biri gerçek. Parlayanı gözünle takip et!'],
+ 38:['tick','Saatli balon','Süresi bitmeden patlat. Geç kalırsan kendi patlar ve bir can götürür.'],
+ 47:['pair','Bağlı ikizler','Birini patlatınca ötekini de hemen patlat, yoksa ilki geri gelir.'],
+ 58:['fat','Şişko balon','Dokundukça şişer. Dördüncü dokunuşta patlar, çevresindekileri de götürür.']
 };
-const GOAL={7:['chain',3,3],12:['chain',4,3],17:['chain',4,4],22:['chain',5,4],28:['chain',5,4],33:['chain',5,5],14:['color','#2459e0',18,'mavi'],19:['color','#ffc21a',25,'sarı'],24:['color','#22cfc4',30,'turkuaz'],29:['color','#2459e0',32,'mavi'],34:['color','#d91f2d',36,'kırmızı']};
-const COLORED='n fast armor swirl mini clown'.split(' ');
+for(let i=1;i<5;i++)NEW[i*35+1]=['n',MEV[i].n,'Dünyayı bir tur dolaştın! Aynı yerler, yeni mevsim, daha zorlu balonlar.'];
+/* hangi balon hangi seviyede ilk kez çıkar, ne sıklıkta gelir */
+const ILK={bomb:4,fast:9,armor:13,split:17,swirl:19,ice:22,mag:26,ghost:28,clown:31,tick:38,pair:47,fat:58},SIK={bomb:2.6,fast:2.6,armor:2.2,split:1.6,swirl:2,ice:1.5,mag:1.4,ghost:2,clown:2.2,tick:1.5,pair:1.7,fat:1.2};
+/* ilk 35 seviyenin her birinde ayrı bir fikir. go: görev, th: öne çıkan balon, w: ek ağırlık */
+const PLAN={1:{need:10},2:{go:['chain',3,2]},3:{w:{rocket:2.4},need:26,mix:[40,20,20,20]},4:{th:'bomb',need:18},6:{go:['fly',6]},7:{need:30,mix:[46,16,20,18]},8:{go:['time',30,50]},9:{th:'fast',need:26},
+ 11:{w:{mini:3},mix:[34,8,10,48],need:44},12:{go:['color','#2459e0',16,'mavi']},13:{th:'armor'},14:{go:['chain',4,3]},16:{dark:1},17:{th:'split'},18:{go:['gold',16]},19:{th:'swirl',wind:.2},
+ 21:{roam:1},22:{th:'ice'},23:{go:['fly',11]},24:{go:['chain',5,4],roam:1},26:{th:'mag'},27:{go:['time',35,90]},28:{th:'ghost'},29:{w:{fast:3,armor:2}},31:{th:'clown'},32:{go:['color','#8a3fc4',30,'mor']},33:{dark:1,th:'fast'},34:{go:['chain',5,5]}};
+const RENK={'#e5232e':'kırmızı','#ff4a50':'kırmızı','#d91f2d':'kırmızı','#ffc21a':'sarı','#ffb700':'sarı','#0fa3a0':'turkuaz','#22cfc4':'turkuaz','#2459e0':'mavi','#ff5c9e':'pembe','#ff78b0':'pembe','#e84aa8':'pembe','#ff7a1f':'turuncu','#58bd35':'yeşil','#7ed957':'yeşil','#8a3fc4':'mor'};
+const zorluk=L=>L>13&&L%10===4?1:L>18&&L%10===9?2:0;
+/* 35'ten sonrası: her onlukta görevler karışık sırayla dağılır, aynı seviye herkeste ve her seferinde aynıdır */
+function plan(L){
+  if(PLAN[L])return PLAN[L];if(L%5===0||L<36)return{};
+  const D=Math.floor((L-1)/10),i=(L-1)%10,R=mulberry(D*977+31),P=['th','th','color','fly','time','dark','chain',D%2?'gold':'party'];for(let j=7;j>0;j--){const q=R()*(j+1)|0;[P[j],P[q]]=[P[q],P[j]]}
+  const z=zorluk(L),q=mulberry(L*131+7),yeni=NEW[L]?.[0],p=a=>a[q()*a.length|0];let t=P[i>4?i-1:i];if(yeni&&yeni!=='n')t='th';else if(z&&(t==='gold'||t==='party'))t='chain';else if(L%35===1)t='party';
+  const o={},k=Object.keys(ILK).filter(k=>ILK[k]<=L&&k!=='bomb');
+  if(t==='th')o.th=ILK[yeni]?yeni:p(k);
+  else if(t==='color'){const c=p(CH[chOf(L)].col.filter(c=>RENK[c]));o.go=['color',c,26+Math.min(12,D),RENK[c]]}
+  else if(t==='fly')o.go=['fly',10+Math.min(8,D-2)];
+  else if(t==='time'){const n=p([30,35,40]);o.go=['time',n,Math.round(n*Math.min(3.7,2.7+D*.06)*(z?1.12:1)/5)*5]}
+  else if(t==='gold')o.go=['gold',16];
+  else if(t==='chain')o.go=['chain',...p(D<6?[[4,5],[5,4],[5,5]]:[[4,6],[5,5],[6,4],[6,5]])];
+  else if(t==='dark')o.dark=1;
+  else{o.w={rocket:1.6,mini:3};o.mix=[34,12,18,36]}
+  if(D>4&&!o.dark&&t!=='gold'&&q()<.3)o[p(['dark','roam','wind'])]=1;if(o.wind)o.wind=.2;
+  return o;
+}
+const COLORED='n fast armor swirl mini clown tick pair fat'.split(' ');
 const DAYS=[
  ['Coşku günü','Coşku iki kat hızlı dolar.',c=>{c.fk=2.3}],
  ['Küme günü','Balonlar hep kalabalık gelir.',c=>{c.mix=[34,20,23,23]}],
@@ -1023,13 +1114,19 @@ const DAYS=[
 const today=(o=0)=>{const d=new Date();d.setDate(d.getDate()+o);return d};
 const dkey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 function cfg(L,end){
-  const e=(L-1)*.78,w={n:10},go=end?null:GOAL[L]||null,ch=go?.[0]==='chain';
-  if(L>=4)w.bomb=1.7+e*.11;if(L>=6)w.fast=1.6+e*.09;if(L>=9)w.armor=1.4+e*.06;if(L>=11)w.split=1.1+e*.04;if(L>=13)w.ghost=1.2+e*.05;if(L>=18)w.swirl=1.3+e*.05;if(L>=26)w.mag=1.5;if(L>=31)w.clown=2.4;
-  const nw=NEW[L]?.[0];if(nw&&w[nw]&&nw!=='n')w[nw]*=2.4;if(go?.[0]==='color'){delete w.split;delete w.ghost;delete w.mag}
-  return{w,go,v:Math.min(.4,.112+.0088*e),inf:Math.max(.16,.62-.02*e),gap:Math.max(.4,1.02*.968**e)*(ch?1.15:1),r:Math.max(.074,.112-.0015*e),need:go?go[2]:Math.round(12+e*2.1),lives:L<=14?5:4,wind:L>=8?Math.min(.16,.05+(L-8)*.005):0,
-    swarm:L>=16,roam:L>20&&L<26,gift:L>=3,gold:L>=3?.032:0,hp:[23,24,26,36,30,30,30][chOf(L)],mix:L<2?[1]:ch?{3:[30,12,25,20,13],4:[32,8,10,24,16,10],5:[30,6,7,12,22,14,9]}[go[1]]:[73-e*.4,13,8+e*.15,6+e*.25],cb:L>=12?.3:0,fk:1};
+  const p=end?{}:plan(L),z=end?0:zorluk(L),pos=(L-1)%5,kol=end||S.fail?.l!==L?0:Math.max(0,S.fail.n-1); // iki kez üst üste kaybedince seviye usulca kolaylaşır
+  const e=end?(L-1)*.78:Math.max(0,(L<11?(L-1)*.85:L<36?7.6+(L-10)*.86:27+9*(1-Math.exp((35-L)/120)))+(L>10?[-2.5,-.5,.5,0,0][pos]:0)+[0,2.5,4.5][z]-Math.min(9,kol*2.2)*Math.min(1,L/20));
+  const go=p.go||null,t=go?.[0],ch=t==='chain',w={n:10};let k=Object.keys(ILK).filter(k=>ILK[k]<=L);
+  if(!end&&L>20){const R=mulberry(L*53+5);k=k.map(x=>[R()-(x==='bomb'?.35:0),x]).sort((a,b)=>a[0]-b[0]).slice(0,z?5:4).map(x=>x[1])} // her seviyede ayrı bir takım
+  for(const x of k)w[x]=SIK[x]*(.75+e*.018);if(p.th)w[p.th]=SIK[p.th]*(p.th==='bomb'?1.5:2.9);for(const x in p.w)w[x]=p.w[x];
+  if(t==='color'){delete w.split;delete w.ghost;delete w.mag;delete w.ice}if(t==='chain'){delete w.ice;delete w.fat}if(t==='time'){delete w.ice;delete w.tick;delete w.pair}if(L%5===0&&!end)for(const x of['armor','split','mag','ice','tick','pair','fat'])delete w[x];
+  if(t==='gold'){for(const x in w)delete w[x];w.gold=10;w.rocket=.8;w.n=2}
+  const hz=t==='time'?.5:t==='fly'?1.05:t==='gold'?.3:1;
+  return{w,go,z,dark:p.dark,v:t==='gold'?.15:Math.min(.42,.112+.0088*e),inf:Math.max(.16,.62-.02*e)*(t==='gold'||t==='time'?.6:1),gap:Math.max(t==='time'||t==='gold'?.2:.4,1.02*.968**e*hz)*(ch?1.15:1),r:Math.max(.072,.112-.0015*e),need:p.need||(ch?go[2]:t==='color'||t==='time'?go[2]:t==='fly'?go[1]:t==='gold'?999:Math.round(13+e*2)),lives:L<=14?5:4,wind:p.wind||(L>=9?Math.min(.16,.05+(L-8)*.005):0),
+    swarm:L>=11,roam:p.roam||0,gift:L>=3&&t!=='gold',gold:t==='gold'?0:L>=3?.032:0,hp:Math.round([23,24,26,36,30,30,30][chOf(L)]*Math.min(1.7,1+.22*Math.floor((L-1)/35))*(1-Math.min(.35,kol*.08))),
+    mix:p.mix||(L<2||t==='gold'?[1]:ch?{3:[30,12,25,20,13],4:[32,8,10,24,16,10],5:[30,6,7,12,22,14,9],6:[28,5,5,8,16,20,18]}[go[1]]:t==='time'?[44,16,20,20]:[Math.max(48,72-e*.5),13,8+e*.2,6+e*.3]),cb:L>=14&&t!=='time'?.3:0,fk:1};
 }
-const goalText=()=>{const o=G.c.go;return G.isBoss?Tx('{0} kaçmadan patlat',Tx(BOSS[G.ch])):!o?Tx('{0} balon patlat',G.need):o[0]==='chain'?Tx('Bir seferde en az {0} balon, {1} kez',o[1],o[2]):Tx('{0} {1} balon patlat',o[2],Tx(o[3]))};
+const goalText=()=>{const o=G.c.go;return G.isBoss?Tx('{0} kaçmadan patlat',Tx(BOSS[G.ch])):!o?Tx('{0} balon patlat',G.need):o[0]==='fly'?Tx('{0} kaçak yakala',G.need):o[0]==='time'?Tx('{0} saniyede {1} balon patlat',o[1],G.need):o[0]==='gold'?Tx('Toplayabildiğin kadar altın topla'):o[0]==='chain'?Tx('Bir seferde en az {0} balon, {1} kez',o[1],o[2]):Tx('{0} {1} balon patlat',o[2],Tx(o[3]))};
 
 /* ---------- oyun durumu ---------- */
 let G=null,mode='menu',view=0,shake=0,flash=0,scare=0,clockT=0,demoT=0;
@@ -1037,7 +1134,7 @@ let bits=[],pops=[],txt=[],amb=[],LET=[],beams=[];
 let RNG=Math.random;const rs=(a=1,b)=>b===undefined?RNG()*a:a+RNG()*(b-a),rp=a=>a[RNG()*a.length|0];
 const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const holds=new Map();
-const isB=b=>b.k==='boss',soft=b=>!K[b.k].safe&&!isB(b)&&b.hp<2&&!b.fly;
+const isB=b=>b.k==='boss',soft=b=>!K[b.k].safe&&!isB(b)&&b.hp<2&&!b.fly&&b.k!=='ice'&&b.k!=='fat';
 /* ---------- borular: balonlar iki yandaki boruların ağzında şişip fırlar ---------- */
 const PIPE=[{f:0,k:0},{f:0,k:0}],TILT=.5,LAUNCH=.6,PCOL=['#0fa3a0','#e5232e','#2b3a8c','#ffb700','#ff5c9e','#d91f2d','#2459e0'];
 const pw=()=>Math.min(F.w*.092,46);
@@ -1064,8 +1161,8 @@ function stepFly(b,d){
   for(const o of G.b)if(o!==b&&!busy(o)&&!isB(o)&&!o.own){const x=o.x-b.x,y=o.y-b.y,l=Math.hypot(x,y)||1;if(l<(b.r+o.r)*.92){const k=F.w*.9*d;o.bx+=x/l*k;o.y+=y/l*k*.6;if(o.lt)o.vy+=y/l*k*.6;o.q=Math.max(o.q,.5);if(!b.hc){b.hc=.3;snd.boing()}}}
 }
 function grab(b){
-  const A=Math.max(0,b.air),pt=(Math.round((40+220*A)/10)*10)*(G.fever>0?2:1),ch={n:0,p:0};G.score+=pt;G.caught++;G.au+=G.bon>0?1:2;addFev(.09);
-  const x=b.x,y=b.y;b.fly=0;b.air=0;kill(b,ch);hap('grab');say(x,y-34,Tx('Yakaladın!'),'#ffd84a',32);say(x,y+8,'+'+pt,'#fff',28);if(G.over)return;blast(x,y,b.r*1.15+F.w*.13*A,ch,1+Math.round(3*A));if(!ch.p&&!G.over)endChain(ch);
+  const A=Math.max(0,b.air),pt=(Math.round((40+220*A)/10)*10)*(G.fever>0?2:1),ch={n:0,p:0};G.score+=pt;G.caught++;if(G.c.go?.[0]==='fly'&&!(G.bon>0)){G.prog++;hud()}G.au+=G.bon>0?1:2;addFev(.09);
+  const x=b.x,y=b.y;b.fly=0;b.air=0;kill(b,ch);hap('grab');say(x,y-34,Tx('Yakaladın!'),'#ffd84a',32);say(x,y+8,'+'+pt,'#fff',28);if(G.over)return;blast(x,y,b.r*1.15+F.w*.13*A,ch,1+Math.round(3*A));if(!ch.p&&!G.over)endChain(ch);check();
 }
 /* dev balon yenilince: ödül turu */
 function bonus(){
@@ -1089,7 +1186,7 @@ function suck(b,d){
   b.eat+=d/.42;const e=Math.min(1,b.eat)**2,o=OB[b.en]||OB[0];b.x=b.ex+(laneX(b.en)+o.x-b.ex)*Math.min(1,e*1.6);b.y=b.ey+(SKY+2-b.ey)*e;b.r=b.er*(1-.74*e);b.bx=b.x;o.o=Math.max(o.o,.6);
   if(b.eat<1)return;rm(b);o.g=.95;o.c=b.k==='bomb'?'#3a3650':b.col||'#ffd84a';const x=clamp(b.x,F.x+46,F.x+F.w-46),y=SKY+44;
   if(b.k==='bomb'){o.s=2.2;o.g=.3;snd.bomb();say(x,y,Tx('Öhö!'),'#fff',26);for(let i=0;i<12;i++)bits.push({x:b.x,y:SKY,vx:rnd(-90,90),vy:rnd(-30,120),a:0,va:0,t:0,l:.9,s:rnd(7,15),c:'#3a3650',f:'boya',g:-120});return}
-  snd.gulp();const bad=!K[b.k].safe&&!G.over&&!(G.fever>0)&&(G.c.go?.[0]!=='color'||b.col===G.c.go[1]);
+  snd.gulp();const bad=!K[b.k].safe&&!G.over&&!(G.fever>0)&&G.tl===undefined&&(G.c.go?.[0]!=='color'||b.col===G.c.go[1]);
   if(!bad){if(!G.over)say(x,y,Tx('Ham!'),'#fff',22);return}
   if(G.day)G.combo=0;else{hap('yut');lose(1);if(!S.seen.obur){S.seen.obur=1;save();ban(Tx('Obur yuttu!'),Tx('Balonlar bulutlara değmeden patlat'))}}say(x,y,Tx(G.day?'Ham!':'Ham! −1 can'),G.day?'#fff':'#ffb3b3',24);
 }
@@ -1140,14 +1237,14 @@ function start(lv,res){
   let rg=null;RNG=Math.random;
   if(day){const d=today(),q=d.getFullYear()*10000+d.getMonth()*100+d.getDate();rg=mulberry(q);c.v=.165;c.inf=.3;c.roam=false;c.gap=.62;c.wind=.05;c.swarm=false;D[2](c)}
   G={lv:L,end,day,D,c,rg,ch:end?0:day?today().getDate()%7:chOf(L),t:0,b:[],q:[],bs:[],nd:[],lives:c.lives,max:c.lives,score:0,popped:0,prog:0,need:c.need,combo:0,best:0,slow:0,frz:0,vor:0,pwT:0,fev:0,fever:0,au:0,left:60,slo:0,fx:W/2,fy:H/2,sp:.3,n:0,lx:.5,isBoss:!end&&!day&&L%5===0,ln:1,over:0,bon:0,caught:0,bolt:[]};
-  if(G.isBoss)G.need=c.hp;for(const P of PIPE)P.f=P.k=0;if(res)Object.assign(G,res);
+  if(G.isBoss)G.need=c.hp;if(!end&&!day&&(c.go?.[0]==='time'||c.go?.[0]==='gold'))G.tl=c.go[1];ISIK=[];tur=end||day?0:mevOf(L);for(const P of PIPE)P.f=P.k=0;if(res)Object.assign(G,res);
   view=G.ch;bits=[];txt=[];pops=[];beams=[];flash=0;show('play');sky();for(const o of OB)o.o=o.x=o.g=o.s=0;hud();
   if(day){mode='card';card(`<svg class="big" aria-hidden="true"><use href="#cal"/></svg><p>${Tx('Günün oyunu')}</p><h2 id="dH">${Tx(D[0])}</h2><p>${Tx(D[1])} ${Tx('60 saniyede en çok puanı topla. Bugün herkese aynı balonlar geliyor.')}</p>${S.day.d===dkey(today())&&S.day.best?`<p>${Tx('Bugünkü en iyin: {0}',num(S.day.best))}</p>`:''}<button class="go" id="cGo">${Tx('Başla')}</button>`,{cGo(){hide();mode='play';ban(Tx('Başla!'),Tx(D[0]))}});return}
   if(!end&&NEW[L]&&!res){
     mode='card';demoT=0;const[k,h,p]=NEW[L],hold=k==='hold',pow=k==='pow';
-    card(`${pow?`<div class="pw3">${Object.keys(PW).map(i=>`<i><svg aria-hidden="true"><use href="#p-${i}"/></svg>${Tx(PW[i].n)}</i>`).join('')}</div>`:`<canvas id="pic" class="${hold?'w':''}" width="${hold?560:300}" height="340"></canvas>`}<p>${Tx('Seviye {0}',L)}</p><h2 id="dH">${Tx(h)}</h2><p>${Tx(p)}</p><button class="go" id="cGo">${Tx('Başla')}</button>`,{cGo(){hide();mode='play';ban(Tx('Hazır!'),goalText())}});
-    if(!hold&&!pow)$('pic').getContext('2d').drawImage(sprite(k,FIX[k]?'':c.go?.[0]==='color'?c.go[1]:CH[G.ch].col[0]),0,0,300,340);
-  }else{mode='play';ban(end?Tx('Sonsuz mod'):Tx('Seviye {0}',L),end?Tx('Dayanabildiğin kadar dayan'):goalText())}
+    card(`${pow?`<div class="pw3">${Object.keys(PW).map(i=>`<i><svg aria-hidden="true"><use href="#p-${i}"/></svg>${Tx(PW[i].n)}</i>`).join('')}</div>`:`<canvas id="pic" class="${hold?'w':''}" width="${hold?560:300}" height="340"></canvas>`}<p>${Tx('Seviye {0}',L)}</p><h2 id="dH">${Tx(h)}</h2><p>${Tx(p)}</p><button class="go" id="cGo">${Tx('Başla')}</button>`,{cGo(){hide();mode='play';ban(Tx(c.z?c.z>1?'Çok zor seviye!':'Zor seviye!':'Hazır!'),goalText())}});
+    if(!hold&&!pow)$('pic').getContext('2d').drawImage(sprite(k,FIX[k]||k==='ice'?'':c.go?.[0]==='color'?c.go[1]:CH[G.ch].col[0],L===6?'s':'c'),0,0,300,340);
+  }else{mode='play';ban(end?Tx('Sonsuz mod'):c.z?Tx(c.z>1?'Çok zor seviye!':'Zor seviye!'):Tx('Seviye {0}',L),end?Tx('Dayanabildiğin kadar dayan'):goalText())}
 }
 function add(k,o={}){
   const d=K[k],z=rs(.9,1.14),r=G.c.r*F.w*d.r*(k==='n'&&!o.cl?z:1);let u=.5;if(o.bx===undefined){u=rs();for(let i=0;i<6&&Math.abs(u-G.lx)<.24;i++)u=rs();G.lx=u}
@@ -1157,9 +1254,10 @@ function spawn(){
   const w=G.c.w;
   if(!G.day&&G.c.gift&&rs()<.04){pipe(add(G.lives<G.max&&rs()<.45?'heart':rs()<.5?'bolt':'clock'),side());return}
   if(rs()<G.c.gold){pipe(add('gold'),side());return}
-  const slip=rs()<.055&&G.lv>=3||!G.day&&!G.end&&!G.isBoss&&!S.seen.kac&&G.lv>=3&&G.n===5;let s=0;for(const k in w)s+=w[k];let q=rs(s),k='n';for(const j in w){q-=w[j];if(q<=0){k=j;break}}
+  const slip=G.c.go?.[0]==='fly'?rs()<.66:rs()<.055&&G.lv>6&&G.tl===undefined;let s=0;for(const k in w)s+=w[k];let q=rs(s),k='n';for(const j in w){q-=w[j];if(q<=0){k=j;break}}
   if(k==='bomb'&&(G.fever>0||!G.day&&G.b.filter(b=>b.k==='bomb').length>=2+G.lv/8))k='n';
-  if(G.isBoss&&(k==='armor'||k==='split'||k==='mag'))k='n';
+  if(k==='pair'&&!slip){ // iple bağlı iki balon aynı borudan art arda çıkar
+    const a=side(),r=G.c.r*F.w*K.pair.r,cx=F.x+rs(r*2.6,F.w-r*2.6),v=G.c.v*K.pair.v,D=Math.min(G.c.inf,.2),t0=Math.max(0,PIPE[a].f-G.t),y=H+r*1.4+r,o=[-1,1].map((q,i)=>pipe(add('pair',{cl:1,v,bx:cx+q*r*1.25,y:y+q*r*.2}),a,t0+i*D*.7,t0+D+.1));o[0].tw=o[1];o[1].tw=o[0];PIPE[a].f=Math.max(PIPE[a].f,G.t+t0+D*1.3);return}
   pipe(add(slip?'n':k,slip?{slip:1}:{}),side());
 }
 const SPOT=[[0,0],[-1,.12],[1,-.1],[-.5,.92],[.55,.88],[-.45,-.95],[.5,-1]];
@@ -1182,6 +1280,7 @@ function step(dt){
   const d=G.frz>0?0:dt*(G.slow>0?.42:1);G.t+=d;
   if(G.over){G.over-=dt;if(G.b.length&&G.won&&(G.cas-=dt)<0){G.cas=.05;const b=G.b.pop();b.snd?.();burst(b);snd.pop(rnd(10)|0)}if(G.over<=0)result();if(G.won)return}
   if(G.fever>0){G.fever-=dt;G.fev=Math.max(0,G.fever/FEV);if(G.fever<=0){G.fever=G.fev=0;check()}}else G.fev=Math.max(0,G.fev-.006*d);
+  if(G.tl!==undefined&&!G.over){G.tl-=dt;hudTl();if(G.tl<=0){G.tl=0;if(G.c.go[0]==='time'&&G.prog<G.need&&!(G.fever>0&&G.prog>=G.need)){snd.fail();finish(false)}else finish(true)}}
   if(G.day&&!G.over){G.left-=dt;if(G.left<=0){G.left=0;finish(true)}hudT()}
   if(G.end){const e=6+G.t/9;if(e-G.lv>=1){G.lv=Math.floor(e);G.c=cfg(G.lv,1);const c=Math.floor((G.lv-6)/4)%7;if(c!==G.ch){G.ch=view=c;ban(Tx(CH[c].n),Tx('Hızlanıyor!'))}}}
   if(G.bon>0&&!G.over){
@@ -1201,6 +1300,8 @@ function step(dt){
   for(const b of[...G.b]){
     b.t+=d;b.age+=d;b.q=Math.max(0,b.q-dt*4);if(b.held)continue;
     if(b.fly){stepFly(b,d);continue}
+    if(b.k==='tick'&&!(b.pw>0)&&!b.zap){b.tk=(b.tk??4)-d;if(b.tk<1.5&&Math.ceil(b.tk*2)!==b.tn){b.tn=Math.ceil(b.tk*2);snd.tink();b.q=Math.max(b.q,.5)}if(b.tk<=0){if(G.fever>0)kill(b);else{rm(b);burst(b);snd.bomb();hap('bomb');say(b.x,b.y,Tx('Süre doldu!'),'#ff8f8f',32);if(!G.over)lose(1)}continue}}
+    if(b.tl>0&&!b.zap&&!(b.pw>0)&&(b.tl-=d)<=0){const n=add('pair',{cl:1,bx:clamp(b.bx+b.td*b.r*2.3,F.x+b.r,F.x+F.w-b.r),y:b.y,v:b.v});n.q=1;n.tw=b;b.tw=n;snd.plop()}
     if(b.pw>0){
       const m=mouth(b.pi);b.pw-=d;if(b.vt>0)b.vt-=d;else b.vy-=b.v*VK*H*d;
       if(b.pw<b.inf&&!b.puffed){b.puffed=1;PIPE[b.pi].k=b.inf;snd.puff(b.inf)}
@@ -1316,19 +1417,20 @@ function give(k,x,y){
 /* ---------- patlatma ---------- */
 function lose(n){
   if(G.over)return;G.combo=0;if(!calm)shake=.35;snd.lose();hap('lose');flash=1;
-  if(G.day){G.left=Math.max(.01,G.left-3);say(W/2,SKY+50,Tx('−3 saniye'),'#ff8f8f',30);return}
+  if(G.day||G.tl!==undefined){if(G.day)G.left=Math.max(.01,G.left-3);else G.tl=Math.max(.01,G.tl-3);say(W/2,SKY+50,Tx('−3 saniye'),'#ff8f8f',30);return}
   G.lives=Math.max(0,G.lives-n);G.fev=Math.max(0,G.fev-.15);hud();if(!G.lives)finish(false);
 }
-function finish(won){dropHolds();G.q=[];G.nd=[];G.fever=0;G.won=won;G.over=won?1.25:.9;G.cas=.25;if(won){G.slo=.75;snd.win();hap('win');ban(G.day?Tx('Süre doldu!'):G.isBoss?Tx('{0} kaçak yakaladın!',G.caught):Tx('Harika!'),'')}else{snd.fail();hap('fail')}}
+function finish(won){if(!G.end&&!G.day){if(won)S.fail=null;else S.fail={l:G.lv,n:(S.fail?.l===G.lv?S.fail.n:0)+1}}dropHolds();G.q=[];G.nd=[];G.fever=0;G.won=won;G.over=won?1.25:.9;G.cas=.25;if(won){G.slo=.75;snd.win();hap('win');ban(G.day?Tx('Süre doldu!'):G.isBoss?Tx('{0} kaçak yakaladın!',G.caught):Tx('Harika!'),'')}else{snd.fail();hap('fail')}}
 function burst(b){
-  const c=b.k==='split'?'#bfe6fa':b.k==='ghost'?'#f1eaff':b.k==='bomb'?'#3a3650':K[b.k]?.gift?'#ffe08a':b.col,big=b.r0&&b.r>b.r0*1.3||isB(b),n=isB(b)?46:big?26:b.k==='mini'?7:12,f=b.k==='bomb'?'lastik':S.fx;
-  pops.push({x:b.x,y:b.y,r:b.r,t:0,c:mix(c,'#ffffff',.6)});scare=.35;
+  const c=b.k==='split'?'#bfe6fa':b.k==='ghost'?'#f1eaff':b.k==='ice'?'#bfeeff':b.k==='bomb'?'#3a3650':K[b.k]?.gift?'#ffe08a':b.col,big=b.r0&&b.r>b.r0*1.3||isB(b),n=isB(b)?46:big?26:b.k==='mini'?7:12,f=b.k==='bomb'?'lastik':S.fx;
+  if(G?.c.dark)ISIK.push({x:b.x,y:b.y,r:F.w*.2+b.r*2.4,t:0,l:1.5});pops.push({x:b.x,y:b.y,r:b.r,t:0,c:mix(c,'#ffffff',.6)});scare=.35;
   for(let i=0;i<n&&bits.length<280;i++){const a=i/n*TAU+rnd(.4),v=b.r*rnd(3,8);bits.push({x:b.x+Math.cos(a)*b.r*.6,y:b.y+Math.sin(a)*b.r*.7,vx:Math.cos(a)*v,vy:Math.sin(a)*v-b.r*2,a:rnd(TAU),va:rnd(-12,12),t:0,l:rnd(.5,.95),s:b.r*rnd(.16,.4)*(big?.5:1),c:fxCol(f,rnd()<.3?mix(c,'#2a0b45',.36):c),f})}
 }
 function kill(b,ch){
   if(!G.b.includes(b))return;const boss=isB(b);rm(b);burst(b);G.combo++;G.fx=b.x;G.fy=b.y;
   const m=(G.combo>=30?4:G.combo>=15?3:G.combo>=6?2:1)*(G.fever>0?2:1),res=b.resc&&!boss,late=!res&&!ch&&!boss&&b.y<SKY+b.r+H*.075;let p=K[b.k].p*m;if(late)p+=30;if(res)p+=60;G.score+=p;snd.pop(ch?ch.n:G.combo%11);hap(boss?'die':'pop',ch?ch.n:0);addFev(res?.08:late?.05:.016);
-  if(b.k==='gold'){snd.coin();hap('gold');G.au+=5;say(b.x,b.y-30,Tx('+5 altın'),'#ffd84a',30)}
+  if(b.k==='gold'){snd.coin();hap('gold');{const n=G.tl!==undefined?2:5;G.au+=n;say(b.x,b.y-30,Tx('+{0} altın',n),'#ffd84a',30)}}
+  if(b.tw){const o=b.tw;if(o.tw===b){o.tw=null;if(G.b.includes(o)&&!o.zap){o.tl=1.9;o.td=b.x<o.x?-1:1}}}else if(b.tl>0){G.score+=40*m;say(b.x,b.y-34,Tx('İkisi birden!'),'#ffd84a',28)}
   if(late||res)say(b.x,b.y+44,Tx(res?'Ağzından aldın!':'Son anda!'),'#ffd84a',28);
   say(b.x,late||res?b.y+76:b.y,'+'+p,'#fff',boss?52:20+Math.min(m,4)*4);
   if([6,15,30].includes(G.combo)&&!ch)txt.push({x:W/2,y:H*.4,s:Tx('Kombo ×{0}',G.combo===6?2:G.combo===15?3:4),c:'#ffd84a',t:-.1,z:44});
@@ -1336,7 +1438,7 @@ function kill(b,ch){
   G.popped++;if(ch){ch.n++;if(ch.x===undefined){ch.x=b.x;ch.y=b.y}}
   const go=G.c.go;
   if(G.isBoss){if(boss){G.prog=Math.max(0,G.need-G.bs.reduce((a,o)=>a+o.hp,0));if(!G.bs.length){G.prog=G.need;G.au+=15;hud();if(!calm)shake=.6;bonus()}}}
-  else{if(!go||go[0]==='color'&&b.col===go[1]&&COLORED.includes(b.k))G.prog++;if(!ch)check()}
+  else{if(!go||go[0]==='time'||go[0]==='color'&&b.col===go[1]&&COLORED.includes(b.k))G.prog++;if(!ch)check()}
   hud();
 }
 const check=()=>{if(!G.end&&!G.day&&!G.isBoss&&!G.over&&!(G.fever>0)&&G.prog>=G.need){hud();finish(true)}};
@@ -1365,6 +1467,8 @@ function hit(b){
     hud();return}
   if(isB(b)){bossHit(b,G.fever>0?2:1);return}
   if(K[b.k].sp){const ch={n:0,p:0,sp:1};kill(b,ch);special(b,ch);if(!ch.p&&!G.over)endChain(ch);return}
+  if(b.k==='ice'){b.q=.7;snd.tink();hap('no');say(b.x,b.y-b.r*.4,Tx('Buz!'),'#d9f6ff',28);return}
+  if(b.k==='fat'){b.q=1;if(--b.hp>0){b.r=b.r0=b.r*1.15;snd.puff(.18);hap('tick',1);return}const c={n:0,p:0};b.zap=1;kill(b,c);if(!G.over){blast(b.x,b.y,b.r*1.7,c,4);if(!c.p)endChain(c)}return}
   if(--b.hp>0){b.q=1;
     if(b.k==='clown'){const x=F.x+b.r+rnd(F.w-2*b.r);b.hop=b.x-x;b.bx=x;snd.fizz();hap('no');say(b.x,b.y,Tx('Hahaha!'),'#fff',28);return}
     snd.tink();hap('tink');for(let i=0;i<6;i++)bits.push({x:b.x,y:b.y-b.r*.6,vx:rnd(-220,220),vy:rnd(-320,-80),a:rnd(6),va:rnd(-9,9),t:0,l:.7,s:b.r*.2,c:'#aab8c8'});return}
@@ -1374,7 +1478,7 @@ function press(id,x,y){
   if(mode==='menu'){
     for(const l of[...LET].reverse())if(l.s>.6&&Math.hypot(x-l.x,(y-l.y)*.9)<l.r*1.1){l.s=0;l.w=1;burst({...l,k:'n'});snd.pop(rnd(8)|0);hap('pop');return}
     const a=amb.find(b=>Math.hypot(x-b.x,y-b.y)<b.r*1.4);if(a){amb.splice(amb.indexOf(a),1);burst(a);snd.pop(rnd(8)|0);hap('pop')}return}
-  if(mode!=='play'||G.over)return;
+  if(mode!=='play'||G.over)return;if(G.c.dark)ISIK.push({x,y,r:F.w*.36,t:0,l:1.9});
   let best=null,bd=9;for(const b of G.b){if(b.held||b.zap||b.pw>0)continue;const d=Math.hypot(x-b.x,(y-b.y)*(y>b.y?.86:.95))/b.r,lim=b.fly?Math.max(1.75,1+30/b.r):b.k==='bomb'?.92:isB(b)?1.05:Math.max(1.18,1+14/b.r);if(d<lim){const s=d+(b.k==='bomb'?2:isB(b)?1:b.fly?-1:0);if(s<bd){bd=s;best=b}}}
   if(best?.eat){best.r=best.er;best.eat=0;best.resc=1}
   if(!best){G.combo=0;pops.push({x,y,r:14,t:0,c:'#ffffff',ring:1})}
@@ -1393,16 +1497,18 @@ function release(id,cancel){
 /* ---------- arayüz ---------- */
 const use=(id,c='')=>`<svg class="${c}" aria-hidden="true"><use href="#${id}"/></svg>`,num=n=>n.toLocaleString(DILLER[DIL][1]);
 function hudT(){$('bar').lastElementChild.style.fontSize='';$('bar').firstElementChild.style.width=G.left/60*100+'%';$('bar').lastElementChild.textContent=Tx('{0} saniye',Math.ceil(G.left))}
+function hudTl(){const n=Math.ceil(G.tl);if(G.tln===n)return;G.tln=n;$('lv').innerHTML=`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b style="font-size:17px;color:${n<6?'#ffb3b3':'#fff'}">${n}</b>`;if(n<6&&n>0)snd.tink();if(G.c.go[0]==='gold'){$('bar').firstElementChild.style.width=G.tl/G.c.go[1]*100+'%';$('bar').lastElementChild.textContent='+'+G.au}}
 function hudB(){$('bar').firstElementChild.className='';$('bar').firstElementChild.style.width=clamp(G.bon/11.9,0,1)*100+'%';$('bar').lastElementChild.textContent=Tx('Kaçak avı: {0}',G.caught)}
 function hud(){
   $('sc').textContent=G.score;const f=$('bar').firstElementChild,t=$('bar').lastElementChild;f.className=G.isBoss?'boss':'';
-  if(G.bon>0)hudB();else if(G.day)hudT();else{f.style.width=(G.end?100:G.isBoss?100-G.prog/G.need*100:Math.min(100,G.prog/G.need*100))+'%';
-    const n=G.end?Tx('{0} balon',G.popped):G.isBoss?Tx(BOSS[G.ch]):Math.min(G.prog,G.need)+' / '+G.need+(G.c.go?' '+Tx(G.c.go[3]||'zincir'):'');if(t.textContent!==n){t.textContent=n;sig(t)}}
+  if(G.bon>0)hudB();else if(G.day)hudT();else if(G.c.go?.[0]==='gold')t.textContent='+'+G.au;else{f.style.width=(G.end?100:G.isBoss?100-G.prog/G.need*100:Math.min(100,G.prog/G.need*100))+'%';
+    const n=G.end?Tx('{0} balon',G.popped):G.isBoss?Tx(BOSS[G.ch]):Math.min(G.prog,G.need)+' / '+G.need+(G.c.go&&G.c.go[0]!=='time'?' '+Tx(G.c.go[3]||(G.c.go[0]==='fly'?'kaçak':'zincir')):'');if(t.textContent!==n){t.textContent=n;sig(t)}}
   if(G.day){const l=$('lv'),y=Tx(G.D[0]);if(l.textContent!==y){l.style.fontSize='';l.textContent=y;const k=($('r2').clientWidth-54)/l.offsetWidth;if(k<1)l.style.fontSize=14*k+'px'}$('lv').removeAttribute('aria-label')}
+  else if(G.tl!==undefined){G.tln=-1;hudTl();$('lv').removeAttribute('aria-label')}
   else{$('lv').style.fontSize='';$('lv').innerHTML=Array.from({length:G.max},(_,i)=>use('bl',i<G.lives?'':'x')).join('');$('lv').setAttribute('aria-label',Tx('{0} can kaldı',G.lives))}
   $('fw').hidden=G.lv<2;pwHud();musBtn();
 }
-function pwHud(){$('pw').hidden=!G||G.day||!G.end&&G.lv<3;for(const k in PW){const b=$('b-'+k);b.lastElementChild.textContent=S.pw[k];b.setAttribute('aria-disabled',S.pw[k]<1);b.setAttribute('aria-label',Tx('{0}, {1} tane',Tx(PW[k].n),S.pw[k]))}}
+function pwHud(){$('pw').hidden=!G||G.day||!G.end&&G.lv<7;for(const k in PW){const b=$('b-'+k);b.lastElementChild.textContent=S.pw[k];b.setAttribute('aria-disabled',S.pw[k]<1);b.setAttribute('aria-label',Tx('{0}, {1} tane',Tx(PW[k].n),S.pw[k]))}}
 /* uzun gelen dilde yazı kutusuna sığana kadar küçülür */
 function sig(e){e.style.fontSize='';const k=e.clientWidth/e.scrollWidth;if(k<1)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*k*.97+'px'}
 function ban(a,b){const e=$('ban');e.innerHTML=a+(b?`<small>${b}</small>`:'');sig(e);e.classList.remove('on');void e.offsetWidth;e.classList.add('on')}
@@ -1410,18 +1516,19 @@ function card(h,ev){$('card').innerHTML=h;$('dlg').hidden=false;$('card').style.
 const hide=()=>{$('dlg').hidden=true};
 function show(s){for(const[i,v]of [['menu','menu'],['top','menu'],['map','map'],['shop','shop'],['hud','play'],['pw','play']])$(i).hidden=s!==v;hide();$('ban').classList.remove('on')}
 function menu(){
-  mode='menu';G=null;view=chOf(Math.min(S.max,LAST));bits=[];txt=[];beams=[];show('menu');if(W)letters();
+  mode='menu';G=null;view=chOf(S.max);tur=mevOf(S.max);bits=[];txt=[];beams=[];show('menu');if(W)letters();
   const tot=Object.values(S.sc).reduce((a,b)=>a+b,0),st=Object.values(S.st).reduce((a,b)=>a+b,0);
-  $('rec').textContent=tot?Tx('{0} / {1} yıldız, toplam {2} puan',st,LAST*3,num(tot)):Tx('Şişir, patlat!');
-  $('bPlay').textContent=S.max>1?Tx('Oyna: seviye {0}',Math.min(S.max,LAST)):Tx('Oyna');$('bEnd').setAttribute('aria-disabled',S.max<=ENDAT);$('bDay').setAttribute('aria-disabled',S.max<=DAYAT);
+  $('rec').textContent=tot?Tx('{0} yıldız, toplam {1} puan',num(st),num(tot)):Tx('Şişir, patlat!');
+  $('bPlay').textContent=S.max>1?Tx('Oyna: seviye {0}',S.max):Tx('Oyna');$('bPlay').classList.toggle('zor',zorluk(S.max)>0);$('bEnd').setAttribute('aria-disabled',S.max<=ENDAT);$('bDay').setAttribute('aria-disabled',S.max<=DAYAT);
   fill($('bShop'),Tx('Dükkân')+use('coin','c')+num(S.gold));$('bDay').classList.remove('new');for(const i of['bMap','bDay','bShop','bEnd','bPlay'])sig($(i));$('bDay').classList.toggle('new',S.max>DAYAT&&S.day.d!==dkey(today()));
   musBtn();
 }
 function map(){
   mode='map';show('map');
-  $('secs').innerHTML=CH.map((c,i)=>`<section style="background:${c.css}"><h3>${Tx(c.n)}</h3><div class="row">${[1,2,3,4,5].map(j=>{const l=i*5+j,o=l<=S.max,s=S.st[l]||0;
-    return`<button data-l="${l}" aria-disabled="${!o}" aria-label="${Tx('Seviye {0}',l)}${j===5?', '+Tx(BOSS[i]):''}, ${o?Tx('{0} yıldız',s):Tx('kilitli')}"><svg class="b" style="fill:${o?c.col[j-1]==='#fff0c9'?'#7a2f8f':c.col[j-1]:'#182046'}" aria-hidden="true"><use href="#bl"/>${j===5?'<use href="#crown"/>':''}</svg><span>${l}</span><em>${o?[1,2,3].map(n=>use('st',n<=s?'':'o')).join(''):''}</em></button>`}).join('')}</div></section>`).reverse().join('');
-  $('secs').querySelector(`[data-l="${Math.min(S.max,LAST)}"]`).scrollIntoView({block:'center'});
+  const son=Math.max(7,Math.ceil(S.max/5)+1);
+  $('secs').innerHTML=Array.from({length:son},(_,i)=>{const c=CH[i%7],M=MEV[mevOf(i*5+1)];return`<section style="background:${M?`linear-gradient(${M.t}66,${M.t}66),`:''}${c.css}"><h3>${yer(i*5+1)}</h3><div class="row">${[1,2,3,4,5].map(j=>{const l=i*5+j,o=l<=S.max,s=S.st[l]||0,z=zorluk(l);
+    return`<button data-l="${l}" class="${z?'z'+z:''}" aria-disabled="${!o}" aria-label="${Tx('Seviye {0}',l)}${j===5?', '+Tx(BOSS[i%7]):z?', '+Tx(z>1?'Çok zor seviye!':'Zor seviye!'):''}, ${o?Tx('{0} yıldız',s):Tx('kilitli')}"><svg class="b" style="fill:${o?c.col[j-1]==='#fff0c9'?'#7a2f8f':c.col[j-1]:'#182046'}" aria-hidden="true"><use href="#bl"/>${j===5?'<use href="#crown"/>':z?'<use class="bz" href="#horn"/>':''}</svg><span>${l}</span><em>${o?[1,2,3].map(n=>use('st',n<=s?'':'o')).join(''):''}</em></button>`}).join('')}</div></section>`}).reverse().join('');
+  $('secs').querySelector(`[data-l="${S.max}"]`).scrollIntoView({block:'center'});
 }
 function shop(){
   if(mode!=='shop'){mode='shop';show('shop');$('shop').scrollTop=0}
@@ -1455,12 +1562,12 @@ function result(){
     card(`<h2 id="dH">${rec&&!first?Tx('Yeni rekor!'):Tx('{0} bitti',Tx(G.D[0]))}</h2><p class="n">${num(G.score)}</p><p>${z}${Tx('Bugünkü en iyin {0}.',num(S.day.best))} ${S.day.streak>1?Tx('{0} gündür üst üste oynuyorsun.',S.day.streak):Tx('Yarın da gelirsen seri başlar.')}</p>${e}<button class="go" id="cGo">${Tx('Tekrar oyna')}</button><div class="r"><button id="cCp">${Tx(window.KABUK?'Paylaş':'Sonucu kopyala')}</button><button id="cMn">${Tx('Ana menü')}</button></div>`,{cGo:re,cMn:menu,cCp(){if(window.KABUK){KABUK.paylas(t);return}const ok=()=>{$('cCp').textContent=Tx('Kopyalandı')},no=()=>{$('cCp').outerHTML=`<textarea id="cTx" readonly rows="3"></textarea>`;$('cTx').value=t;$('cTx').select()};try{navigator.clipboard.writeText(t).then(ok,no)}catch(x){no()}}});return}
   if(G.end){const r=G.score>S.end;if(r)S.end=G.score;const e=earn(G.au+Math.min(60,Math.floor(G.popped/8)));
     card(`<h2 id="dH">${Tx(r?'Yeni rekor!':'Oyun bitti')}</h2><p class="n">${num(G.score)}</p><p>${Tx('{0} balon patlattın.',G.popped)} ${z}${Tx('Rekorun {0} puan.',num(S.end))}</p>${e}<button class="go" id="cGo">${Tx('Tekrar oyna')}</button><div class="r"><button id="cSh">${Tx('Dükkân')}</button><button id="cMn">${Tx('Ana menü')}</button></div>`,{cGo:re,cMn:menu,cSh:shop});return}
-  if(!G.won){const e=earn(G.au);card(`<h2 id="dH">${G.isBoss?Tx('{0} kazandı',Tx(BOSS[G.ch])):Tx('Oburlar doydu!')}</h2><p>${G.isBoss?Tx('{0} vuruşluk canı kalmıştı.',Math.max(1,G.need-G.prog)):Tx(!G.c.go?'{0} balon daha patlatsan geçiyordun.':G.c.go[0]==='chain'?'{0} zincir daha yapsan geçiyordun.':'{0} {1} balon daha patlatsan geçiyordun.',G.need-G.prog,Tx(G.c.go?.[3]||'zincir'))}</p>${e}<button class="go" id="cGo">${Tx('Tekrar dene')}</button><div class="r"><button id="cMp">${Tx('Seviyeler')}</button><button id="cMn">${Tx('Ana menü')}</button></div>`,{cGo:re,cMp:map,cMn:menu});return}
-  const lost=G.max-G.lives,s=lost<=0?3:lost<=2?2:1,had=S.st[L]||0;let gift='';if(s===3&&had<3){const k=pick(Object.keys(PW));S.pw[k]++;gift=`<p class="au">${use('p-'+k)}&lrm;+1 ${Tx(PW[k].n)}</p>`}
-  S.st[L]=Math.max(had,s);S.sc[L]=Math.max(S.sc[L]||0,G.score);S.max=Math.max(S.max,L+1);const e=earn(G.au+(had?4:8)+s*4);
-  const msg=Tx(L===LAST?'Bütün seviyeleri bitirdin, tebrikler!':L===ENDAT?'Sonsuz mod açıldı. Yeni bölge: {0}.':L===DAYAT?'Günün oyunu açıldı, ana menüde.':L%5===0?'Yeni bölge: {0}.':s===3?'Hiç can kaybetmedin.':'Üç yıldız için hiç can kaybetme.',Tx(CH[chOf(Math.min(L+1,LAST))].n));
+  if(!G.won){const e=earn(G.au);card(`<h2 id="dH">${G.isBoss?Tx('{0} kazandı',Tx(BOSS[G.ch])):G.tl!==undefined?Tx('Süre doldu!'):Tx('Oburlar doydu!')}</h2><p>${G.isBoss?Tx('{0} vuruşluk canı kalmıştı.',Math.max(1,G.need-G.prog)):Tx(!G.c.go?'{0} balon daha patlatsan geçiyordun.':G.c.go[0]==='time'?'{0} balon daha patlatsan geçiyordun.':G.c.go[0]==='fly'?'{0} kaçak daha yakalasan geçiyordun.':G.c.go[0]==='chain'?'{0} zincir daha yapsan geçiyordun.':'{0} {1} balon daha patlatsan geçiyordun.',G.need-G.prog,Tx(G.c.go?.[3]||'zincir'))}</p>${e}<button class="go" id="cGo">${Tx('Tekrar dene')}</button><div class="r"><button id="cMp">${Tx('Seviyeler')}</button><button id="cMn">${Tx('Ana menü')}</button></div>`,{cGo:re,cMp:map,cMn:menu});return}
+  const lost=G.max-G.lives,s=G.tl!==undefined?G.c.go[0]==='gold'||G.tl>G.c.go[1]*.2?3:G.tl>G.c.go[1]*.08?2:1:lost<=0?3:lost<=2?2:1,had=S.st[L]||0;let gift='';if(s===3&&had<3){const k=pick(Object.keys(PW));S.pw[k]++;gift=`<p class="au">${use('p-'+k)}&lrm;+1 ${Tx(PW[k].n)}</p>`}
+  S.st[L]=Math.max(had,s);S.sc[L]=Math.max(S.sc[L]||0,G.score);S.max=Math.max(S.max,L+1);const e=earn((Math.min(90,G.au)+(had?4:8)+s*4)*(G.c.z?2:1));
+  const msg=Tx(G.c.z?'Zor seviye, iki kat altın!':L===ENDAT?'Sonsuz mod açıldı. Yeni bölge: {0}.':L===DAYAT?'Günün oyunu açıldı, ana menüde.':L%5===0?'Yeni bölge: {0}.':s===3?'Hiç can kaybetmedin.':G.tl!==undefined?'Harika!':'Üç yıldız için hiç can kaybetme.',yer(L+1));
   for(let n=0;n<s;n++)setTimeout(()=>{if(mode==='done')hap('star')},260+n*250);
-  card(`<div class="st" role="img" aria-label="${Tx('{0} yıldız',s)}">${[1,2,3].map(n=>use('st',n<=s?'y':'')).join('')}</div><h2 id="dH">${Tx('Seviye {0} bitti',L)}</h2><p class="n">${num(G.score)}</p><p>${G.caught?Tx('{0} kaçak balon yakaladın.',G.caught)+' ':''}${z}${msg}</p><div class="aus">${e}${gift}</div><button class="go" id="cGo">${Tx(L===LAST?'Sonsuz mod':'Sonraki seviye')}</button><div class="r"><button id="cRe">${Tx('Tekrar')}</button><button id="cSh">${Tx('Dükkân')}</button><button id="cMp">${Tx('Seviyeler')}</button></div>`,{cGo(){start(L===LAST?'end':L+1)},cRe:re,cMp:map,cSh:shop});
+  card(`<div class="st" role="img" aria-label="${Tx('{0} yıldız',s)}">${[1,2,3].map(n=>use('st',n<=s?'y':'')).join('')}</div><h2 id="dH">${Tx('Seviye {0} bitti',L)}</h2><p class="n">${num(G.score)}</p><p>${G.caught?Tx('{0} kaçak balon yakaladın.',G.caught)+' ':''}${z}${msg}</p><div class="aus">${e}${gift}</div><button class="go" id="cGo">${Tx('Sonraki seviye')}</button><div class="r"><button id="cRe">${Tx('Tekrar')}</button><button id="cSh">${Tx('Dükkân')}</button><button id="cMp">${Tx('Seviyeler')}</button></div>`,{cGo(){start(L+1)},cRe:re,cMp:map,cSh:shop});
 }
 
 /* ---------- çizim ---------- */
@@ -1473,7 +1580,7 @@ function draw(dt){
   if(view!==4){const u=Math.min(W,H*.75),c=cloudSprite(view);for(const d of drift){if(!calm)d.x+=d.v*dt;if(d.x>1.3)d.x=-.4;const w=u*d.s*3.5;g.globalAlpha=view===3?.75:.9;g.drawImage(c,d.x*W-w/2,H*d.y,w,w*.571)}g.globalAlpha=1}
   if(G&&G.fever>0){g.save();g.translate(W/2,H*.5);if(!calm)g.rotate(clockT*.5);const R=Math.hypot(W,H),q=clamp(G.fever/.6,0,1)*clamp((FEV-G.fever)/.25,0,1);for(let i=0;i<14;i++){g.globalAlpha=(i%2?.6:.42)*q;g.fillStyle=CONF[i%6];g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(i/14*TAU)*R,Math.sin(i/14*TAU)*R);g.lineTo(Math.cos((i+1)/14*TAU)*R,Math.sin((i+1)/14*TAU)*R);g.fill()}g.restore();g.globalAlpha=1}
   if(G&&G.vor>0){g.save();g.translate(W/2,H*.48);if(!calm)g.rotate(clockT*5);g.lineCap='round';for(let j=0;j<4;j++){g.rotate(TAU/4);g.strokeStyle='#ffffff';g.globalAlpha=.75*clamp(G.vor,0,1);g.lineWidth=F.w*.028;g.beginPath();for(let q=.3;q<4;q+=.12)g.lineTo(Math.cos(q)*F.w*.115*q,Math.sin(q)*F.w*.115*q);g.stroke()}g.restore();g.globalAlpha=1}
-  const dark=view===3||view===4,sc=dark?'#ffffffaa':'#182046aa';
+  mevsim(run?dt:0);const dark=view===3||view===4||tur===3,sc=dark?'#ffffffaa':'#182046aa';
   if(mode==='menu'){
     if(!calm&&amb.length<6&&rnd()<dt*.9)amb.push({k:'n',x:rnd(30,W-30),y:H+60,r:rnd(13,24),col:pick(CH[view].col),v:rnd(28,60),t:rnd(9)});
     amb=amb.filter(b=>b.y>-60);for(const b of amb){b.t+=dt;b.y-=b.v*dt;string(b.x,b.y,b.r,b.t,sc);blit('n',b.col,'c',b.x,b.y,b.r)}
@@ -1482,11 +1589,12 @@ function draw(dt){
   }
   if(G){
     const near=b=>{for(const h of holds.values())if(h.t>.17&&b!==h.b&&!b.fly&&!(b.pw>0)&&!K[b.k].safe&&Math.hypot(b.x-h.b.x,b.y-h.b.y)<h.b.r*REACH+b.r*(isB(b)?.9:.6))return 1};
-    for(const b of G.b)if(b.pw>0&&b.pw<b.inf){const n=calm?0:rnd(-.02,.02);blit(b.k,FIX[b.k]||'bomb split ghost heart clock bolt'.includes(b.k)?'':b.col,'p',b.x,b.y,b.r,mouth(b.pi).d*TILT+n,1+n,1-n)}
+    for(const b of G.b)if(b.pw>0&&b.pw<b.inf){const n=calm?0:rnd(-.02,.02);blit(b.k,FIX[b.k]||'bomb split ghost ice heart clock bolt'.includes(b.k)?'':b.col,'p',b.x,b.y,b.r,mouth(b.pi).d*TILT+n,1+n,1-n)}
     if(!G.isBoss||G.n||G.b.length){drawPipe(0);drawPipe(1)}
     drawOburs(run?dt:0);
     for(const b of G.b)if(!b.fly&&!b.own&&!(b.pw>0))string(b.x,b.y,b.r,b.t,sc);
     if(scare>0)scare-=dt;
+    for(const b of G.b)if(b.tw&&b.x<b.tw.x&&!(b.pw>0)&&!(b.tw.pw>0)&&G.b.includes(b.tw)){const o=b.tw,y=Math.max(b.y,o.y)+b.r*1.9;g.lineCap='round';for(const[c,w]of[['#182046',7],['#fff3d6',3.6]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(b.x,b.y+b.r);g.quadraticCurveTo((b.x+o.x)/2,y,o.x,o.y+o.r);g.stroke()}}
     for(const h of holds.values())if(h.t>.17){const b=h.b,w=h.t>1.12;g.fillStyle=w?'#ff3b4a3a':'#ffffff3a';g.strokeStyle=w?'#ff3b4a':'#ffffff';g.lineWidth=3;g.setLineDash([9,8]);g.lineDashOffset=-clockT*40;g.beginPath();g.arc(b.x,b.y,b.r*REACH,0,TAU);g.fill();g.stroke();g.setLineDash([])}
     for(const b of[...G.b.filter(b=>!b.held&&!(b.pw>0)),...G.b.filter(b=>b.held)]){
       let a=1,k=b.k,m=b.warn||b.spk?'g':b.held?(b.r>b.r0*1.45?'p':'c'):b.fly?'s':isB(b)?(scare>0||near(b)?'s':'c'):fear(b,scare>0||near(b));if(k==='armor'&&b.hp<2)k='armor1';if(k==='ghost')a=clamp(.56+.62*Math.sin(b.t*2.3),.07,1);
@@ -1495,11 +1603,14 @@ function draw(dt){
       if(k==='boss'){k+=b.id;if(b.aura>0){g.globalAlpha=clamp(b.aura*2,0,1);g.fillStyle='#ffe27a';starPath(g,b.x,b.y,b.r*1.9,.7,12);g.fill();g.globalAlpha=1}
         if(b.id===2&&b.cv>.02){const j=1+.52*b.cv;for(const[w,K2,e]of[['#ffffff',.2,.06],['#7a1f3c',.14,0]]){g.fillStyle=w;for(let i=0;i<18;i++){const n=i/18*TAU;g.save();g.translate(b.x,b.y-b.r*.04);g.rotate(n);g.beginPath();g.moveTo(b.r*.84,-b.r*K2);g.lineTo(b.r*(j+e),0);g.lineTo(b.r*.84,b.r*K2);g.fill();g.restore()}}}
         if(b.warn&&!calm)b.x+=rnd(-2.5,2.5)}
-      blit(k,FIX[k]||'bomb split ghost heart clock bolt boss2 boss4 boss6'.includes(k)?'':b.col,m,b.x+ov,b.y+ov,b.r*p,b.fly?b.dir+Math.PI/2+(calm?0:Math.sin(b.t*38)*.13):Math.sin(b.t*1.8+1)*.07+(k==='swirl'?Math.sin(b.t*2.7)*.25:0),1+q-(b.fly&&!calm?Math.sin(b.t*46)*.07:0),1-q+(b.fly&&!calm?Math.sin(b.t*46)*.07:0),a);
+      blit(k,FIX[k]||'bomb split ghost ice heart clock bolt boss2 boss4 boss6'.includes(k)?'':b.col,m,b.x+ov,b.y+ov,b.r*p,b.fly?b.dir+Math.PI/2+(calm?0:Math.sin(b.t*38)*.13):Math.sin(b.t*1.8+1)*.07+(k==='swirl'?Math.sin(b.t*2.7)*.25:0),1+q-(b.fly&&!calm?Math.sin(b.t*46)*.07:0),1-q+(b.fly&&!calm?Math.sin(b.t*46)*.07:0),a);
+      if(b.k==='tick'&&!b.held){const q=clamp((b.tk??4)/4,0,1),x=b.x,y=b.y-b.r*.66,R=b.r*.25;g.fillStyle=q<.36?'#e5232e':'#ffb700';g.beginPath();g.moveTo(x,y);g.arc(x,y,R,-Math.PI/2,-Math.PI/2+TAU*q);g.fill();g.lineCap='round';g.strokeStyle='#18204655';g.lineWidth=6;g.beginPath();g.arc(b.x,b.y,b.r*1.34,0,TAU);g.stroke();g.strokeStyle=q<.36?'#ff3b4a':'#fff';g.lineWidth=4;g.beginPath();g.arc(b.x,b.y,b.r*1.34,-Math.PI/2,-Math.PI/2+TAU*Math.max(.02,q));g.stroke()}
+      if(b.tl>0){g.strokeStyle='#ffd84a';g.lineWidth=4;g.lineCap='round';g.beginPath();g.arc(b.x,b.y,b.r*1.34,-Math.PI/2,-Math.PI/2+TAU*Math.max(.02,b.tl/1.9));g.stroke()}
       if(b.fly){g.lineCap='round';g.strokeStyle='#18204655';g.lineWidth=7;g.beginPath();g.arc(b.x,b.y,b.r*1.42,0,TAU);g.stroke();g.strokeStyle=b.air>.35?'#ffffff':'#ff5a5f';g.lineWidth=4.5;g.beginPath();g.arc(b.x,b.y,b.r*1.42,-Math.PI/2,-Math.PI/2+TAU*Math.max(.02,b.air));g.stroke()}
       if(b.cv>.02&&b.id===1){g.globalAlpha=clamp(b.cv,0,1);const w=b.r*3.7;g.drawImage(cloudSprite(1),b.x-w/2,b.y-w*.24,w,w*.571);g.drawImage(cloudSprite(1),b.x-w*.62,b.y-w*.36,w*.8,w*.457);g.globalAlpha=1}
       if(G.frz>0&&b.k!=='boss'){g.fillStyle='#d9f6ff88';g.beginPath();g.ellipse(b.x,b.y,b.r,b.r*1.12,0,0,TAU);g.fill();g.strokeStyle='#fff';g.lineWidth=2.5;g.stroke()}
     }
+    if(G.c.dark&&!G.over)karanlik(run?dt:0);
     for(const n of G.nd){g.strokeStyle='#182046';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(n.x,n.y-54);g.lineTo(n.x,n.y);g.stroke();g.strokeStyle='#f2f6ff';g.lineWidth=2.6;g.stroke();g.fillStyle='#e5232e';g.beginPath();g.arc(n.x,n.y-56,6,0,TAU);g.fill()}
     for(const p of beams){p.t+=dt;const f=clamp(1-p.t/.45,0,1);if(!f)continue;if(p.x2===undefined){const w=p.r*1.5*f;for(const[k,q]of[['#ff5a5f',1],['#ffe27a',.6],['#ffffff',.28]]){g.globalAlpha=f;g.fillStyle=k;g.fillRect(0,p.y-w*q/2,W,w*q);g.fillRect(p.x-w*q/2,0,w*q,H)}}else{g.globalAlpha=f;g.lineCap='round';for(const[k,q]of[['#fff',9],[p.c,5]]){g.strokeStyle=k;g.lineWidth=q*f;g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo((p.x+p.x2)/2,Math.min(p.y,p.y2)-60,p.x2,p.y2);g.stroke()}}g.globalAlpha=1}
     beams=beams.filter(p=>p.t<.45);
@@ -1516,6 +1627,29 @@ function draw(dt){
   }
   if(G&&(G.slow>0||G.frz>0)){g.fillStyle=G.frz>0?'#c9f1ff4d':'#7fd8ff2e';g.fillRect(-20,-20,W+40,H+40)}
   if(flash>0){if(run)flash-=dt*2.4;const f=g.createLinearGradient(0,0,0,H*.3);f.addColorStop(0,`rgba(217,31,45,${clamp(flash,0,1)*.75})`);f.addColorStop(1,'rgba(217,31,45,0)');g.fillStyle=f;g.fillRect(-20,-20,W+40,H*.3+20)}
+}
+/* mevsim: kar, yaprak, ateş böceği, çiçek yaprağı */
+function mevsim(dt){
+  if(!tur||view===4&&tur!==3)return;const N=calm?12:26;while(KAR.length<N)KAR.push({x:Math.random(),y:Math.random(),s:.5+Math.random(),p:Math.random()*9,c:Math.random()*3|0});
+  for(const k of KAR){k.p+=dt;if(!calm){if(tur===3){k.x+=Math.sin(k.p*.7+k.c)*.03*dt;k.y+=Math.cos(k.p*.9)*.03*dt}else{k.y+=(tur===1?.07:.09)*k.s*dt;k.x+=Math.sin(k.p*(tur===1?.9:1.6))*.05*dt}}if(k.y>1.04){k.y=-.04;k.x=Math.random()}
+    const x=k.x*W,y=k.y*H,q=k.s*Math.min(W,H)*.011;g.save();g.translate(x,y);
+    if(tur===1){g.globalAlpha=.85;g.fillStyle='#fff';g.beginPath();g.arc(0,0,q*.8,0,TAU);g.fill()}
+    else if(tur===3){const a=.35+.65*Math.max(0,Math.sin(k.p*2.3));g.globalAlpha=a*.3;g.fillStyle='#ffe45c';g.beginPath();g.arc(0,0,q*2.6,0,TAU);g.fill();g.globalAlpha=a;g.fillStyle='#fff6b0';g.beginPath();g.arc(0,0,q*.7,0,TAU);g.fill()}
+    else{g.globalAlpha=.9;g.rotate(k.p*1.3);g.scale(1,.45+.5*Math.abs(Math.sin(k.p*1.7)));g.fillStyle=tur===2?['#d9531e','#f2a01f','#a8391b'][k.c]:['#ff9ac6','#ffd0e4','#ffffff'][k.c];g.beginPath();g.moveTo(-q*1.5,0);g.quadraticCurveTo(0,-q*1.4,q*1.5,0);g.quadraticCurveTo(0,q*1.4,-q*1.5,0);g.fill()}
+    g.restore()}
+  g.globalAlpha=1;
+}
+/* karanlık seviye: borular, dokunulan yer ve patlamalar aydınlık */
+let ISIK=[],isikC=null;
+function karanlik(dt){
+  const q=.5,e=isikC||(isikC=document.createElement('canvas')),w=Math.ceil(W*q),h=Math.ceil(H*q);if(e.width!==w||e.height!==h){e.width=w;e.height=h}
+  const c=e.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.clearRect(0,0,w,h);c.fillStyle='#070a24';c.globalAlpha=.8;c.fillRect(0,0,w,h);c.globalAlpha=1;c.globalCompositeOperation='destination-out';c.scale(q,q);
+  const L=(x,y,r,a)=>{const f=c.createRadialGradient(x,y,r*.25,x,y,r);f.addColorStop(0,`rgba(0,0,0,${a})`);f.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=f;c.fillRect(x-r,y-r,r*2,r*2)};
+  for(const i of[0,1]){const m=mouth(i);L(m.x+m.d*F.w*.05,m.y-F.w*.04,F.w*.34,1)}
+  {const f=c.createLinearGradient(0,SKY-10,0,SKY+H*.12);f.addColorStop(0,'rgba(0,0,0,.8)');f.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=f;c.fillRect(0,0,W,SKY+H*.12)}
+  for(const o of holds.values())L(o.b.x,o.b.y,o.b.r*2.6,1);for(const o of G.b)if(o.k==='gold'||K[o.k].sp||K[o.k].gift||o.fly)L(o.x,o.y,o.r*2,.9);
+  for(const l of ISIK){l.t+=dt;L(l.x,l.y,l.r,clamp(1.5-l.t/l.l*1.5,0,1))}ISIK=ISIK.filter(l=>l.t<l.l);
+  g.drawImage(e,0,0,W,H);
 }
 function drawPipe(i){
   const m=mouth(i),t=pw(),P=PIPE[i],on=P.k>0,d=m.d,bx=(i?F.x+F.w:F.x)+d*t*.42,c=PCOL[view],dk=mix(c,'#1a0b33',.42),lt=mix(c,'#ffffff',.45),sw=calm?0:on?Math.sin(clockT*34)*.05:0,back=P.k<0?-P.k/.16:0;
@@ -1590,7 +1724,7 @@ touchPad(cv);
 for(const n of['touchstart','contextmenu','dblclick'])cv.addEventListener(n,e=>e.preventDefault(),{passive:false});
 document.addEventListener('click',e=>{if(e.target.closest?.('button'))hap('btn')},true);
 const on=(i,f)=>{$(i).onclick=()=>{actx();f()}};
-on('bPlay',()=>start(Math.min(S.max,LAST)));on('bMap',map);on('bBack',menu);on('bBack2',menu);on('bShop',shop);$('bPause').onclick=pause;
+on('bPlay',()=>start(S.max));on('bMap',map);on('bBack',menu);on('bBack2',menu);on('bShop',shop);$('bPause').onclick=pause;
 on('bEnd',()=>{if(S.max>ENDAT)start('end');else hap('no'),ban(Tx('Kilitli'),Tx('{0}. seviyeyi geçince açılır',ENDAT))});
 on('bDay',()=>{if(S.max>DAYAT)start('day');else hap('no'),ban(Tx('Kilitli'),Tx('{0}. seviyeyi geçince açılır',DAYAT))});
 on('bSnd',sndToggle);on('bSnd2',sndToggle);on('bDil',dilSec);$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&mode==='menu')hide()});on('bVib',vibToggle);on('bVib2',vibToggle);on('bMus',musToggle);on('bMus2',musToggle);
