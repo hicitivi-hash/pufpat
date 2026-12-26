@@ -1079,7 +1079,7 @@ for(let i=1;i<5;i++)NEW[i*35+1]=['n',MEV[i].n,'Dünyayı bir tur dolaştın! Ayn
 /* hangi balon hangi seviyede ilk kez çıkar, ne sıklıkta gelir */
 const ILK={bomb:4,fast:9,armor:13,split:17,swirl:19,ice:22,mag:26,ghost:28,clown:31,tick:38,pair:47,fat:58},SIK={bomb:2.6,fast:2.6,armor:2.2,split:1.6,swirl:2,ice:1.5,mag:1.4,ghost:2,clown:2.2,tick:1.5,pair:1.7,fat:1.2};
 /* ilk 35 seviyenin her birinde ayrı bir fikir. go: görev, th: öne çıkan balon, w: ek ağırlık */
-const PLAN={1:{need:10},2:{go:['chain',3,2]},3:{w:{rocket:2.4},need:26,mix:[40,20,20,20]},4:{th:'bomb',need:18},6:{go:['fly',6]},7:{need:30,mix:[46,16,20,18]},8:{go:['time',30,50]},9:{th:'fast',need:26},
+const PLAN={1:{need:10},2:{need:20,mix:[30,12,25,20,13]},3:{w:{rocket:2.4},need:26,mix:[40,20,20,20]},4:{th:'bomb',need:18},6:{go:['fly',6]},7:{need:30,mix:[46,16,20,18]},8:{go:['time',30,50]},9:{th:'fast',need:26},
  11:{w:{mini:3},mix:[34,8,10,48],need:44},12:{go:['color','#2459e0',16,'mavi']},13:{th:'armor'},14:{go:['chain',4,3]},16:{dark:1},17:{th:'split'},18:{go:['gold',16]},19:{th:'swirl',wind:.2},
  21:{roam:1},22:{th:'ice'},23:{go:['fly',11]},24:{go:['chain',5,4],roam:1},26:{th:'mag'},27:{go:['time',35,90]},28:{th:'ghost'},29:{w:{fast:3,armor:2}},31:{th:'clown'},32:{go:['color','#8a3fc4',30,'mor']},33:{dark:1,th:'fast'},34:{go:['chain',5,5]}};
 const RENK={'#e5232e':'kırmızı','#ff4a50':'kırmızı','#d91f2d':'kırmızı','#ffc21a':'sarı','#ffb700':'sarı','#0fa3a0':'turkuaz','#22cfc4':'turkuaz','#2459e0':'mavi','#ff5c9e':'pembe','#ff78b0':'pembe','#e84aa8':'pembe','#ff7a1f':'turuncu','#58bd35':'yeşil','#7ed957':'yeşil','#8a3fc4':'mor'};
@@ -1438,7 +1438,7 @@ function kill(b,ch){
   G.popped++;if(ch){ch.n++;if(ch.x===undefined){ch.x=b.x;ch.y=b.y}}
   const go=G.c.go;
   if(G.isBoss){if(boss){G.prog=Math.max(0,G.need-G.bs.reduce((a,o)=>a+o.hp,0));if(!G.bs.length){G.prog=G.need;G.au+=15;hud();if(!calm)shake=.6;bonus()}}}
-  else{if(!go||go[0]==='time'||go[0]==='color'&&b.col===go[1]&&COLORED.includes(b.k))G.prog++;if(!ch)check()}
+  else{if(!go||go[0]==='time'||go[0]==='color'&&b.col===go[1]&&COLORED.includes(b.k))G.prog++;else if(go[0]==='chain'&&(G.yan=(G.yan||0)+1/12)>=.999){G.yan=0;G.prog++;snd.tink()}if(!ch)check()}
   hud();
 }
 const check=()=>{if(!G.end&&!G.day&&!G.isBoss&&!G.over&&!(G.fever>0)&&G.prog>=G.need){hud();finish(true)}};
@@ -1455,7 +1455,7 @@ function endChain(ch){
     say(W/2,y,Tx('{0} balon birden!',ch.n),'#ffd84a',36+Math.min(12,ch.n),1.2);say(W/2,y+44,'+'+s,'#fff',30,1.2);
     if(!(G.fever>0)){const k=ch.sp?4:0;if(ch.n>=6+k)give('rain',ch.x,ch.y);else if(ch.n>=4+k)give('rocket',ch.x,ch.y)}
   }
-  const go=G.c.go;if(go?.[0]==='chain'){if(ch.n>=go[1])G.prog++;else if(ch.n>1)say(W/2,clamp((ch.y??H/2)+(ch.n>=3?90:0),190,H-110),Tx('{0} balon eksik',go[1]-ch.n),'#fff',28)}
+  const go=G.c.go;if(go?.[0]==='chain'){if(ch.n>=go[1]){G.prog++;G.yan=Math.max(0,(G.yan||0)-ch.n/12)}else if(ch.n>1)say(W/2,clamp((ch.y??H/2)+(ch.n>=3?90:0),190,H-110),Tx('{0} balon eksik',go[1]-ch.n),'#fff',28)}
   hud();check();
 }
 function hit(b){
@@ -1490,7 +1490,7 @@ function press(id,x,y){
 function release(id,cancel){
   const h=holds.get(id);if(!h)return;holds.delete(id);h.snd?.();const b=h.b;b.held=0;if(!G||!G.b.includes(b))return;
   if(cancel||mode!=='play'||G.over){b.r=b.r0;return}
-  if(h.t<.17){b.r=b.r0;hit(b);return}
+  if(h.t<.17){b.r=b.r0;if((G.lv===2||G.c.go?.[0]==='chain')&&(G.tek=(G.tek||0)+1)%8===6){const y=Tx('Basılı tut, şişir');say(W/2,H*.54,y,'#ffd84a',Math.min(34,W*1.55/y.length),1.8)};hit(b);return}G.tek=-20;
   const ch={n:0,p:0},f=Math.min(1,h.t/FULL);b.zap=1;kill(b,ch);if(G.over)return;blast(b.x,b.y,b.r*REACH,ch,1+Math.round(f*5));if(!ch.p&&!G.over)endChain(ch);
 }
 
@@ -1501,7 +1501,7 @@ function hudTl(){const n=Math.ceil(G.tl);if(G.tln===n)return;G.tln=n;$('lv').inn
 function hudB(){$('bar').firstElementChild.className='';$('bar').firstElementChild.style.width=clamp(G.bon/11.9,0,1)*100+'%';$('bar').lastElementChild.textContent=Tx('Kaçak avı: {0}',G.caught)}
 function hud(){
   $('sc').textContent=G.score;const f=$('bar').firstElementChild,t=$('bar').lastElementChild;f.className=G.isBoss?'boss':'';
-  if(G.bon>0)hudB();else if(G.day)hudT();else if(G.c.go?.[0]==='gold')t.textContent='+'+G.au;else{f.style.width=(G.end?100:G.isBoss?100-G.prog/G.need*100:Math.min(100,G.prog/G.need*100))+'%';
+  if(G.bon>0)hudB();else if(G.day)hudT();else if(G.c.go?.[0]==='gold')t.textContent='+'+G.au;else{f.style.width=(G.end?100:G.isBoss?100-G.prog/G.need*100:Math.min(100,(G.prog+(G.yan||0))/G.need*100))+'%';
     const n=G.end?Tx('{0} balon',G.popped):G.isBoss?Tx(BOSS[G.ch]):Math.min(G.prog,G.need)+' / '+G.need+(G.c.go&&G.c.go[0]!=='time'?' '+Tx(G.c.go[3]||(G.c.go[0]==='fly'?'kaçak':'zincir')):'');if(t.textContent!==n){t.textContent=n;sig(t)}}
   if(G.day){const l=$('lv'),y=Tx(G.D[0]);if(l.textContent!==y){l.style.fontSize='';l.textContent=y;const k=($('r2').clientWidth-54)/l.offsetWidth;if(k<1)l.style.fontSize=14*k+'px'}$('lv').removeAttribute('aria-label')}
   else if(G.tl!==undefined){G.tln=-1;hudTl();$('lv').removeAttribute('aria-label')}
