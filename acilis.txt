@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.pufpat.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.pufpat.app/.MainActivity
+TotalTime: 4379
+WaitTime: 4391
+Complete
