@@ -792,7 +792,7 @@ const floorM=std({roughness:.5}),floor=mesh(new THREE.PlaneGeometry(1,1),floorM,
 const railM=std({roughness:.28}),rails=new THREE.Group();sc.add(rails);
 
 /* ---- toplar ---- */
-const PH=(1+Math.sqrt(5))/2,ICO=[],DOD=[];for(const a of[-1,1])for(const b of[-PH,PH])ICO.push([0,a,b],[a,b,0],[b,0,a]);for(const a of[-1,1])for(const b of[-1,1]){for(const c of[-1,1])DOD.push([a,b,c]);DOD.push([0,a/PH,b*PH],[a/PH,b*PH,0],[a*PH,0,b/PH])}
+const PH=(1+Math.sqrt(5))/2,ICO=[],DOD=[];for(const a of[-1,1])for(const b of[-PH,PH])ICO.push([0,a,b],[a,b,0],[b,0,a]);for(const a of[-1,1])for(const b of[-1,1]){for(const c of[-1,1])DOD.push([a,b,c]);DOD.push([0,a*PH,b/PH],[a*PH,b/PH,0],[a/PH,0,b*PH])}
 const nz=(a,k)=>{const l=Math.hypot(...a)/k;return a.map(v=>v/l)},FC=[...ICO.map(a=>[nz(a,1/2.327),1]),...DOD.map(a=>[nz(a,1/2.267),0])],TC=[];for(let i=0;i<150;i++){const t=i/150*TAU;TC.push(nz([.75*Math.cos(t)+.25*Math.cos(3*t),.75*Math.sin(t)-.25*Math.sin(3*t),.866*Math.sin(2*t)],1))}
 const FIB=Array.from({length:210},(_,i)=>{const y=1-(i+.5)/210*2,q=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*q,y,Math.sin(a)*q]});
 const VC=[[31,84,226],[255,255,255],[255,204,20]];
