@@ -61,8 +61,11 @@ jobs:
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build > xcodebuild.log || (grep -E "error:" xcodebuild.log; tail -60 xcodebuild.log; exit 1)
+      # Sanal iPhone'da ekran kartı yok, 3B oyunlar orada çok yavaş çizilir: fotoğraf gecikirse uyarı verilir, derleme durmaz
       - name: Sanal iPhone'da aç ve fotoğrafla
+        timeout-minutes: 15
         run: |
+          sinirli() { "$@" & local P=$!; ( sleep 150; kill $P 2>/dev/null ) & wait $P || echo "::warning::${{ matrix.oyun }}: $* zamanında bitmedi"; }
           KIMLIK=$(node -p "require('./capacitor.config.json').appId")
           UDID=$(xcrun simctl list devices available -j | python3 -c "
           import json,sys,re
@@ -73,8 +76,9 @@ jobs:
           APP=$(find dd/Build/Products -maxdepth 2 -name App.app | head -1)
           xcrun simctl install "$UDID" "$APP"
           xcrun simctl launch "$UDID" "$KIMLIK"
-          mkdir -p ekran; sleep 3; xcrun simctl io "$UDID" screenshot ekran/1.png; sleep 25; xcrun simctl io "$UDID" screenshot ekran/2.png
+          mkdir -p ekran; sleep 3; sinirli xcrun simctl io "$UDID" screenshot ekran/1.png; sleep 25; sinirli xcrun simctl io "$UDID" screenshot ekran/2.png
           xcrun simctl spawn "$UDID" launchctl list | grep "$KIMLIK"
+          xcrun simctl shutdown "$UDID" || true
       - uses: actions/upload-artifact@v7
         if: always()
         with:
