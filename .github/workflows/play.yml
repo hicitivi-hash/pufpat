@@ -26,7 +26,12 @@ jobs:
       - name: Oyunu kabuğa yerleştir
         run: |
           if [ "$OYUN" = pufpat ]; then echo "KOK=$PWD" >> "$GITHUB_ENV"; else node oyunlar/kur.mjs "$OYUN"; echo "KOK=$PWD/yapi/$OYUN" >> "$GITHUB_ENV"; fi
-      - run: cd "$KOK" && npm ci && npx cap sync android
+      - name: Telefon köprüsünü derle ve oyunu aktar
+        run: |
+          cd "$KOK" && npm ci && npm run kabuk
+          test -s www/kabuk.js
+          npx cap sync android
+          test -s android/app/src/main/assets/public/kabuk.js
       - name: Paketi derle
         env: { KOD: '${{ inputs.kod }}', SURUM: '${{ inputs.surum }}' }
         run: cd "$KOK/android" && sh ./gradlew bundleRelease -PversionCode="$KOD" -PversionName="$SURUM" --stacktrace
