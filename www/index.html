@@ -127,6 +127,7 @@ button[aria-disabled=true]{opacity:.62;cursor:default}
 #map .row svg.b{width:min(100%,82px);aspect-ratio:100/130}
 #map .row span{position:absolute;top:16%;font:800 clamp(22px,6.6vw,30px)/1.3 "Baloo 2","Baloo Bhaijaan 2",sans-serif;color:#fff;text-shadow:0 2px 0 #18204688}
 #map .row button[aria-disabled=true]{opacity:.42;cursor:default}
+#map .koyu [aria-disabled=true]{opacity:.62}#map .koyu [aria-disabled=true] svg.b{fill:#7d86c9!important}#map .dev{padding:34px 20px 38px;text-align:center;color:#fff}#map .dev svg{width:96px}#map .dev b{display:block;margin-top:8px;font:800 25px/1.2 "Baloo 2","Baloo Bhaijaan 2",sans-serif}#map .dev p{margin:4px 0 0;font-size:16px;color:#cfd6ff}
 #map .row em{display:flex;height:18px}#map .row em svg{width:18px;height:18px;fill:var(--gold)}#map .row em svg.o{fill:#ffffff66}
 </style>
 <div id="map" hidden><header><button class="ic" id="bBack" aria-label="Geri" data-a="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button><h2 data-t="Seviyeler">Seviyeler</h2></header><div id="secs"></div></div>
@@ -451,6 +452,8 @@ Dünyayı bir tur dolaştın! Aynı yerler, yeni mevsim, daha zorlu balonlar.|Yo
 {0} yıldız, toplam {1} puan|{0} stars, {1} points in total|{0} Sterne, insgesamt {1} Punkte|{0} estrellas, {1} puntos en total|{0} étoiles, {1} points au total|{0} stelle, {1} punti in totale|{0} estrelas, {1} pontos no total|{0} सितारे, कुल {1} अंक|النجوم: {0}، المجموع: {1} نقطة
 {0} kaçak daha yakalasan geçiyordun.|So close! Runaways left: {0}.|So knapp! Ausreißer übrig: {0}.|¡Casi! Fugados que faltaban: {0}.|Si près ! Fuyards restants : {0}.|Quasi! Fuggitivi rimasti: {0}.|Quase! Fujões que faltavam: {0}.|बस थोड़ा और! बचे भगोड़े: {0}।|كدت تنجح! الهاربون المتبقون: {0}.
 Zor seviye, iki kat altın!|Hard level, double gold!|Schweres Level, doppeltes Gold!|¡Nivel difícil, oro doble!|Niveau difficile, or doublé !|Livello difficile, oro doppio!|Nível difícil, ouro em dobro!|कठिन लेवल, दोगुना सोना!|مستوى صعب، ذهب مضاعف!
+Seviyeler hiç bitmiyor!|The levels never end!|Die Level hören nie auf!|¡Los niveles no se acaban nunca!|Les niveaux ne finissent jamais !|I livelli non finiscono mai!|As fases nunca acabam!|लेवल कभी खत्म नहीं होते!|المستويات لا تنتهي أبدًا!
+Oynadıkça yeni yerler açılır.|Keep playing to open new places.|Spiel weiter und entdecke neue Orte.|Sigue jugando para abrir nuevos lugares.|Continue à jouer pour ouvrir de nouveaux lieux.|Continua a giocare per aprire nuovi luoghi.|Continue jogando para abrir novos lugares.|खेलते रहो, नई जगहें खुलती जाएँगी।|واصل اللعب لتفتح أماكن جديدة.
 kilitli|locked|gesperrt|bloqueado|verrouillé|bloccato|bloqueado|बंद|مغلق`.split('\n')){const p=l.split('|');SOZ[p[0]]=p}
 let DIL='tr',DN=0;
 /* seçilmediyse telefonun dili, o da yoksa İngilizce */
@@ -1525,8 +1528,8 @@ function menu(){
 }
 function map(){
   mode='map';show('map');
-  const son=Math.max(7,Math.ceil(S.max/5)+1);
-  $('secs').innerHTML=Array.from({length:son},(_,i)=>{const c=CH[i%7],M=MEV[mevOf(i*5+1)];return`<section style="background:${M?`linear-gradient(${M.t}66,${M.t}66),`:''}${c.css}"><h3>${yer(i*5+1)}</h3><div class="row">${[1,2,3,4,5].map(j=>{const l=i*5+j,o=l<=S.max,s=S.st[l]||0,z=zorluk(l);
+  const son=Math.max(8,Math.ceil(S.max/5)+1);
+  $('secs').innerHTML=`<div class="dev"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30C48 12 38 8 28 8a22 22 0 0 0 0 44c10 0 20-4 32-22s22-22 32-22a22 22 0 0 1 0 44c-10 0-20-4-32-22z" fill="none" stroke="#ffc21a" stroke-width="11" stroke-linejoin="round"/></svg><b>${Tx('Seviyeler hiç bitmiyor!')}</b><p>${Tx('Oynadıkça yeni yerler açılır.')}</p></div>`+Array.from({length:son},(_,i)=>{const c=CH[i%7],M=MEV[mevOf(i*5+1)];return`<section class="${i%7===4||mevOf(i*5+1)===3?'koyu':''}" style="background:${M?`linear-gradient(${M.t}66,${M.t}66),`:''}${c.css}"><h3>${yer(i*5+1)}</h3><div class="row">${[1,2,3,4,5].map(j=>{const l=i*5+j,o=l<=S.max,s=S.st[l]||0,z=zorluk(l);
     return`<button data-l="${l}" class="${z?'z'+z:''}" aria-disabled="${!o}" aria-label="${Tx('Seviye {0}',l)}${j===5?', '+Tx(BOSS[i%7]):z?', '+Tx(z>1?'Çok zor seviye!':'Zor seviye!'):''}, ${o?Tx('{0} yıldız',s):Tx('kilitli')}"><svg class="b" style="fill:${o?c.col[j-1]==='#fff0c9'?'#7a2f8f':c.col[j-1]:'#182046'}" aria-hidden="true"><use href="#bl"/>${j===5?'<use href="#crown"/>':z?'<use class="bz" href="#horn"/>':''}</svg><span>${l}</span><em>${o?[1,2,3].map(n=>use('st',n<=s?'':'o')).join(''):''}</em></button>`}).join('')}</div></section>`}).reverse().join('');
   $('secs').querySelector(`[data-l="${S.max}"]`).scrollIntoView({block:'center'});
 }
