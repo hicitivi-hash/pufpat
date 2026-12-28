@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.teogames.fishpat/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.teogames.fishpat/.MainActivity
+TotalTime: 7765
+WaitTime: 7769
+Complete
