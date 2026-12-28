@@ -1,0 +1,7 @@
+-rw-rw-rw- 1 runner runner 2422095 Jan  1  1981 universal.apk
+
+sonuc:
+total 2792
+-rw-r--r-- 1 runner runner 2852514 Dec 28 12:18 bandball-imzasiz.aab
+-rw-r--r-- 1 runner runner       0 Dec 28 12:18 boyut.txt
+-rw-r--r-- 1 runner runner    3882 Dec 28 12:18 manifest.xml

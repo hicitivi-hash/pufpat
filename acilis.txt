@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.teogames.bandball/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.teogames.bandball/.MainActivity
+TotalTime: 7656
+WaitTime: 7673
+Complete
