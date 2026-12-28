@@ -10,3 +10,4 @@ android/.gradle/
 android/build/
 android/app/build/
 ios/App/build/
+yapi/
