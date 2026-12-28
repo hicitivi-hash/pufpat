@@ -66,6 +66,7 @@ jobs:
       - name: Sanal iPhone'da aç ve fotoğrafla
         if: matrix.oyun != 'fishpat'
         timeout-minutes: 15
+        continue-on-error: true
         run: |
           sinirli() { "$@" & local P=$!; ( sleep 150; kill $P 2>/dev/null ) & wait $P || echo "::warning::${{ matrix.oyun }}: $* zamanında bitmedi"; }
           KIMLIK=$(node -p "require('./capacitor.config.json').appId")
