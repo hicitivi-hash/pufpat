@@ -30,6 +30,7 @@ const degis = (f, ...ciftler) => {
 const kimlik = ['com.pufpat.app', o.kimlik], ad = ['PufPat', o.ad], java = 'android/app/src/main/java/';
 degis('android/app/build.gradle', kimlik, ['"1.0.0"', `"${o.surum}"`]);
 degis('android/app/src/main/res/values/strings.xml', kimlik, ad);
+degis('android/app/src/main/res/values/colors.xml', ['#2b2a63', o.renk]);
 degis('ios/App/App.xcodeproj/project.pbxproj', kimlik, ['MARKETING_VERSION = 1.0.0', `MARKETING_VERSION = ${o.surum}`]);
 degis('ios/App/App/Info.plist', ad);
 degis(java + 'com/pufpat/app/MainActivity.java', kimlik);

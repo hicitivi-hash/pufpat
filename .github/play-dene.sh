@@ -4,6 +4,9 @@ K=com.pufpat.app; S=sonuc
 adb install -r universal.apk || exit 1
 # Android'in bir kez gösterdiği tam ekran bilgisi denemeyi kapatmasın
 adb shell settings put secure immersive_mode_confirmations confirmed
+# sanal telefon yavaş, kendi uygulamalarının uyarıları öne çıkmasın
+adb shell settings put global hide_error_dialogs 1
+sleep 30
 adb logcat -c
 adb shell am start -W -n $K/.MainActivity | tee $S/acilis.txt
 cek() { adb exec-out screencap -p > $S/$1.png; }
