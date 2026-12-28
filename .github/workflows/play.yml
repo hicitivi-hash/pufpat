@@ -1,17 +1,20 @@
-# PufPat'ın Google Play paketini (AAB) hazırlar ve sanal Android telefonda dener.
+# Bir oyunun Google Play paketini (AAB) hazırlar ve sanal Android telefonda dener.
 # Elle başlatılır. Paket imzasız çıkar, imza anahtarı bu depoya girmez.
-# Sonuç "paket" dalına konur.
+# Sonuç "paket" (PufPat) ya da "paket-<oyun>" dalına konur.
 name: Play paketi
 on:
   workflow_dispatch:
     inputs:
+      oyun: { description: 'Oyun', type: choice, options: [pufpat, fishpat, ballpat, bandball, ballshot], default: pufpat }
       kod: { description: 'Sürüm kodu, her yüklemede bir artar', default: '1' }
       surum: { description: 'Sürüm adı', default: '1.0.0' }
 permissions:
   contents: write
+env:
+  OYUN: ${{ inputs.oyun }}
 jobs:
   paket:
-    name: Paket ve sanal telefon
+    name: ${{ inputs.oyun }}, paket ve sanal telefon
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -20,21 +23,23 @@ jobs:
         with: { node-version: 24 }
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 21 }
-      - run: npm ci
-      - run: npx cap sync android
+      - name: Oyunu kabuğa yerleştir
+        run: |
+          if [ "$OYUN" = pufpat ]; then echo "KOK=$PWD" >> "$GITHUB_ENV"; else node oyunlar/kur.mjs "$OYUN"; echo "KOK=$PWD/yapi/$OYUN" >> "$GITHUB_ENV"; fi
+      - run: cd "$KOK" && npm ci && npx cap sync android
       - name: Paketi derle
         env: { KOD: '${{ inputs.kod }}', SURUM: '${{ inputs.surum }}' }
-        run: cd android && sh ./gradlew bundleRelease -PversionCode="$KOD" -PversionName="$SURUM" --stacktrace
+        run: cd "$KOK/android" && sh ./gradlew bundleRelease -PversionCode="$KOD" -PversionName="$SURUM" --stacktrace
       - name: Deneme kopyası çıkar
         run: |
           mkdir -p sonuc
-          cp android/app/build/outputs/bundle/release/app-release.aab sonuc/PufPat-imzasiz.aab
+          cp "$KOK/android/app/build/outputs/bundle/release/app-release.aab" "sonuc/$OYUN-imzasiz.aab"
           gh release download -R google/bundletool --pattern 'bundletool-all-*.jar' --output bundletool.jar
           # yalnız bu denemede kullanılan geçici anahtar
           keytool -genkeypair -keystore gecici.jks -storepass gecici1 -keypass gecici1 -alias g -keyalg RSA -keysize 2048 -validity 2 -dname CN=deneme
-          java -jar bundletool.jar build-apks --bundle=sonuc/PufPat-imzasiz.aab --output=u.apks --mode=universal --ks=gecici.jks --ks-pass=pass:gecici1 --ks-key-alias=g --key-pass=pass:gecici1
+          java -jar bundletool.jar build-apks --bundle="sonuc/$OYUN-imzasiz.aab" --output=u.apks --mode=universal --ks=gecici.jks --ks-pass=pass:gecici1 --ks-key-alias=g --key-pass=pass:gecici1
           unzip -o u.apks universal.apk
-          java -jar bundletool.jar dump manifest --bundle=sonuc/PufPat-imzasiz.aab > sonuc/manifest.xml
+          java -jar bundletool.jar dump manifest --bundle="sonuc/$OYUN-imzasiz.aab" > sonuc/manifest.xml
           ls -l sonuc universal.apk | tee sonuc/boyut.txt
         env: { GH_TOKEN: '${{ github.token }}' }
       - name: Sanal telefon için hızlandırma
@@ -56,6 +61,6 @@ jobs:
         run: |
           [ -d sonuc ] || exit 0
           cd sonuc && git init -q -b paket && git add -A
-          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Play paketi ${{ inputs.surum }} (${{ inputs.kod }})"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" paket
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "$OYUN Play paketi ${{ inputs.surum }} (${{ inputs.kod }})"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" "paket:$([ "$OYUN" = pufpat ] && echo paket || echo "paket-$OYUN")"
         env: { GH_TOKEN: '${{ github.token }}' }
