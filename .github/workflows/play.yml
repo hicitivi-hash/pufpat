@@ -7,6 +7,7 @@ on:
     inputs:
       oyun: { description: 'Oyun', type: choice, options: [pufpat, fishpat, ballpat, bandball, ballshot], default: pufpat }
       kod: { description: 'Sürüm kodu, her yüklemede bir artar', default: '1' }
+      cizim: { description: 'Sanal telefonun çizim yöntemi', type: choice, options: [swiftshader_indirect, swangle_indirect], default: swiftshader_indirect }
       surum: { description: 'Sürüm adı', default: '1.0.0' }
 permissions:
   contents: write
@@ -60,7 +61,7 @@ jobs:
           arch: x86_64
           profile: pixel_7
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu ${{ inputs.cizim }} -noaudio -no-boot-anim -no-snapshot
           script: bash .github/play-dene.sh
       - name: Sonucu paket dalına koy
         if: always()
