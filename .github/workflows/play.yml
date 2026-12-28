@@ -53,6 +53,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Sanal telefonda dene
         uses: reactivecircus/android-emulator-runner@v2
+        timeout-minutes: 22
         with:
           api-level: 35
           target: google_apis
