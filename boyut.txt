@@ -1,0 +1,7 @@
+-rw-rw-rw- 1 runner runner 2397519 Jan  1  1981 universal.apk
+
+sonuc:
+total 2768
+-rw-r--r-- 1 runner runner 2830116 Dec 28 12:36 ballpat-imzasiz.aab
+-rw-r--r-- 1 runner runner       0 Dec 28 12:37 boyut.txt
+-rw-r--r-- 1 runner runner    3876 Dec 28 12:37 manifest.xml

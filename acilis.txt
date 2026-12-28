@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.teogames.ballpat/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.teogames.ballpat/.MainActivity
+TotalTime: 7320
+WaitTime: 7334
+Complete
