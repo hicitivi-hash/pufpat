@@ -62,7 +62,9 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath dd CODE_SIGNING_ALLOWED=NO build > xcodebuild.log || (grep -E "error:" xcodebuild.log; tail -60 xcodebuild.log; exit 1)
       # Sanal iPhone'da ekran kartı yok, 3B oyunlar orada çok yavaş çizilir: fotoğraf gecikirse uyarı verilir, derleme durmaz
+      # FishPat sanal telefonu tamamen kilitliyor, onun açılışı gerçek iPhone'da denenir
       - name: Sanal iPhone'da aç ve fotoğrafla
+        if: matrix.oyun != 'fishpat'
         timeout-minutes: 15
         run: |
           sinirli() { "$@" & local P=$!; ( sleep 150; kill $P 2>/dev/null ) & wait $P || echo "::warning::${{ matrix.oyun }}: $* zamanında bitmedi"; }

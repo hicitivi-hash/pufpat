@@ -13,6 +13,8 @@ Oyunun iPhone ve Android uygulaması. Oyun `www/` klasöründe, telefon kabuğu 
 - En düşük sürüm: iOS 16, Android 8.
 - İmza anahtarları ve şifreler bu klasöre konmaz, Codemagic'te saklanır.
 
+Öbür TEOGAMES oyunları (FishPat, BallPat, BandBall, BallShot) `oyunlar/` klasöründe, [açıklaması](oyunlar/README.md) orada.
+
 ## Bulutta derleme
 
 Her değişiklikte GitHub iki uygulamayı da derler (`.github/workflows/derle.yml`). Sonuçlar deponun **Actions** sayfasındadır:
